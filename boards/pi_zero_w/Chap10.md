@@ -76,6 +76,75 @@ python sw1test5.py
 
 > 確認: SW1(白スイッチ)が押されるたびにCLI上に"Trigger SW Detected!"と表示されることを確認する。
 
+### 10.1.3 Pythonプログラムのデバッグ
+
+Pythonのプログラムをデバッグするためには手段が大きく二つに分かれている。
+
+- Pythonのデバッグ機能であるpbdを使う
+- print()のログ出力を使ったデバッグ。
+
+ここでは、pbd機能を使ってPythonのデバッグを実施することを説明する。
+pdbのデバッグでは、デバッグ対象のPythonソースにbreakpoint()を追加し、ブレークポイントを設定する。
+
+<details>
+    <summary>sw1test5.py</summary>
+
+```py
+import gpiozero
+import time
+import sys
+import os
+
+# 出力ピン番号をBCMで指定する
+LED1 = gpiozero.DigitalOutputDevice(pin=17)   # LED1のBCM番号の指定
+LED2 = gpiozero.DigitalOutputDevice(pin=27)   # LED2のBCM番号の指定
+LED3 = gpiozero.DigitalOutputDevice(pin=22)   # LED3のBCM番号の指定
+SW1 = gpiozero.DigitalInputDevice(pin=24, pull_up=False)   # 白のタクトSW(SW1)
+
+# 白のタクトSW(SW1)を押すことによりLEDが順番に点灯
+while True:
+    time.sleep(0.5)
+    breakpoint()            #ここで置くことでボタン押下前のSW1の状態を把握したい。
+    if ( SW1.value == True ):
+        breakpoint()        #ここで置くことでボタン押下後のSW1の状態を把握したい。
+        print("Trigger SW Detected!")
+        LED1.on()       # LED1のBCM番号に1を出力（LED点灯）
+        time.sleep(1.0)
+        LED1.off()      # LED1のBCM番号に0を出力（LED消灯）
+        LED2.on()       # LED2のBCM番号に1を出力（LED点灯）
+        time.sleep(1.0)
+        LED2.off()      # LED2のBCM番号に0を出力（LED消灯）
+        LED3.on()       # LED3のBCM番号に1を出力（LED点灯）
+        time.sleep(1.0)
+        LED3.off()      # LED3のBCM番号に0を出力（LED消灯）
+        # クリーンアップして終了
+        LED1.close()                 # クリーンアップ（初期設定に戻す）
+        LED2.close()                 # クリーンアップ（初期設定に戻す）
+        LED3.close()                 # クリーンアップ（初期設定に戻す）
+        sys.exit()
+```
+
+</details>
+
+上記のプログラムと同様にbrakepoint()を設定し、下記コマンドを実行する。
+
+```bash
+python -m pdb sw1test5.py
+```
+
+pdbで使用するコマンドは下記となっている。
+
+- **```n```（next）:** 現在の行を実行し、次の行へ進む（関数の中に入らない）
+- **```s```（step）:** 次の行へ進む（関数呼び出しがあれば中に入る）
+- **```p <変数名>``` （print）:** 指定した変数や式の値を表示する
+- **```l```（list）:** 現在位置周辺のソースコードを表示する
+- **```c```（continue）:** 次のブレークポイント（または終了）まで実行を続ける
+- **```q```（quit）:** デバッガを終了する
+
+![デバッグ](images/pdb.png)
+
+ここでは、p SW1.value でSW1押下時の値を比較している
+
 ### 10.2.0 Pythonでの実装と実行
 
 ここでは、第4,9章でC言語を使用して書かれたプログラムをPythonで書くことになっている。
@@ -125,7 +194,7 @@ finally:
 - **④実行:**
 ![No1_転送](images/no1_tensou.png)
 
-WinSCP上でソースコードをRaspberry Pi上の任意のディレクトリに転送し、Raspberry Pi上のディレクトリで実行。
+WinSCP上でソースコードをRaspberry Pi上の任意のディレクトリに転送し、Raspberry Pi上のディレクトリで実行する。
 
 ```bash
 python no1.py
@@ -518,18 +587,7 @@ python no6.py
 > 確認: 白スイッチを押すとLEDの点灯間隔が変わることを確認する。
 > CLI上に"ボタン押下検知 点灯間隔:x秒と"出力されることを確認する
 
-### 10.3. 所感
+### 10.3. C言語との違い
 
 Pythonはビルドを行わずに、そのまま実行できるのが利点。
 Raspberry PiはOSにPythonが含まれているので、環境構築について気を遣う必要がない。
-
-### 10.4. 参考文献
-
-Raspberry PiのセットアップからPython環境のインストールまで<br>
-<https://qiita.com/nsuhara/items/05a2b41d94ced1f54316><br>
-おまいらのthreading.Eventの使い方は間違っている<br>
-<https://qiita.com/tag1216/items/2dcb112f8018eb19a999><br>
-threading --- スレッドベースの並列処理<br>
-<https://docs.python.org/ja/3/library/threading.html><br>
-queue --- 同期キュークラス<br>
-<https://docs.python.org/ja/3/library/queue.html><br>
