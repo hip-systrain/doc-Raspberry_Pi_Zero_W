@@ -210,7 +210,102 @@ ssh -V
 > 確認：OpenSSH のバージョンが表示されれば成功。<br>
 ![ssh -V確認](images/z1_check_ssh-V.png) 
 
-#### 1.1.5 Raspberry Pi 側の開発ツールの準備
+#### 1.1.5 WinSCP のインストール
+
+本節では、開発 PC と Raspberry Pi Zero W の間でファイルを転送するために使用する WinSCP のインストール手順を記載する。
+
+1. 下記のリンクより、 WinSCP 公式にアクセスする。<br>
+[WinSCP 公式](https://winscp.net/download/WinSCP-6.5.5-Setup.exe/download?utm_source=chatgpt.com)
+2. WinSCP-6.5.5-Setup.exe をダウンロードする。
+![WinSCPダウンロード画面](images/z1_WinScpDownload.png)  
+3. ダウンロードした WinSCP-6.5.5-Setup.exe  をダブルクリックする。
+![WinSCPダウンロード選択画面](images/z1_WinScpDownLoadSelect.png)  
+4. 「使用許諾契約書の同意」画面が開かれ、許諾(A)を押下する。
+![使用許諾契約書画面](images/z1_WinScpLicense.png)  
+5. 「セットアップ形式」画面が開かれ、次へ(N)を押下する。
+![セットアップ形式画面](images/z1_WinScpSetupStlye.png)  
+> 確認：インターフェーススタイルはコマンダーを選択すること。
+6. 「インストール準備完了」画面が開かれ、インストール(I)を押下する。
+![インストール準備完了画面](images/z1_WinScpSetupOk.png)  
+> 確認：WinSCP セットアップウィザードの完了が表示されればインストール成功。
+![インストール完了画面](images/z1_WinScpInstallOk.png)  
+> 確認：注意：WinSCP で Raspberry Pi Zero W に接続する際は、SSH 接続に使用するホスト名、IP アドレス、ユーザー名、パスワードを使用すること。
+
+#### 1.1.6 Raspberry Pi Zero W の電源操作
+
+本節では、Raspberry Pi Zero W の電源の入れ方と、安全に電源を切る手順を記載する。
+
+**1. 電源の入れ方**
+
+1. OSを書き込んだ microSD カードを Raspberry Pi Zero W に挿入する。
+2. 必要な周辺機器を接続する。
+3. 配線が正しく接続されていることを確認する。
+4. USBケーブルを接続する。
+5. Raspberry Pi Zero W の起動が完了するまで待つ。
+
+> 確認：OSの起動が完了し、SSH接続できれば起動成功。
+
+> 注意：電源を接続する前に、ジャンパワイヤなどの配線が正しく接続されていることを確認する。
+
+**2. 安全な電源の切り方**
+
+Raspberry Pi Zero W の電源を切る際は、OSを正常に終了してから電源を取り外す。
+
+1. Raspberry Pi Zero W に SSH 接続する。
+2. 以下のコマンドを実行する。
+
+```bash
+sudo shutdown -h now
+```
+
+3. OSの終了処理が完了するまで待つ。
+4. 終了したことを確認してから、USB電源を取り外す。
+
+> 確認：SSH接続が切断され、OSの終了処理が完了していれば電源を取り外すことができる。
+
+> 注意：OSの終了処理中に電源を取り外すと、microSDカード内のデータが破損するおそれがある。必ず終了処理が完了してから電源を取り外す。
+
+#### 1.1.7 SSH 接続の準備・接続
+
+本節では、開発 PC から Raspberry Pi Zero W に SSH 接続する手順を記載する。
+
+SSH 接続を使用することで、開発 PC から Raspberry Pi Zero W にコマンドを入力し、プログラムのビルドや実行を行うことができる。
+
+**1. Raspberry Pi Zero W の起動**
+
+1. OSを書き込んだ microSD カードを Raspberry Pi Zero W に挿入する。
+2. Raspberry Pi Zero W に必要な周辺機器を接続する。
+3. USBケーブルを接続し、Raspberry Pi Zero W を起動する。
+4. OSの起動が完了するまで待つ。
+
+**2. ネットワークの確認**
+
+コマンドプロンプトなどのターミナルで下記コマンドを実行して、Raspberry Pi Zero W が Wi-Fi に接続されていることを確認する。<br>
+```bash
+ping <ホスト名>.local
+```
+> 確認：開発 PC が Raspberry Pi Zero W と同じネットワークに接続されていることを確認する。
+
+> 確認：Raspberry Pi Imager で設定したホスト名を確認する。
+
+**3. Tera Term で SSH 接続する**
+
+1. 開発 PC で Tera Term を起動する。
+2. 「新しい接続」画面で「TCP/IP」を選択する。
+3. ホストに Raspberry Pi Zero W のホスト名または IP アドレスを入力する。
+4. サービスに「SSH」を選択する。
+5. TCPポートに「22」を入力する。
+6. 「OK」を押下する。<br>
+![tera_term設定画面](images/z1_TeraTermSetting.png) 
+7. SSH認証画面で、Raspberry Pi Imager で設定したユーザー名とパスワードを入力する。<br>
+![tera_termログイン画面](images/z1_TeraTermLogin.png) 
+
+> 確認：Raspberry Pi Zero W のコマンド入力画面が表示されれば SSH 接続成功。
+
+> 注意：SSH接続には、Raspberry Pi Imager の初期設定で SSH を有効にしておく必要がある。
+
+
+#### 1.1.8 Raspberry Pi 側の開発ツールの準備
 
 Raspberry Pi 上で C 言語のプログラムをビルド・デバッグするため、以下のツールを使用する。
 
@@ -238,6 +333,64 @@ sudo apt install -y build-essential
 > 確認：インストールが完了し、エラーが表示されなければ成功。
 ![エラーがないことの確認](images/z1_sudoaptinstall-ybuild-essential.png) 
 
+#### 1.1.5 I2C の設定
+
+本節では、Raspberry Pi Zero W で I2C 通信を使用するための設定手順を記載する。
+
+I2C は、センサーなどの周辺機器と通信するために使用するインターフェースである。
+
+**1. I2C の有効化**
+
+1. Tera Term を起動する。
+2. Raspberry Pi Zero W に SSH 接続する。
+3. 以下のコマンドを実行する。
+
+```bash
+sudo raspi-config
+```
+
+4. 設定画面から「Interface Options」を選択する。<br>
+![tera_termログイン画面](images/z1_TeraTermInterfaceOptions.png) 
+5. 「I2C」を選択する。<br>
+![tera_termログイン画面](images/z1_TeraTermSelectI2C.png) 
+6. I2Cを有効にする。<br>
+![tera_termログイン画面](images/z1_TeraTermI2C_Enable.png) 
+7. 設定を終了する。<br>
+![tera_term設定画面](images/z1_TeraTermFinSetting.png) 
+8. 下記コマンドを実行して、Raspberry Pi Zero W を再起動する。
+
+```bash
+sudo reboot
+```
+
+**2. I2C の動作確認**
+
+1. Raspberry Pi Zero W に SSH 接続する。
+2. 以下のコマンドを実行する。
+
+```bash
+ls /dev/i2c*
+```
+
+3. I2Cデバイスファイルが表示されることを確認する。<br>
+![I2Cデバイス確認画面](images/z1_TeraTermCheckI2Cdiv.png) 
+
+> 確認：`/dev/i2c-1` などのデバイスファイルが表示されれば、I2Cが有効になっていることを確認できる。
+
+**3. I2C 接続機器の確認**
+
+I2C対応機器を接続している場合は、以下のコマンドで接続機器のアドレスを確認する。
+
+```bash
+sudo i2cdetect -y 1
+```
+
+![I2Cアドレス確認](images/z1_TeraTermCheckI2CdivAddr.png) 
+
+> 確認：接続したI2C機器のアドレスが表示されれば、通信確認成功。
+
+> 注意：I2C機器を接続していない場合、アドレスが表示されないことがある。機器を接続していない状態でアドレスが表示されないことだけを理由に、設定失敗と判断しない。
+=======
 #### 1.1.6 WinSCP のインストール
 
 本節では、開発 PC と Raspberry Pi Zero W の間でファイルを転送するために使用する WinSCP のインストール手順を記載する。
