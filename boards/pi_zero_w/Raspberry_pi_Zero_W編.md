@@ -334,7 +334,7 @@ sudo apt install -y build-essential
 > 確認：インストールが完了し、エラーが表示されなければ成功。
 ![エラーがないことの確認](images/z1_sudoaptinstall-ybuild-essential.png) 
 
-#### 1.1.5 I2C の設定
+#### 1.1.9 I2C の設定
 
 本節では、Raspberry Pi Zero W で I2C 通信を使用するための設定手順を記載する。
 
@@ -391,8 +391,8 @@ sudo i2cdetect -y 1
 > 確認：接続したI2C機器のアドレスが表示されれば、通信確認成功。
 
 > 注意：I2C機器を接続していない場合、アドレスが表示されないことがある。機器を接続していない状態でアドレスが表示されないことだけを理由に、設定失敗と判断しない。
-=======
-#### 1.1.6 WinSCP のインストール
+
+#### 1.1.10 WinSCP のインストール
 
 本節では、開発 PC と Raspberry Pi Zero W の間でファイルを転送するために使用する WinSCP のインストール手順を記載する。
 
@@ -525,8 +525,6 @@ pkg-config --modversion libgpiod
 3. 接続先として CH340E に割り当てられた COM ポートを選択する。
 4. 「OK」を押下する。
 
-![TeraTerm新しい接続画面](images/z1_TeraTermNewConnection.png)
-
 > 確認：TeraTerm の画面が開き、選択した COM ポートに接続できれば成功。
 
 ### 2.2 通信設定
@@ -555,13 +553,17 @@ Raspberry Pi Zero W とシリアル通信を行うため、TeraTerm の通信設
 
 シリアル通信によって Raspberry Pi Zero W の起動メッセージが開発 PC に表示されることを確認する。
 
-1. Raspberry Pi Zero W の電源が OFF になっていることを確認する。
-
-2. TeraTerm が CH340E に割り当てられた COM ポートに接続されていることを確認する。
-
-3. Raspberry Pi Zero W の電源を ON にする。
-
-4. TeraTerm の画面に Raspberry Pi Zero W の起動メッセージが表示されることを確認する。
+1. TeraTerm を起動する。
+2. まずはRaspberry Pi Zero WとSSH接続する。
+3. 「ファイル」->「新しい接続」画面で「シリアル」を選択する。
+4. 接続先として CH340E に割り当てられた COM ポートを選択する。
+5. 「OK」を押下する。
+6. SSH接続側の画面で下記コマンドを実行して再起動する。<br>
+```bash
+sudo reboot
+```
+> 確認：TeraTerm の画面が開き、選択した COM ポートに接続できれば成功。<br>
+![TeraTerm新しい接続画面](images/z1_TeraTermNewConnection.png)
 
 > 確認：TeraTerm の画面に Raspberry Pi Zero W の起動メッセージが表示されれば成功。
 
