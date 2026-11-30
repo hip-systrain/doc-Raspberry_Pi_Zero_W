@@ -120,19 +120,19 @@ int main(void)
 pthreadを使用するプログラムは、コンパイル時に`-pthread`オプションを指定する。
 
 ```bash
-gcc -g -pthread -o thread_test thread_test.c -lgpiod
+gcc -g -pthread -o 実行ファイル名 ファイル名.c -lgpiod
 ```
 
 | オプション | 役割 |
 | ---- | ---- |
 | `-g` | デバッグ情報を生成する |
 | `-pthread` | pthreadを使用するためのコンパイル・リンク設定を行う |
-| `-o thread_test` | 出力する実行ファイル名を指定する |
+| `-o 実行ファイル名` | 出力する実行ファイル名を指定する |
 
 コンパイル後、次のコマンドでプログラムを実行する。
 
 ```bash
-./thread_test
+./実行ファイル名
 ```
 
 ### 9.3 題材5：複数タスク
