@@ -92,10 +92,7 @@ Raspberry Pi Zero Wでは、Linuxを搭載した Raspberry Pi OS 上でプログ
 | パリティ | None | パリティビットによる誤り検出を行わない設定 |
 | ストップビット | 1 bit | 1回のデータ送信の終了を示すビット数を表す |
 | フロー制御 | None | 送受信のタイミングを制御する仕組みを使用しない設定 |
-<<<<<<< HEAD
 
-=======
->>>>>>> c56f0eda2a7035952fcedf5bc8b938e185c31e8c
 ## 1. 開発環境構築
 
 本章では、Raspberry Pi Zero W で C 言語のプログラムを開発するために必要なツールとドライバを準備する。
@@ -214,7 +211,6 @@ ssh -V
 > 確認：OpenSSH のバージョンが表示されれば成功。<br>
 ![ssh -V確認](images/z1_check_ssh-V.png) 
 
-<<<<<<< HEAD
 #### 1.1.5 WinSCP のインストール
 
 本節では、開発 PC と Raspberry Pi Zero W の間でファイルを転送するために使用する WinSCP のインストール手順を記載する。
@@ -311,9 +307,6 @@ ping <ホスト名>.local
 
 
 #### 1.1.8 Raspberry Pi 側の開発ツールの準備
-=======
-#### 1.1.5 Raspberry Pi 側の開発ツールの準備
->>>>>>> c56f0eda2a7035952fcedf5bc8b938e185c31e8c
 
 Raspberry Pi 上で C 言語のプログラムをビルド・デバッグするため、以下のツールを使用する。
 
@@ -341,7 +334,6 @@ sudo apt install -y build-essential
 > 確認：インストールが完了し、エラーが表示されなければ成功。
 ![エラーがないことの確認](images/z1_sudoaptinstall-ybuild-essential.png) 
 
-<<<<<<< HEAD
 #### 1.1.5 I2C の設定
 
 本節では、Raspberry Pi Zero W で I2C 通信を使用するための設定手順を記載する。
@@ -420,7 +412,6 @@ sudo i2cdetect -y 1
 > 確認：WinSCP セットアップウィザードの完了が表示されればインストール成功。
 ![インストール完了画面](images/z1_WinScpInstallOk.png)  
 > 確認：注意：WinSCP で Raspberry Pi Zero W に接続する際は、SSH 接続に使用するホスト名、IP アドレス、ユーザー名、パスワードを使用すること。
->>>>>>> c56f0eda2a7035952fcedf5bc8b938e185c31e8c
 
 ### 1.2 ドライバのインストール
 
@@ -514,16 +505,9 @@ pkg-config --modversion libgpiod
 
 | CH340E側 | Raspberry Pi Zero W側 | 物理ピン番号 | 接続状態 |
 | -------- | --------------------- | ------------ | -------- |
-<<<<<<< HEAD
 | RXD      | GPIO14（TXD）         | 8            | 接続   |
 | GND      | GND                   | 6            | 接続     |
 | TXD      | GPIO15（RXD）         | 10           | 非接続     |
-=======
-| RXD      | GPIO14（RXD）         | 8            | 接続   |
-| GND      | GND                   | 6            | 接続     |
-| TXD      | GPIO15（TXD）         | 10           | 非接続     |
->>>>>>> c56f0eda2a7035952fcedf5bc8b938e185c31e8c
-
 
 > 注意：CH340E の信号は 5V、Raspberry Pi Zero W は 3.3V。CH340E の TXD を Raspberry Pi Zero W につなぐと、Raspberry Pi Zero W が壊れるおそれがあるため接続しない。
 
@@ -582,20 +566,6 @@ Raspberry Pi Zero W とシリアル通信を行うため、TeraTerm の通信設
 > 確認：TeraTerm の画面に Raspberry Pi Zero W の起動メッセージが表示されれば成功。
 
 > 注意：本手順では CH340E の TXD を Raspberry Pi Zero W に接続しないため、TeraTerm からコマンドを入力することはできない。起動メッセージの表示確認のみを行う。
-<<<<<<< HEAD
-=======
-
-## 1. 開発環境構築
-
-### 1.1 ツールのインストール
-### 1.2 ドライバのインストール
-### 1.3 インストールできたことの確認
-
-## 2. シリアルターミナルの使い方
-
-### 2.1 使用するツールと接続方法
-### 2.2 通信設定(ポート、ボーレートなど)
-### 2.3 動作確認
 
 ## 3. プロジェクト作成
 本手順書でいう**プロジェクト**とは、プログラムの開発に使うファイルを1つの作業フォルダにまとめたものである。
@@ -2768,4 +2738,3 @@ python no6.py
 
 Pythonはビルドを行わずに、そのまま実行できるのが利点。
 Raspberry PiはOSにPythonが含まれているので、環境構築について気を遣う必要がない。
->>>>>>> c56f0eda2a7035952fcedf5bc8b938e185c31e8c
