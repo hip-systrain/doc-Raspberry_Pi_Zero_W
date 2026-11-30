@@ -285,7 +285,8 @@ SSH 接続を使用することで、開発 PC から Raspberry Pi Zero W にコ
 ```bash
 ping <ホスト名>.local
 ```
-> 確認：開発 PC が Raspberry Pi Zero W と同じネットワークに接続されていることを確認する。<br>
+> 確認：開発 PC が Raspberry Pi Zero W と同じネットワークに接続されていることを確認する。
+
 > 確認：Raspberry Pi Imager で設定したホスト名を確認する。
 
 **3. Tera Term で SSH 接続する**
@@ -296,9 +297,9 @@ ping <ホスト名>.local
 4. サービスに「SSH」を選択する。
 5. TCPポートに「22」を入力する。
 6. 「OK」を押下する。<br>
-![tera_term設定画面](../images/z1_TeraTermSetting.png) 
-7. セキュリティ警告が表示された場合は、接続先を確認して続行する。
-8. SSH認証画面で、Raspberry Pi Imager で設定したユーザー名とパスワードを入力する。
+![tera_term設定画面](images/z1_TeraTermSetting.png) 
+7. SSH認証画面で、Raspberry Pi Imager で設定したユーザー名とパスワードを入力する。<br>
+![tera_termログイン画面](images/z1_TeraTermLogin.png) 
 
 > 確認：Raspberry Pi Zero W のコマンド入力画面が表示されれば SSH 接続成功。
 
@@ -350,10 +351,13 @@ sudo raspi-config
 ```
 
 4. 設定画面から「Interface Options」を選択する。<br>
-![tera_term設定画面](../images/z1_TeraTermSetting.png) 
-5. 「I2C」を選択する。
-6. I2Cを有効にする。
-7. 設定を終了する。
+![tera_termログイン画面](images/z1_TeraTermInterfaceOptions.png) 
+5. 「I2C」を選択する。<br>
+![tera_termログイン画面](images/z1_TeraTermSelectI2C.png) 
+6. I2Cを有効にする。<br>
+![tera_termログイン画面](images/z1_TeraTermI2C_Enable.png) 
+7. 設定を終了する。<br>
+![tera_term設定画面](images/z1_TeraTermFinSetting.png) 
 8. 下記コマンドを実行して、Raspberry Pi Zero W を再起動する。
 
 ```bash
@@ -369,7 +373,8 @@ sudo reboot
 ls /dev/i2c*
 ```
 
-3. I2Cデバイスファイルが表示されることを確認する。
+3. I2Cデバイスファイルが表示されることを確認する。<br>
+![I2Cデバイス確認画面](images/z1_TeraTermCheckI2Cdiv.png) 
 
 > 確認：`/dev/i2c-1` などのデバイスファイルが表示されれば、I2Cが有効になっていることを確認できる。
 
@@ -380,6 +385,8 @@ I2C対応機器を接続している場合は、以下のコマンドで接続�
 ```bash
 sudo i2cdetect -y 1
 ```
+
+![I2Cアドレス確認](images/z1_TeraTermCheckI2CdivAddr.png) 
 
 > 確認：接続したI2C機器のアドレスが表示されれば、通信確認成功。
 
@@ -477,9 +484,9 @@ pkg-config --modversion libgpiod
 
 | CH340E側 | Raspberry Pi Zero W側 | 物理ピン番号 | 接続状態 |
 | -------- | --------------------- | ------------ | -------- |
-| RXD      | GPIO14（RXD）         | 8            | 接続   |
+| RXD      | GPIO14（TXD）         | 8            | 接続   |
 | GND      | GND                   | 6            | 接続     |
-| TXD      | GPIO15（TXD）         | 10           | 非接続     |
+| TXD      | GPIO15（RXD）         | 10           | 非接続     |
 
 
 > 注意：CH340E の信号は 5V、Raspberry Pi Zero W は 3.3V。CH340E の TXD を Raspberry Pi Zero W につなぐと、Raspberry Pi Zero W が壊れるおそれがあるため接続しない。
