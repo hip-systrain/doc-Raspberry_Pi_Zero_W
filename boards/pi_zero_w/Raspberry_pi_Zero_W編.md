@@ -212,65 +212,35 @@ Raspberry Pi OS (32-bit) を選択し、次へを押下する。
 15. microSD カードを抜く。
 
 #### 1.1.3 TeraTermのインストール
-
-本節では、PC とマイコンをシリアル通信で接続し、データの送受信や確認をするために使用する TeraTerm のインストール手順を記載する。
-
+本節では、PC とマイコンをシリアル通信で接続し、データの送受信や確認をするために使用する TeraTerm のインストール手順を記載する。<br>
 なお、Tera TermがPCにインストールされていない場合のみ、本節の手順を実施すること。  
-
 1. 下記のリンクより、 TerTerm 公式 GitHub にアクセスする。  
-
 [TerTerm 公式 GitHub](https://github.com/TeraTermProject/teraterm/releases)
-
 1. TeraTerm 5.7.1の Assets から **teraterm-5.7.1-x64.exe** をダウンロードする。  
-
 ![TeraTermダウンロード画面](images/S1_TeraTermDownLoad.png)  
-
 1. ダウンロードした**teraterm-5.7.1-x64.exe** をダブルクリックする。
-
 ![TeraTermダウンロード選択画面](images/S1_TeraTermDownLoadSelect.png)  
-
 1. 「インストールモードの選択」画面が開かれ、**現在のユーザー用にインストール(M)(推奨)** を押下する。  
-
 ![インストールモードの選択画面](images/S1_TeraTermInstallMode.png)  
-
 1. 「セットアップに使用する言語の選択」画面が開かれ、インストール中に利用する言語を**日本語**を選択する。
-
 ![セットアップ言語選択画面](images/S1_SetupLanguageSelect.png)  
-
 1. 「使用許諾契約書の同意」画面が開かれ、同意する(A)を押下する。  
-
 ![使用許諾契約書画面](images/S1_TeraTermLicense.png)  
-
 1. 次へ(N)を押下する。  
-
 ![使用許諾契約書次へ画面](images/S1_TeraTermLicenseNext.png)    
-
 1. 「インストール先の指定」画面が開かれ、次へ(N)を押下する。  
-
 ![インストール先指定画面](images/S1_TeraTermInstallLocate.png)  
-
 1. 「コンポーネントの選択」画面が開かれ、次へ(N)を押下する。  
-
 ![コンポーネントの選択画面](images/S1_TeraTermComponent.png)  
-
 1. 「言語の選択」画面が開かれ、日本語(J)を押下する。  
-
 ![言語の選択画面](images/S1_TeraTermLangugae.png)  
-
 1. 「スタートメニューフォルダーの指定」画面が開かれ、次へ(N)を押下する。  
-
 ![スタートメニューフォルダーの指定画面](images/S1_TeraTermStartMenu.png)  
-
 1. 「追加タスクの選択」画面が開かれ、次へ(N)を押下する。  
-
 ![追加タスクの選択画面](images/S1_TeraTermAddTask.png)  
-
 1. 「インストールの準備完了」画面が開かれ、インストール(I)を押下する。  
-
 ![インストール準備完了](images/S1_TeraTermSetupOK.png)  
-
     >確認：TeraTerm セットアップウィザードの完了が表示されればインストール成功。  
-
     ![インストール完了画面](images/S1_TeraTermInstallOK.png)  
 
 #### 1.1.4 Windows OpenSSH の確認
