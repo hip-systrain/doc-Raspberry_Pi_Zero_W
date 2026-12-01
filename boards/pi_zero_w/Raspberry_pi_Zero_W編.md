@@ -309,42 +309,46 @@ Visual Studio Code（以下、VS Code）は、プログラムの作成や編集�
 
    [Visual Studio Code ダウンロードページ](https://code.visualstudio.com/download)
 
-3. Windows 用の「User Installer」を選択し、ダウンロードする。
+2. Windows 用の「User Installer」を選択し、ダウンロードする。
 
 ![インストーラをダウンロード](images/z1_VsCodeDownload.png) 
 
 ※通常は、使用している Windows のアカウントにインストールする「User Installer」を使用する。
 
-4. ダウンロードしたインストーラー（`VSCodeUserSetup-x64-1.148.0.exe`）を実行する。
+3. ダウンロードしたインストーラー（`VSCodeUserSetup-x64-1.148.0.exe`）を実行する。
 
 ![インストーラを実行](images/z1_VsCodeDownLoadSelect.png) 
 
-5. 使用許諾契約書を確認し、同意する。
+4. 使用許諾契約書を確認し、同意する。
 
 ![使用許諾契約書を確認](images/z1_VsCodeLicense.png) 
 
-6. インストール先を確認し、「次へ」をクリックする。
+5. インストール先を確認し、「次へ」をクリックする。
 
 ![インストール先を選択](images/z1_VsCodeInstallLocate.png) 
 
-7. 追加タスクの選択画面で、必要に応じて以下の項目にチェックを入れる。
+6. スタートメニューフォルダーの指定を確認し、「次へ」をクリックする。
+
+![スタートメニューフォルダーを選択](images/z1_VsCodeStartMenu.png) 
+
+7. 追加タスクの選択画面を確認し、「次へ」をクリックする。
 
 ![追加タスクを選択](images/z1_VsCodeAddTask.png) 
 
-   - 「デスクトップ上にアイコンを作成する」
-   - 「PATH への追加」
+8. GitHub Copilot CLIを確認し、「次へ」をクリックする。
+![GitHubCopilot確認](images/z1_VsCodeGitHubCopilot.png)
 
-8. 「インストール」をクリックする。
+9. 「インストール」をクリックする。
 
 ![インストール画面](images/z1_VsCodeSetupOK.png) 
 
-9. インストール完了後、「完了」をクリックする。
+10. インストール完了後、「完了」をクリックする。
 
 ![インストール完了画面](images/z1_VsCodeInstallOK.png) 
 
 
 
-#### 1.1.6 Raspberry Pi Zero W の電源操作
+#### 1.1.7 Raspberry Pi Zero W の電源操作
 
 Raspberry Pi Zero W の電源を入れる方法と、安全に電源を切る方法を説明する。
 
@@ -384,7 +388,7 @@ sudo shutdown -h now
 
 > 注意：OS の終了処理中に電源を取り外すと、microSD カード内のデータが破損するおそれがある。必ず終了処理が完了してから電源を取り外す。
 
-#### 1.1.7 SSH 接続の準備・接続
+#### 1.1.8 SSH 接続の準備・接続
 
 SSH 接続を使用すると、開発 PC から Raspberry Pi Zero W にコマンドを入力し、プログラムのビルドや実行を行える。
 
@@ -423,7 +427,7 @@ ping ホスト名.local
 > 注意：SSH 接続には、Raspberry Pi Imager の初期設定で SSH を有効にしておく必要がある。
 
 
-#### 1.1.8 Raspberry Pi 側の開発ツールの準備
+#### 1.1.9 Raspberry Pi 側の開発ツールの準備
 
 Raspberry Pi 上で C 言語のプログラムをビルド・デバッグするため、以下のツールを使用する。
 
@@ -456,7 +460,7 @@ sudo apt install -y libgpiod-dev
 
 > 確認：インストールが完了し、エラーが表示されなければ成功。
 
-#### 1.1.9 I2C の設定
+#### 1.1.10 I2C の設定
 
 I2C は、センサーなどの周辺機器と通信するためのインターフェースである。
 
