@@ -142,71 +142,135 @@ Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をイン
 > 注意：Raspberry Pi Imager で設定したホスト名・ユーザー名・パスワードは、後で SSH 接続するときに使用するため、忘れないように控えておくこと。
 
 #### 1.1.2 Raspberry Pi OS の書き込み・初期設定
+
 1. Raspberry Pi Zero Wの microSD をPCに挿入する。
+
 2. Raspberry Pi Imagerを起動する。
-3. Deviceを設定する。<br>
-Raspberry Pi Zeroを選択し、次へを押下する。<br>
+
+3. Deviceを設定する。
+
+Raspberry Pi Zeroを選択し、次へを押下する。
+
 ![Raspberry Pi Imager(1)](images/動確_1.1_RasPiOS(1).png)
-4. OS を設定する。<br>
-Raspberry Pi OS (32-bit) を選択し、次へを押下する。<br>
+
+4. OS を設定する。
+
+Raspberry Pi OS (32-bit) を選択し、次へを押下する。
+
 ![Raspberry Pi Imager(2)](images/動確_1.1_RasPiOS(2).png)
-5. ストレージを設定する。<br>
-表示されているストレージデバイスから選択し、次へを押下する。<br>
-**※ Exclude system drivesのチェックはつけておく。**<br>
+
+5. ストレージを設定する。
+
+表示されているストレージデバイスから選択し、次へを押下する。
+
+**※ Exclude system drivesのチェックはつけておく。**
+
 ![Raspberry Pi Imager(3)](images/動確_1.1_RasPiOS(3).png)
-6. hostnameを設定する。<br>
-文字、数字、ハイフンのみで入力し、次へを押下する。<br>
+
+6. hostnameを設定する。
+
+文字、数字、ハイフンのみで入力し、次へを押下する。
+
 ![Raspberry Pi Imager(4)](images/動確_1.1_RasPiOS(4).png)
-7. Localisationを設定する。<br>
+
+7. Localisationを設定する。
+
 ![Raspberry Pi Imager(5)](images/動確_1.1_RasPiOS(5).png)
-8. usernameを設定する。<br>
-小文字で、文字、数字、アンダースコア、ハイフンのみで入力、パスワードも入力を行い、次へを押下する。<br>
+
+8. usernameを設定する。
+
+小文字で、文字、数字、アンダースコア、ハイフンのみで入力、パスワードも入力を行い、次へを押下する。
+
 ![Raspberry Pi Imager(6)](images/動確_1.1_RasPiOS(6).png)
-9. Wi-Fi を設定する。<br>
+
+9. Wi-Fi を設定する。
+
 ![Raspberry Pi Imager(7)](images/動確_1.1_RasPiOS(7).png)
-10. SSH authenticationを設定する。<br>
+
+10. SSH authenticationを設定する。
+
 ![Raspberry Pi Imager(8)](images/動確_1.1_RasPiOS(8).png)
-11. Raspberry Pi Connect を設定する。<br>
+
+11. Raspberry Pi Connect を設定する。
+
 ![Raspberry Pi Imager(9)](images/動確_1.1_RasPiOS(9).png)
-12. Write を押下し、書き込みを始める。<br>
+
+12. Write を押下し、書き込みを始める。
+
 ![Raspberry Pi Imager(10)](images/動確_1.1_RasPiOS(10).png)
-13. I UNDERSTAND, ERASE AND WRITEを押下する。<br>
-書き込み時に、現在 microSD に書かれている内容を削除してから書き込むことを確認されているため、理解していることを伝える。<br>
+
+13. I UNDERSTAND, ERASE AND WRITEを押下する。
+
+書き込み時に、現在 microSD に書かれている内容を削除してから書き込むことを確認されているため、理解していることを伝える。
+
 ![Raspberry Pi Imager(11)](images/動確_1.1_RasPiOS(11).png)
-14. 書き込みが終了したらFINISH を押下する。<br>
+
+14. 書き込みが終了したらFINISH を押下する。
+
 ![Raspberry Pi Imager(12)](images/動確_1.1_RasPiOS(12).png)
+
 15. microSD カードを抜く。
 
 #### 1.1.3 TeraTermのインストール
-本節では、PC とマイコンをシリアル通信で接続し、データの送受信や確認をするために使用する TeraTerm のインストール手順を記載する。<br>
+
+本節では、PC とマイコンをシリアル通信で接続し、データの送受信や確認をするために使用する TeraTerm のインストール手順を記載する。
+
 なお、Tera TermがPCにインストールされていない場合のみ、本節の手順を実施すること。  
+
 1. 下記のリンクより、 TerTerm 公式 GitHub にアクセスする。  
+
 [TerTerm 公式 GitHub](https://github.com/TeraTermProject/teraterm/releases)
+
 1. TeraTerm 5.7.1の Assets から **teraterm-5.7.1-x64.exe** をダウンロードする。  
+
 ![TeraTermダウンロード画面](images/S1_TeraTermDownLoad.png)  
+
 1. ダウンロードした**teraterm-5.7.1-x64.exe** をダブルクリックする。
+
 ![TeraTermダウンロード選択画面](images/S1_TeraTermDownLoadSelect.png)  
+
 1. 「インストールモードの選択」画面が開かれ、**現在のユーザー用にインストール(M)(推奨)** を押下する。  
+
 ![インストールモードの選択画面](images/S1_TeraTermInstallMode.png)  
+
 1. 「セットアップに使用する言語の選択」画面が開かれ、インストール中に利用する言語を**日本語**を選択する。
+
 ![セットアップ言語選択画面](images/S1_SetupLanguageSelect.png)  
+
 1. 「使用許諾契約書の同意」画面が開かれ、同意する(A)を押下する。  
+
 ![使用許諾契約書画面](images/S1_TeraTermLicense.png)  
+
 1. 次へ(N)を押下する。  
+
 ![使用許諾契約書次へ画面](images/S1_TeraTermLicenseNext.png)    
+
 1. 「インストール先の指定」画面が開かれ、次へ(N)を押下する。  
+
 ![インストール先指定画面](images/S1_TeraTermInstallLocate.png)  
+
 1. 「コンポーネントの選択」画面が開かれ、次へ(N)を押下する。  
+
 ![コンポーネントの選択画面](images/S1_TeraTermComponent.png)  
+
 1. 「言語の選択」画面が開かれ、日本語(J)を押下する。  
+
 ![言語の選択画面](images/S1_TeraTermLangugae.png)  
+
 1. 「スタートメニューフォルダーの指定」画面が開かれ、次へ(N)を押下する。  
+
 ![スタートメニューフォルダーの指定画面](images/S1_TeraTermStartMenu.png)  
+
 1. 「追加タスクの選択」画面が開かれ、次へ(N)を押下する。  
+
 ![追加タスクの選択画面](images/S1_TeraTermAddTask.png)  
+
 1. 「インストールの準備完了」画面が開かれ、インストール(I)を押下する。  
+
 ![インストール準備完了](images/S1_TeraTermSetupOK.png)  
+
     >確認：TeraTerm セットアップウィザードの完了が表示されればインストール成功。  
+
     ![インストール完了画面](images/S1_TeraTermInstallOK.png)  
 
 #### 1.1.4 Windows OpenSSH の確認
@@ -214,6 +278,7 @@ Raspberry Pi OS (32-bit) を選択し、次へを押下する。<br>
 Windows OpenSSH は、開発 PCから Raspberry Pi Zero W に SSH 接続したり、ファイルを転送したりするために使用する。
 
 1. コマンドプロンプトを起動する。
+
 2. 以下のコマンドを実行する。
 
 ```cmd
@@ -222,28 +287,44 @@ ssh -V
 
 3. OpenSSH のバージョンが表示されることを確認する。
 
-> 確認：OpenSSH のバージョンが表示されれば成功。<br>
+> 確認：OpenSSH のバージョンが表示されれば成功。
+
 ![ssh -V確認](images/z1_check_ssh-V.png) 
 
 #### 1.1.5 WinSCP のインストール
 
 WinSCP が未インストールの場合は、以下の手順でインストールする。
 
-1. 下記のリンクより、 WinSCP 公式にアクセスする。<br>
+1. 下記のリンクより、 WinSCP 公式にアクセスする。
+
 [WinSCP 公式](https://winscp.net/download/WinSCP-6.5.5-Setup.exe/download)
+
 2. WinSCP-6.5.5-Setup.exe をダウンロードする。
+
 ![WinSCPダウンロード画面](images/z1_WinScpDownload.png) 
+
 3. ダウンロードした WinSCP-6.5.5-Setup.exe をダブルクリックする。
+
 ![WinSCPダウンロード選択画面](images/z1_WinScpDownLoadSelect.png) 
+
 4. 「使用許諾契約書の同意」画面が開かれ、許諾(A)を押下する。
+
 ![使用許諾契約書画面](images/z1_WinScpLicense.png) 
+
 5. 「セットアップ形式」画面が開かれ、次へ(N)を押下する。
+
 ![セットアップ形式画面](images/z1_WinScpSetupStlye.png) 
+
 > 確認：インターフェーススタイルはコマンダーを選択すること。
+
 6. 「インストール準備完了」画面が開かれ、インストール(I)を押下する。
+
 ![インストール準備完了画面](images/z1_WinScpSetupOk.png) 
+
 > 確認：WinSCP セットアップウィザードの完了が表示されればインストール成功。
+
 ![インストール完了画面](images/z1_WinScpInstallOk.png) 
+
 > 確認：WinSCP で Raspberry Pi Zero W に接続する際は、SSH 接続に使用するホスト名、IP アドレス、ユーザー名、パスワードを使用すること。
 
 #### 1.1.6 Raspberry Pi Zero W の電源操作
@@ -253,9 +334,13 @@ Raspberry Pi Zero W の電源を入れる方法と、安全に電源を切る方
 **1. 電源の入れ方**
 
 1. OS を書き込んだ microSD カードを Raspberry Pi Zero W に挿入する。
+
 2. 必要な周辺機器を接続する。
+
 3. 配線が正しく接続されていることを確認する。
+
 4. USB ケーブルを接続する。
+
 5. Raspberry Pi Zero W の起動が完了するまで待つ。
 
 > 確認：OS の起動が完了し、SSH 接続できれば起動成功。
@@ -267,6 +352,7 @@ Raspberry Pi Zero W の電源を入れる方法と、安全に電源を切る方
 Raspberry Pi Zero W の電源を切る際は、OS を正常に終了してから電源を取り外す。
 
 1. Raspberry Pi Zero W に SSH 接続する。
+
 2. 以下のコマンドを実行する。
 
 ```bash
@@ -274,6 +360,7 @@ sudo shutdown -h now
 ```
 
 3. OS の終了処理が完了するまで待つ。
+
 4. 終了したことを確認してから、USB 電源を取り外す。
 
 > 確認：SSH 接続が切断され、OS の終了処理が完了していれば電源を取り外すことができる。
@@ -297,13 +384,21 @@ ping ホスト名.local
 **2. SSH 接続**
 
 1. 開発 PC で Tera Term を起動する。
+
 2. 「新しい接続」画面で「TCP/IP」を選択する。
+
 3. ホストに Raspberry Pi Zero W のホスト名または IP アドレスを入力する。
+
 4. サービスに「SSH」を選択する。
+
 5. TCP ポートに「22」を入力する。
-6. 「OK」を押下する。<br>
+
+6. 「OK」を押下する。
+
 ![tera_term設定画面](images/z1_TeraTermSetting.png) 
-7. SSH 認証画面で、Raspberry Pi Imager で設定したユーザー名とパスワードを入力する。<br>
+
+7. SSH 認証画面で、Raspberry Pi Imager で設定したユーザー名とパスワードを入力する。
+
 ![tera_termログイン画面](images/z1_TeraTermLogin.png) 
 
 > 確認：Raspberry Pi Zero W のコマンド入力画面が表示されれば SSH 接続成功。
@@ -323,7 +418,9 @@ Raspberry Pi 上で C 言語のプログラムをビルド・デバッグする�
 | libgpiod | GPIO の操作          |
 
 1. Tera Term を起動する。
+
 2. Raspberry Pi Zero W に SSH 接続する。
+
 3. パッケージ情報を更新する。
 
 ```bash
@@ -337,6 +434,7 @@ sudo apt install -y build-essential
 ```
 
 > 確認：インストールが完了し、エラーが表示されなければ成功。
+
 ![エラーがないことの確認](images/z1_sudoaptinstall-ybuild-essential.png) 
 
 #### 1.1.9 I2C の設定
@@ -346,21 +444,31 @@ I2C は、センサーなどの周辺機器と通信するためのインター�
 **1. I2C の有効化**
 
 1. Tera Term を起動する。
+
 2. Raspberry Pi Zero W に SSH 接続する。
+
 3. 以下のコマンドを実行する。
 
 ```bash
 sudo raspi-config
 ```
 
-4. 設定画面から「Interface Options」を選択する。<br>
+4. 設定画面から「Interface Options」を選択する。
+
 ![tera_termログイン画面](images/z1_TeraTermInterfaceOptions.png) 
-5. 「I2C」を選択する。<br>
+
+5. 「I2C」を選択する。
+
 ![tera_termログイン画面](images/z1_TeraTermSelectI2C.png) 
-6. I2C を有効にする。<br>
+
+6. I2C を有効にする。
+
 ![tera_termログイン画面](images/z1_TeraTermI2C_Enable.png) 
-7. 設定を終了する。<br>
+
+7. 設定を終了する。
+
 ![tera_term設定画面](images/z1_TeraTermFinSetting.png) 
+
 8. 下記コマンドを実行して、Raspberry Pi Zero W を再起動する。
 
 ```bash
@@ -370,13 +478,15 @@ sudo reboot
 **2. I2C の動作確認**
 
 1. Raspberry Pi Zero W に SSH 接続する。
+
 2. 以下のコマンドを実行する。
 
 ```bash
 ls /dev/i2c*
 ```
 
-3. I2C デバイスファイルが表示されることを確認する。<br>
+3. I2C デバイスファイルが表示されることを確認する。
+
 ![I2C デバイス確認画面](images/z1_TeraTermCheckI2Cdiv.png) 
 
 > 確認：`/dev/i2c-1` などのデバイスファイルが表示されれば、I2C が有効になっていることを確認できる。
@@ -400,14 +510,21 @@ sudo i2cdetect -y 1
 本手順では、CH340E USB シリアル変換モジュールを開発 PC で認識させるためのドライバを準備する。
 
 1. CH340E USB シリアル変換モジュールを開発 PC に接続する。
+
 2. Windows のデバイスマネージャーを起動する。
+
 3. 「ポート（COM と LPT）」に接続した機器が表示されるか確認する。
+
 4. 機器が認識されない場合は、CH340E 用ドライバを入手する。
+
 5. ダウンロードしたドライバのインストーラーを実行する。
+
 6. 画面の指示に従ってインストールする。
+
 7. 必要に応じて USB シリアル変換モジュールを接続し直す。
 
-> 確認：「ポート（COM と LPT）」に USB-SERIAL CH340 などの機器が表示されれば成功。<br>
+> 確認：「ポート（COM と LPT）」に USB-SERIAL CH340 などの機器が表示されれば成功。
+
 ![デバイスマネージャーの確認](images/z1_check_USBport.png)
 
 > 注意：ドライバの名称や表示内容は、ドライバのバージョンによって異なる場合がある。
@@ -419,6 +536,7 @@ sudo i2cdetect -y 1
 #### 1.3.1 開発 PC側の確認
 
 1. コマンドプロンプトを起動する。
+
 2. 以下のコマンドを実行する。
 
 ```cmd
@@ -426,16 +544,21 @@ ssh -V
 ```
 
 3. OpenSSH のバージョンが表示されることを確認する。
+
 4. Tera Term を起動できることを確認する。
+
 5. デバイスマネージャーで CH340E が認識されていることを確認する。
 
-> 確認：各ツールが起動でき、CH340E が認識されていれば成功。<br>
+> 確認：各ツールが起動でき、CH340E が認識されていれば成功。
+
 ![デバイスマネージャーの確認](images/z1_check_USBport.png)
 
 #### 1.3.2 Raspberry Pi 側の確認
 
 1. Tera Term を起動する。
+
 2. Raspberry Pi Zero W に SSH 接続する。
+
 3. GCC のバージョンを確認する。
 
 ```bash
@@ -460,7 +583,8 @@ gdb --version
 pkg-config --modversion libgpiod
 ```
 
-> 確認：各ツールのバージョンが表示されれば成功。<br>
+> 確認：各ツールのバージョンが表示されれば成功。
+
 ![各ツールのバージョン確認](images/z1_checkToolVer.png)
 
 ## 2. シリアルターミナルの使い方
@@ -483,6 +607,7 @@ pkg-config --modversion libgpiod
 #### 2.1.2 Raspberry Pi と CH340E の接続
 
 1. Raspberry Pi Zero W の電源が OFF になっていることを確認する。
+
 2. CH340E USB シリアル変換モジュールと Raspberry Pi Zero W の GPIO ピンをジャンパーワイヤーで接続する。
 
 | CH340E側 | Raspberry Pi Zero W側 | 物理ピン番号 | 接続状態 |
@@ -496,6 +621,7 @@ pkg-config --modversion libgpiod
 ![Raspberry Pi Zero WとCH340Eの接続図](images/z1_SerialConnection.png)
 
 3. CH340E USB シリアル変換モジュールを USB ケーブルで開発PCに接続する。
+
 4. Raspberry Pi Zero W の電源を ON にする。
 
 > 確認：CH340E が開発PCに接続され、Raspberry Pi Zero W の電源が ON になっていれば成功。
@@ -503,8 +629,11 @@ pkg-config --modversion libgpiod
 #### 2.1.3 TeraTerm の起動と接続
 
 1. TeraTerm を起動する。
+
 2. 「新しい接続」画面で「シリアル」を選択する。
+
 3. 接続先として CH340E に割り当てられた COM ポートを選択する。
+
 4. 「OK」を押下する。
 
 > 確認：TeraTerm の画面が開き、選択した COM ポートに接続できれば成功。
@@ -514,6 +643,7 @@ pkg-config --modversion libgpiod
 Raspberry Pi Zero W とシリアル通信を行うため、TeraTerm の通信設定を行う。
 
 1. TeraTerm のメニューから「設定」→「シリアルポート」を選択する。
+
 2. 以下の通信設定を行う。
 
 | 設定項目       | 設定値                             |
@@ -536,15 +666,22 @@ Raspberry Pi Zero W とシリアル通信を行うため、TeraTerm の通信設
 シリアル通信によって Raspberry Pi Zero W の起動メッセージが開発 PC に表示されることを確認する。
 
 1. TeraTerm を起動する。
+
 2. まずはRaspberry Pi Zero WとSSH接続する。
+
 3. 「ファイル」->「新しい接続」画面で「シリアル」を選択する。
+
 4. 接続先として CH340E に割り当てられた COM ポートを選択する。
+
 5. 「OK」を押下する。
-6. SSH接続側の画面で下記コマンドを実行して再起動する。<br>
+
+6. SSH接続側の画面で下記コマンドを実行して再起動する。
+
 ```bash
 sudo reboot
 ```
-> 確認：TeraTerm の画面が開き、選択した COM ポートに接続できれば成功。<br>
+> 確認：TeraTerm の画面が開き、選択した COM ポートに接続できれば成功。
+
 ![TeraTerm新しい接続画面](images/z1_TeraTermNewConnection.png)
 
 > 確認：TeraTerm の画面に Raspberry Pi Zero W の起動メッセージが表示されれば成功。
