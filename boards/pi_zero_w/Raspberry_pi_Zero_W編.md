@@ -207,7 +207,7 @@ Raspberry Pi OS (32-bit) を選択し、次へを押下する。
 
 11. Raspberry Pi Connect を設定する。
 
-![Raspberry Pi Imager(09)](images/動確_1.1_RasPiOS(9).png)
+![Raspberry Pi Imager(09)](images/動確_1.1_RasPiOS(09).png)
 
 > 確認：Raspberry Pi Connect は無効に設定する。
 
