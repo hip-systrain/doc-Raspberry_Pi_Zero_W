@@ -3278,7 +3278,7 @@ gcc -g -pthread -o no6 no6.c -lgpiod
 8. `continue`コマンドで次のブレークポイントまで実行する。
 -->
 
-## 10. Python編【追加章】
+## 10. Python編
 
 この章では、Pythonを使用してこれまでの課題で与えられたことを再度実装することで、C言語とPythonの違いを確認する。
 Raspberry Pi OSにはあらかじめPythonがインストールされており、コンパイル(ビルド)を行わずに実行できるため、ハードウェア制御の動作検証を素早く実施できる。
@@ -3309,6 +3309,14 @@ sudo apt install -y python3-gpiozero python3-serial
 
 ![ライブラリインストール](images/library.png)
 > 確認: 上記実行結果のようにエラーが表示されず、実行結果が表示されていれば、問題なし。
+
+#### プロジェクトの作成
+
+[3.1新規プロジェクトの作成 - 開発PCに作業フォルダを作成する](#31-新規プロジェクトの作成)と同じ手順を実施し、開発PCに新規プロジェクトを作成する。
+
+![プロジェクト作成_python](images/python_project.png)
+ここでは、Python というフォルダをプロジェクト名とした。
+このフォルダに、Python のソースコードを置く。
 
 ### 10.1.2 サンプルプログラムの実行
 
@@ -3352,10 +3360,112 @@ python sw1test5.py
 
 > 確認: SW1(白スイッチ)が押されるたびにCLI上に"Trigger SW Detected!"と表示されることを確認する。
 
-### 10.2.0 Pythonでの実装と実行
+### 10.1.3 Pythonプログラムのデバッグ
 
-ここでは、第4,9章でC言語を使用して書かれたプログラムをPythonで書くことになっている。
-お題は下記の通りとなっている。
+Pythonのプログラムをデバッグするためには手段が大きく二つに分かれている。
+
+- Pythonのデバッグ機能であるpbdを使う
+- print()のログ出力を使ったデバッグ。
+
+ここでは、pbd機能を使ってPythonのデバッグを実施することを説明する。
+
+1.以下のコマンドを実行してpdbを起動する。
+
+```bash
+python -m pdb sw1test5.py
+```
+
+2.pdbのコマンド入力画面が表示されることを確認する。
+>確認 : ```(Pdb)```と表示されれば成功
+
+![pdb起動](images/pdb_launch.png)
+
+#### プログラムの実行
+
+1. 以下のコマンドを実行してプログラムを開始する。
+
+```bash
+r
+```
+
+2. プログラムが最後まで実行されることを確認する。
+
+![pdb実行](images/pdb_run.png)
+>確認 : sys.exit()が表示され、プログラムが正常に停止したことを確認できれば成功。 
+
+3. デバッグの終了
+以下のコマンドを実施してpdbを終了する。
+
+```bash
+q
+```
+
+#### ブレークポイントの設定
+
+pdbのデバッグでは、デバッグ対象のPythonソースにbreakpoint()を追加し、ブレークポイントを設定する。
+
+<details>
+    <summary>sw1test5.py</summary>
+
+```py
+import gpiozero
+import time
+import sys
+import os
+
+# 出力ピン番号をBCMで指定する
+LED1 = gpiozero.DigitalOutputDevice(pin=17)   # LED1のBCM番号の指定
+LED2 = gpiozero.DigitalOutputDevice(pin=27)   # LED2のBCM番号の指定
+LED3 = gpiozero.DigitalOutputDevice(pin=22)   # LED3のBCM番号の指定
+SW1 = gpiozero.DigitalInputDevice(pin=24, pull_up=False)   # 白のタクトSW(SW1)
+
+# 白のタクトSW(SW1)を押すことによりLEDが順番に点灯
+while True:
+    time.sleep(0.5)
+    breakpoint()            #ここで置くことでボタン押下前のSW1の状態を把握したい。
+    if ( SW1.value == True ):
+        breakpoint()        #ここで置くことでボタン押下後のSW1の状態を把握したい。
+        print("Trigger SW Detected!")
+        LED1.on()       # LED1のBCM番号に1を出力（LED点灯）
+        time.sleep(1.0)
+        LED1.off()      # LED1のBCM番号に0を出力（LED消灯）
+        LED2.on()       # LED2のBCM番号に1を出力（LED点灯）
+        time.sleep(1.0)
+        LED2.off()      # LED2のBCM番号に0を出力（LED消灯）
+        LED3.on()       # LED3のBCM番号に1を出力（LED点灯）
+        time.sleep(1.0)
+        LED3.off()      # LED3のBCM番号に0を出力（LED消灯）
+        # クリーンアップして終了
+        LED1.close()                 # クリーンアップ（初期設定に戻す）
+        LED2.close()                 # クリーンアップ（初期設定に戻す）
+        LED3.close()                 # クリーンアップ（初期設定に戻す）
+        sys.exit()
+```
+
+</details>
+
+上記のプログラムと同様にbrakepoint()を設定し、下記コマンドを実行する。
+
+![デバッグ](images/pdb_brakepoint.png)
+
+pdbで使用するコマンドは下記となっている。
+
+- **``` r ``` (run) :** プログラムを実行する
+- **```n```（next）:** 現在の行を実行し、次の行へ進む（関数の中に入らない）
+- **```s```（step）:** 次の行へ進む（関数呼び出しがあれば中に入る）
+- **```p <変数名>``` （print）:** 指定した変数や式の値を表示する
+- **```l```（list）:** 現在位置周辺のソースコードを表示する
+- **```c```（continue）:** 次のブレークポイント（または終了）まで実行を続ける
+- **```q```（quit）:** デバッガを終了する
+
+![デバッグ](images/pdb.png)
+
+ここでは、SW1(白スイッチ)押下時に ```p SW1.value```を実行することで、値の変化を確認している。
+
+### 10.2 Pythonでの実装と実行
+
+ここでは、第4,9章でC言語を使用して書かれたプログラムをPythonで実装し、実行する。
+題材は次に示す。
 
 - **題材1 :** 赤LEDを0.5秒ごとに点滅
 - **題材2 :** 白スイッチを押している間だけ赤LEDを点灯
@@ -3366,11 +3476,25 @@ python sw1test5.py
 
 C言語で作成したプログラム同様、開発PC上でプログラムを作成し、SCP(WinSCP)を使用してRaspberry Pi上へ転送。 Raspberry Pi OS上でプログラムを実行する流れとなっている。
 
-### 10.2.1 題材1:赤LEDを0.5秒ごとに点滅
+### 10.2.1 題材1 : LED 点滅
 
-- **①作るもの :** 赤LEDを0.5秒間隔で点滅させる。
-- **②配線 :** LED1(赤) = BCM 17
-- **③プログラム :** 使うライブラリ gpiozero
+- **①作るもの :** aspberry Pi Zero W でプログラムを実行すると、IoT 学習 HAT の赤 LED が 0.5 秒ずつ点灯と消灯を繰り返す。
+- **②配線 :** [4.1 題材1 : LED 点滅](#41-題材-1-led-点滅)を参考にすること。
+- **③プログラム :** 
+1. 開発 PC の VS Code で、作業フォルダ ```python``` を開く。
+2. 作業フォルダ ```python ``` 内に、ソースファイル ```no1.py``` を作成する。
+
+![デバッグ](images/no1_python.png)
+
+3. ```no1.py``` にサンプルプログラムの内容と次のヒントを基に実装する。
+
+- ```from gpiozero import LED``` LEDを扱う為の機能を```gpiozero```から読み込む。
+- ```LED(17)``` 赤LEDのBCM番号を指定。
+- ```<var>.on()``` LEDのオン
+- ```<var>.off()``` LEDのオフ
+- ```.close()``` 使い終わったGPIOリソースを解放する。
+
+もしくは、次のコードを記述して保存する。
 
 <details>
     <summary>no1.py</summary>
@@ -3380,20 +3504,29 @@ C言語で作成したプログラム同様、開発PC上でプログラムを�
 import time
 from gpiozero import LED
 
-COUNT = 5                            # 繰り返し
-r_led = LED(17)                      # LED1のBCM番号の指定
+r_led = LED(17)  # LED1のBCM番号の指定
 
 try:
-   print("LED点灯テスト")
-   for i in range(COUNT, 0, -1):
-      remain = COUNT - i + 1
-      print("点灯回数", remain)
-      r_led.on()
-      time.sleep(0.5)
-      r_led.off()
-      time.sleep(0.5)
+    print("LED点灯テスト（Ctrl+Cで停止）")
+    count = 0
+    while True:
+        try:
+            r_led.on()
+            time.sleep(0.5)
+            r_led.off()
+            time.sleep(0.5)
+        except KeyboardInterrupt:
+            # Ctrl+C は外側へ渡してループを抜ける
+            raise
+        except Exception as e:
+            # それ以外の例外では止まらず、ログを出して続行
+            print("エラーが発生しましたが継続します:", e)
+            time.sleep(0.5)
+except KeyboardInterrupt:
+    print("\nCtrl+C を検知したため停止します")
 finally:
-   r_led.close()
+    r_led.off()
+    r_led.close()
 ```
 
 </details>
@@ -3401,14 +3534,21 @@ finally:
 - **④実行:**
 ![No1_転送](images/no1_tensou.png)
 
-WinSCP上でソースコードをRaspberry Pi上の任意のディレクトリに転送し、Raspberry Pi上のディレクトリで実行。
+1. WinSCP上でソースコードをRaspberry Pi上の任意のディレクトリに転送する。
+※```home/<usr>/sandbox/chap10```を Raspberry Pi 上でのプログラム格納場所として設定している。
+
+2. 下記コマンドを実行
 
 ```bash
 python no1.py
 ```
 
 - **⑤動作確認:**
-![題材1_動作結果](images/no1_result.png)
+    > 確認:IoT 学習 HAT の赤 LED が約 0.5 秒ずつ点灯と消灯を繰り返すことを確認したら成功。
+
+    動作を停止する場合は、Tera Term の SSH 画面で `Ctrl+C` を入力する。
+
+    > 確認: 赤 LED が消灯し、Tera Term の SSH 画面がコマンド入力待ちに戻れば成功。
 
 ### 10.2.2 題材2:白スイッチを押している間だけ赤LEDを点灯
 
