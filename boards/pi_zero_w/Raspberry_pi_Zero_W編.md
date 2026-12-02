@@ -252,131 +252,228 @@
 
 ## 4. コーディング・ビルド・書込み(RTOSなし)
 
-本章では、Raspberry Pi Zero W と IoT 学習 HAT を使い、「LED 点滅」「ボタン入力」「UART 出力」「タイマ割込み」の 4 つの題材に取り組む。
+本章では、IoT 学習 HAT を取り付けた Raspberry Pi Zero W で、次の 4 つの題材を実施する。本ボードでの「書込み」は、開発 PC からソースファイルを転送し、Raspberry Pi Zero W 上でビルドして実行することにあたる。
 
-#### **各題材に共通する作業の流れ**
 
-第 3 章で用意した作業フォルダと `Makefile` を使う。ソースを修正したときは、保存したファイルを再転送してからビルドする。
+### 各題材に共通する作業の流れ
 
 ```mermaid
 flowchart TD
-    subgraph pc["開発 PC"]
-        edit["VS Code で C ソースを作成・保存"]
-        send["開発 PC のターミナルから scp で転送"]
-        edit --> send
+    subgraph prep["題材を実施する前の準備"]
+        connect["Raspberry Pi Zero W に接続する"]
+        folder["作業フォルダと Makefile を用意する"]
+        copy["作業フォルダを転送する"]
+        version["libgpiod のバージョンを確認する"]
+        connect --> folder --> copy --> version
     end
-    subgraph pi["Raspberry Pi Zero W"]
-        build["Raspberry Pi Zero W のターミナルでビルド"]
-        run["実行ファイルを起動"]
-        build --> run
+
+　　subgraph work["各題材の作業"]
+        goal["① 作るもの"] --> wiring["② 配線"]
+        wiring --> program["③ プログラム"]
+        program --> build["④ ビルドと書込み"]
+        build --> check["⑤ 動作確認"]
     end
-    send --> build
-    run --> check["LED や受信画面で動作を確認"]
-    check -->|ソースを修正するとき| edit
+
+    version --> goal
+
+    classDef prepStep fill:#F2F7FC,stroke:#7498B8,color:#173650
+    classDef workStep fill:#F1F8F5,stroke:#75A28E,color:#1B4337
+    class connect,folder,copy,version prepStep
+    class goal,wiring,program,build,check workStep
 ```
 
-#### **各題材を実施する前の準備**
+### 題材を実施する前の準備
 
-開発 PC でフォルダを1つ作成し、その中に次のソースファイル(.c)を作成する。<br>
-各ソースファイルのプログラムは、4.1節～4.4節の「③ プログラム」のコードを記述する。
+#### Raspberry Pi Zero W に接続する
 
-| フォルダ名 | 用途 |
-| --- | --- |
-| (作業場所がわかるもの) | **4.1 題材1: LED点滅**、<br>**4.2 題材2: ボタン入力**、<br>**4.3 題材3: UART 出力**、<br>**4.4 題材4: タイマ割込み**<br>で使用する。 |
+IoT 学習 HAT を取り付け、第 1 章の方法で起動した Raspberry Pi Zero W を使用する。
 
-| ソースファイル(.c)名 | 用途 |
-| --- | --- |
-| `no1.c` | **4.1 題材1: LED点滅**で使用する。 |
-| `no2.c` | **4.2 題材2: ボタン入力**で使用する。 |
-| `no3.c` | **4.3 題材3: UART 出力**で使用する。|
-| `no4.c` | **4.4 題材4: タイマ割込み**で使用する。|
+1. 開発 PC の WinSCP で、Raspberry Pi Zero W にログインする。
+
+   > 確認: Raspberry Pi Zero W 側のファイル一覧が表示されれば成功。
+
+2. 開発 PC の Tera Term で、同じ Raspberry Pi Zero W に WinSCP と同じユーザー名で SSH 接続する。
+
+   > 確認: ログインしたユーザー名とホスト名が表示され、コマンドを入力できれば成功。
+
+WinSCP はファイルの転送に、Tera Term の SSH 画面はビルドと実行に使用する。作業中は両方の接続を維持する。
+
+#### 作業フォルダと Makefile を用意する
+
+1. 開発 PC のエクスプローラーで、任意の保存先に作業フォルダ `pi_zero_w` を作成する。
+
+   ![開発 PC に作成した作業フォルダ](images/z2_desktop_folder.png)
+
+2. VS Code の［ファイル］→［フォルダーを開く］で、`pi_zero_w` を開く。
+3. VS Code の［新しいファイル］で、作業フォルダの直下に `Makefile` を作成する。
+
+   > 確認: `pi_zero_w` の下に、大文字の `M` で始まる拡張子のない `Makefile` が表示されれば成功。
+
+   ![VS Code で作業フォルダに作成した Makefile](images/z2_vscode_create_makefile.png)
+
+4. `Makefile` に次の内容を記述し保存する。
+
+   ```makefile
+   # C のコンパイラ、言語規格、警告、デバッグ情報の設定
+   CC = gcc
+   CFLAGS += -std=c11 -Wall -Wextra -g
+
+   # Raspberry Pi Zero W の GPIO を操作するライブラリの設定
+   CPPFLAGS += $(shell pkg-config --cflags libgpiod)
+   LDLIBS += $(shell pkg-config --libs libgpiod)
+
+   # 作業フォルダ直下のソースファイル(.c)から実行ファイル名を求める
+   SOURCES := $(wildcard *.c)
+   PROGRAMS := $(SOURCES:.c=)
+
+   .PHONY: all
+   all: $(PROGRAMS)
+
+   # .c からコンパイルされた .o とライブラリをリンクして実行ファイルを作る
+   $(PROGRAMS): %: %.o ; $(CC) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+   ```
+
+
+この `Makefile` は 4 つの題材で共用する。Raspberry Pi Zero W 上で `make` を実行すると、その時点で作業フォルダにある各 `.c` ファイルを対象に、必要な実行ファイルをビルドする。
+
+#### 作業フォルダを転送する
+
+1. WinSCP の開発 PC 側で、作成した `pi_zero_w` が一覧に表示されるように、1 つ上のフォルダを開く。
+2. WinSCP の Raspberry Pi Zero W 側で、ログインしたユーザーのホームフォルダを開く。
+
+   ![WinSCP で開いた Raspberry Pi Zero W 側のホームフォルダ](images/z2_winscp_home.png)
+
+3. 開発 PC 側の `pi_zero_w` を、Raspberry Pi Zero W 側のホームフォルダにドラッグ＆ドロップする。
+
+   ![WinSCP で作業フォルダごと転送する操作](images/z2_winscp_drag_and_drop.png)
+
+   > 確認: 転送後、Raspberry Pi Zero W 側の一覧に `pi_zero_w` が表示されれば成功。
+
+   ![Raspberry Pi Zero W 側に表示された作業フォルダ](images/z2_winscp_forward_check.png)
+
+4. Raspberry Pi Zero W 側に届いた `pi_zero_w` を開く。
+
+   > 確認: フォルダ内に `Makefile` が表示されれば成功。
+
+   ![転送先にある Makefile](images/z2_winscp_folder_forward_check.png)
 
 #### libgpiod のバージョンを確認する
 
-本章では、IoT 学習 HAT の GPIO を操作するために `libgpiod` の 2 系を使用する。最初の題材に取り組む前に、Pi に SSH 接続した Tera Term の画面で、次のコマンドを実行する。
+1. Tera Term の **SSH 画面**で、HAT の GPIO 操作に使うライブラリ `libgpiod` のバージョンを確認する。
 
-```bash
-pkg-config --modversion libgpiod
-```
+   ```bash
+   pkg-config --modversion libgpiod
+   ```
 
-> 確認: `2.2.1` など、`2.` で始まるバージョンが表示されれば成功。
-> `1.` で始まる場合やエラーが表示される場合は、第 1 章の開発環境構築を確認する。
+   > 確認: `2.2.1` など、`2.` で始まるバージョンが表示されれば成功。この章のコードは `libgpiod` 2 系を使用する。
 
+   ![Tera Term の SSH 画面に表示された libgpiod のバージョン](images/z2_teratrem_ver.png)
+
+   > 注意: `1.` で始まる場合やパッケージが見つからない場合は、第 1 章で開発パッケージの設定を確認する。
 
 ### 4.1 題材 1: LED 点滅
 
 #### ① 作るもの
-Raspberry Pi Zero W でプログラムを実行すると、IoT 学習 HAT の赤 LED が 0.5 秒間の点灯と 0.5 秒間の消灯を繰り返す。
+
+Raspberry Pi Zero W でプログラムを実行すると、IoT 学習 HAT の赤 LED が 0.5 秒ずつ点灯と消灯を繰り返す。
 
 #### ② 配線
 
-第 1 章で取り付けた HAT を使用する。赤 LED は GPIO17（物理ピン 11）につながっており、研修用 HAT では High で点灯する。
+IoT 学習 HAT に搭載されている赤 LED（LED1）を使用する。赤 LED は GPIO17（物理ピン 11）に接続されている。HAT が取り付け済みの場合、この題材での追加配線は不要である。<br>
 
-```mermaid
-flowchart LR
-    gpio["GPIO17（物理ピン 11・出力）"] --> led["IoT 学習 HAT の赤 LED"]
-```
+![alt text](images/z2_led_blink.png)
 
 #### ③ プログラム
 
-1. **Raspberry Pi Zero W のターミナル**で `pkg-config --modversion libgpiod` を実行する。HAT の GPIO 操作に使う `libgpiod` のバージョンを調べる。
+1. 開発 PC の VS Code で、作業フォルダ `pi_zero_w` を開く。
+1. 作業フォルダ `pi_zero_w` 内に、ソースファイル `no1.c` を作成する。 <br>
+![alt text](images/z2_vscode_create_no1_c.png)
+2. `no1.c` に次のコードを記述して保存する。
 
-   表示が `2.` で始まることを確認する。`1.` で始まる場合やエラーが表示される場合は、第 1 章の使用環境を確認する。
 
-2. 開発 PC の VS Code で、3.1 節で作成した作業フォルダを開く。次のコードを入力し、作業フォルダの直下に `led_blink.c` として保存する。`blink_led` で、`nanosleep` による 0.5 秒の待機をはさみながら LED の出力を切り替える。
-
-   ```c
+    ```c
     #define _POSIX_C_SOURCE 200809L
+
     #include <gpiod.h>
+    #include <signal.h>
     #include <stdlib.h>
     #include <time.h>
 
     #define CHIP_PATH "/dev/gpiochip0"
     #define LED_PIN 17U
-    #define BLINK_COUNT 5
     #define HALF_SECOND_NS 500000000L
-    int main(void) {
-        const unsigned int offset = LED_PIN;
+
+    static volatile sig_atomic_t stop_requested = 0;
+
+    static void request_stop(int signal_number)
+    {
+        (void)signal_number;
+        stop_requested = 1;
+    }
+
+    static int blink_led(struct gpiod_line_request *request)
+    {
         const struct timespec interval = { .tv_sec = 0, .tv_nsec = HALF_SECOND_NS };
+        enum gpiod_line_value value = GPIOD_LINE_VALUE_ACTIVE;
+
+        // 終了操作があるまで、0.5 秒ごとに点灯と消灯を切り替える。
+        while (!stop_requested) {
+            if (gpiod_line_request_set_value(request, LED_PIN, value) < 0) {
+                return EXIT_FAILURE;
+            }
+            if (nanosleep(&interval, NULL) < 0 && !stop_requested) {
+                return EXIT_FAILURE;
+            }
+
+            value = value == GPIOD_LINE_VALUE_ACTIVE
+                ? GPIOD_LINE_VALUE_INACTIVE
+                : GPIOD_LINE_VALUE_ACTIVE;
+        }
+        return EXIT_SUCCESS;
+    }
+
+    int main(void)
+    {
+        const unsigned int offset = LED_PIN;
+        struct sigaction stop_action = { .sa_handler = request_stop };
+
+        // Ctrl+C を受け取ったら、点滅処理を終える。
+        if (sigemptyset(&stop_action.sa_mask) < 0 ||
+            sigaction(SIGINT, &stop_action, NULL) < 0) {
+            return EXIT_FAILURE;
+        }
+
         struct gpiod_chip *chip = gpiod_chip_open(CHIP_PATH);
         if (chip == NULL) {
             return EXIT_FAILURE;
         }
-    struct gpiod_line_settings *settings = gpiod_line_settings_new();
-    struct gpiod_line_config *config = gpiod_line_config_new();
-    int result = EXIT_FAILURE;
 
-    // GPIO17 を出力にし、使い始めたときに赤 LED を点灯する。
-    if (settings == NULL || config == NULL) {
-        goto cleanup;
-    }
-    if (gpiod_line_settings_set_direction(settings, GPIOD_LINE_DIRECTION_OUTPUT) < 0 ||
-        gpiod_line_settings_set_output_value(settings, GPIOD_LINE_VALUE_ACTIVE) < 0 ||
-        gpiod_line_config_add_line_settings(config, &offset, 1U, settings) < 0) {
-        goto cleanup;
-    }
-    struct gpiod_line_request *request = gpiod_chip_request_lines(chip, NULL, config);
-    if (request == NULL) {
-        goto cleanup;
-    }
+        struct gpiod_line_settings *settings = gpiod_line_settings_new();
+        struct gpiod_line_config *config = gpiod_line_config_new();
+        struct gpiod_line_request *request = NULL;
+        int result = EXIT_FAILURE;
 
-    // 点灯と消灯を 0.5 秒ずつ、5 回繰り返す。
-    result = EXIT_SUCCESS;
-    for (int count = 0; count < BLINK_COUNT; ++count) {
-        if (gpiod_line_request_set_value(request, LED_PIN, GPIOD_LINE_VALUE_ACTIVE) < 0) {
-            result = EXIT_FAILURE;
-            break;
+        // GPIO17 を出力に設定し、最初は消灯する。
+        if (settings == NULL || config == NULL ||
+            gpiod_line_settings_set_direction(settings, GPIOD_LINE_DIRECTION_OUTPUT) < 0 ||
+            gpiod_line_settings_set_output_value(settings, GPIOD_LINE_VALUE_INACTIVE) < 0 ||
+            gpiod_line_config_add_line_settings(config, &offset, 1U, settings) < 0) {
+            goto cleanup;
         }
 
-        const int on_wait = nanosleep(&interval, NULL);
-        const int off_result = gpiod_line_request_set_value(request, LED_PIN,
-        GPIOD_LINE_VALUE_INACTIVE);
-        if (on_wait < 0 || off_result < 0 || nanosleep(&interval, NULL) < 0) {
-            result = EXIT_FAILURE;
-            break;
-            }
+        request = gpiod_chip_request_lines(chip, NULL, config);
+        if (request != NULL) {
+            result = blink_led(request);
         }
+
     cleanup:
+        // 終了時に LED を消灯し、確保した GPIO を解放する。
+        if (request != NULL) {
+            if (gpiod_line_request_set_value(request, LED_PIN, GPIOD_LINE_VALUE_INACTIVE) < 0) {
+                result = EXIT_FAILURE;
+            }
+            gpiod_line_request_release(request);
+        }
         if (config != NULL) {
             gpiod_line_config_free(config);
         }
@@ -386,482 +483,674 @@ flowchart LR
         gpiod_chip_close(chip);
         return result;
     }
-   ```
+    ```
+
 
 #### ④ ビルドと書込み
 
-1.  Raspberry Pi Zero W に接続した WinSCP で、リモート側の作業フォルダ `sample` を開く。 
 
-   ```powershell
-   scp ".\フォルダ名\led_blink.c" "ユーザー名@ホスト名:フォルダ名/"
-   ```
+1. 題材を実施する前の準備で転送した、 Raspberry Pi Zero W 側の `pi_zero_w` を WinSCP で開く。<br>
+![alt text](images/z2_winscp_pi_pi_zero_w.png)
 
-2. **Raspberry Pi Zero W のターミナル**で、転送先の作業フォルダに移動する。
+2. WinSCP の開発 PC 側で、`no1.c` を保存した `pi_zero_w` を開く。<br>
+![alt text](images/z2_winscp_pc_pi_zero_w.png)
+
+3. `no1.c` を開発 PC 側から WinSCP の Raspberry Pi Zero W 側のファイル一覧にドラッグ＆ドロップする。<br>
+  ![alt text](images/z2_winscp_no1_drag_and_drop.png)
+
+   > 確認: 次のように転送が完了していれば成功。
+  ![alt text](images/z2_winscp_no1_forward_check.png)
+
+   > 注意: 上書きの確認が表示された場合は、対象が `no1.c` であることを確認して［はい］をクリックする。<br>
+    ![alt text](images/z2_winscp_no1_overwrite.png)
+   
+
+   <!-- 画像を追加。WinSCP の Raspberry Pi Zero W 側で、作業フォルダと転送後の no1.c が見える画面。 -->
+
+6. Raspberry Pi Zero W に SSH 接続した Tera Term の画面で、作業フォルダに移動する。
 
    ```bash
-   cd ~/"フォルダ名"
+   cd ~/pi_zero_w
    ```
 
-3. 同じターミナルでビルドする。コマンドがエラーなく終わり、実行ファイル `led_blink` が表示されればビルド完了。
+7. 同じ SSH 画面で、`no1.c` をビルドする。
 
    ```bash
-   make led_blink && ls -l led_blink
+   make
    ```
 
-4. **Raspberry Pi Zero W のターミナル**で、実行ファイルを起動する。末尾の `high` は、赤 LED が High で点灯する設定である。
+8. 実行ファイル `no1` があることを確認する。
 
    ```bash
-   ./led_blink /dev/gpiochip0 high
+   ls 
+   ```
+
+   > 確認: ビルド時にエラーが表示されず、`ls ` の結果に実行ファイル `no1` が表示されれば成功。<br>
+    ![alt text](images/z2_teratrem_no1.png)
+
+9. 実行ファイル `no1` を起動する。
+
+   ```bash
+   ./no1
    ```
 
 #### ⑤ 動作確認
-Tera Term の SSH 画面で ./led_blink を実行する。赤 LED が約 0.5 秒の点灯と約 0.5 秒の消灯を 5 回繰り返し、最後に消灯してコマンドの入力待ちに戻れば成功。<br>
 
+   > 確認:IoT 学習 HAT の赤 LED が約 0.5 秒ずつ点灯と消灯を繰り返すことを確認したら成功。
 
-### 4.2 題材2:ボタン入力
+   動作を停止する場合は、Tera Term の SSH 画面で `Ctrl+C` を入力する。
 
-- **①作るもの:** 白スイッチを押している間だけ赤LEDを点灯
-- **②配線:** LED1(赤) = BCM 17, SW1(白スイッチ) = 24
-- **③プログラム:** 使うライブラリ gpiod
+   > 確認: 赤 LED が消灯し、Tera Term の SSH 画面がコマンド入力待ちに戻れば成功。
 
-<details>
-    <summary>no2.c</summary>
+<br><br>
 
-```C
-#define _POSIX_C_SOURCE 200809L
+### 4.2 題材 2: ボタン入力
 
-#include <stdio.h>
-#include <stdbool.h>
-#include <signal.h>
-#include <time.h>
-#include <gpiod.h>
+#### ① 作るもの
 
-#define CHIP_PATH   "/dev/gpiochip0"
-#define LED1        17U
-#define SW1         24U
-#define SLEEP_TIME  50000000L
+IoT 学習 HAT の白スイッチを押している間だけ赤 LED が点灯し、スイッチを離すと消灯する。
 
-static volatile sig_atomic_t stop_flag = 0;
+#### ② 配線
 
-void signal_handler(int signal_number)
-{
-    (void)signal_number;
-    stop_flag = 1;
-}
+白スイッチ（SW1）は GPIO24（物理ピン 18）の入力、赤 LED（LED1）は GPIO17（物理ピン 11）の出力を使う。どちらも HAT の内部で接続されているため、取り付け済みの HAT をそのまま使用する。
 
-int main(void)
-{
-    const unsigned int led_offset = LED1;
-    const unsigned int sw_offset = SW1;
-    const struct timespec interval = {
-        .tv_sec = 0,
-        .tv_nsec = SLEEP_TIME
-    };
+![白スイッチから GPIO24 へ入力し、GPIO17 から赤 LED へ出力する接続図](images/z2_button_photo.png)
 
-    struct gpiod_chip *chip = gpiod_chip_open(CHIP_PATH);
-    struct gpiod_line_settings *settings = gpiod_line_settings_new();
-    struct gpiod_line_config *config = gpiod_line_config_new();
-    struct gpiod_line_request *request = NULL;
+#### ③ プログラム
+1. 開発 PC の VS Code で、作業フォルダ `pi_zero_w` を開く。
+2. VS Code の［新しいファイル］で、`pi_zero_w` の直下に `no2.c` を作成する。<br>
+![alt text](images/z2_vscode_create_no2_c.png)
+3. `no2.c` に次のコードを記述し保存する。
 
-    bool current_state;
-    bool last_state = false;
+   ```c
+   #define _POSIX_C_SOURCE 200809L
 
-    // LEDを出力に設定
-    gpiod_line_settings_set_direction(settings, GPIOD_LINE_DIRECTION_OUTPUT);
-    gpiod_line_settings_set_output_value(settings, GPIOD_LINE_VALUE_INACTIVE);
-    gpiod_line_config_add_line_settings(config, &led_offset, 1U, settings);
+   #include <stdio.h>
+   #include <stdbool.h>
+   #include <signal.h>
+   #include <time.h>
+   #include <gpiod.h>
 
-    // SWを入力に設定
-    gpiod_line_settings_set_direction(settings, GPIOD_LINE_DIRECTION_INPUT);
-    gpiod_line_settings_set_bias(settings, GPIOD_LINE_BIAS_PULL_DOWN);
-    gpiod_line_config_add_line_settings(config, &sw_offset, 1U, settings);
+   #define CHIP_PATH   "/dev/gpiochip0"
+   #define LED1        17U
+   #define SW1         24U
+   #define SLEEP_TIME  50000000L
 
-    // GPIOラインを要求
-    request = gpiod_chip_request_lines(chip, NULL, config);
+   static volatile sig_atomic_t stop_flag = 0;
 
-    signal(SIGINT, signal_handler);
+   void signal_handler(int signal_number)
+   {
+       (void)signal_number;
+       stop_flag = 1;
+   }
 
-    printf("SW1を押す:LED1(赤)点灯\n");
-    printf("Ctrl+C:プログラム終了\n");
+   int main(void)
+   {
+       const unsigned int led_offset = LED1;
+       const unsigned int sw_offset = SW1;
+       const struct timespec interval = {
+           .tv_sec = 0,
+           .tv_nsec = SLEEP_TIME
+       };
 
-    while (!stop_flag) {
+       struct gpiod_chip *chip = gpiod_chip_open(CHIP_PATH);
+       struct gpiod_line_settings *settings = gpiod_line_settings_new();
+       struct gpiod_line_config *config = gpiod_line_config_new();
+       struct gpiod_line_request *request = NULL;
 
-        // SWの状態を取得
-        int sw_value = gpiod_line_request_get_value(request, sw_offset);
+       bool current_state;
+       bool last_state = false;
 
-        current_state = (sw_value == GPIOD_LINE_VALUE_ACTIVE);
+       // LEDを出力に設定
+       gpiod_line_settings_set_direction(settings, GPIOD_LINE_DIRECTION_OUTPUT);
+       gpiod_line_settings_set_output_value(settings, GPIOD_LINE_VALUE_INACTIVE);
+       gpiod_line_config_add_line_settings(config, &led_offset, 1U, settings);
 
-        // LEDの状態を設定
-        int led_value = current_state
-            ? GPIOD_LINE_VALUE_ACTIVE
-            : GPIOD_LINE_VALUE_INACTIVE;
+       // SWを入力に設定
+       gpiod_line_settings_set_direction(settings, GPIOD_LINE_DIRECTION_INPUT);
+       gpiod_line_settings_set_bias(settings, GPIOD_LINE_BIAS_PULL_DOWN);
+       gpiod_line_config_add_line_settings(config, &sw_offset, 1U, settings);
 
-        gpiod_line_request_set_value(request, led_offset, led_value);
+       // GPIOラインを要求
+       request = gpiod_chip_request_lines(chip, NULL, config);
 
-        // OFFからONに変化した場合
-        if (current_state && !last_state) {
-            printf("LED点灯\n");
-        }
+       signal(SIGINT, signal_handler);
 
-        last_state = current_state;
+       printf("SW1を押す:LED1(赤)点灯\n");
+       printf("Ctrl+C:プログラム終了\n");
 
-        // 50ms待機
-        nanosleep(&interval, NULL);
-    }
+       while (!stop_flag) {
 
-    printf("\n動作を終了します。\n");
+           // SWの状態を取得
+           int sw_value = gpiod_line_request_get_value(request, sw_offset);
 
-    // cleanup
-    gpiod_line_request_set_value(request, led_offset, GPIOD_LINE_VALUE_INACTIVE);
-    gpiod_line_request_release(request);
-    gpiod_line_config_free(config);
-    gpiod_line_settings_free(settings);
-    gpiod_chip_close(chip);
+           current_state = (sw_value == GPIOD_LINE_VALUE_ACTIVE);
 
-    return 0;
-}
+           // LEDの状態を設定
+           int led_value = current_state
+               ? GPIOD_LINE_VALUE_ACTIVE
+               : GPIOD_LINE_VALUE_INACTIVE;
 
-```
+           gpiod_line_request_set_value(request, led_offset, led_value);
 
-</details>
+           // OFFからONに変化した場合
+           if (current_state && !last_state) {
+               printf("LED点灯\n");
+           }
 
-- **④ ビルドと書込み**
+           last_state = current_state;
 
-1. 作業フォルダの 1 つ上のフォルダを開いた **開発 PC のターミナル**で、`no2.c` を Raspberry Pi Zero W に転送する。
+           // 50ms待機
+           nanosleep(&interval, NULL);
+       }
 
-   ```powershell
-   scp ".\フォルダ名\no2.c" "ユーザー名@ホスト名:フォルダ名/"
+       printf("\n動作を終了します。\n");
+
+       // cleanup
+       gpiod_line_request_set_value(request, led_offset, GPIOD_LINE_VALUE_INACTIVE);
+       gpiod_line_request_release(request);
+       gpiod_line_config_free(config);
+       gpiod_line_settings_free(settings);
+       gpiod_chip_close(chip);
+
+       return 0;
+   }
    ```
 
-2. **Raspberry Pi Zero W のターミナル**で、転送先の作業フォルダに移動する。
+
+#### ④ ビルドと書込み
+
+1. WinSCP の Raspberry Pi Zero W 側で、ホームフォルダにある `pi_zero_w` を開く。
+
+   ![Raspberry Pi Zero W 側の作業フォルダの表示例](images/z2_winscp_pi_pi_zero_w.png)
+
+2. WinSCP の開発 PC 側で、`no2.c` を保存した `pi_zero_w` を開く。
+
+   ![開発 PC 側の作業フォルダの表示例](images/z2_winscp_pc_pi_zero_w.png)
+
+3. 開発 PC 側の `no2.c` を、Raspberry Pi Zero W 側のファイル一覧にドラッグ＆ドロップする。<br>
+![alt text](images/z2_winscp_no2_drag_and_drop.png)
+
+   > 確認: 次のように転送が完了していれば成功。
+  ![alt text](images/z2_winscp_no2_forward_check.png)
+
+   > 注意: 上書きの確認が表示された場合は、対象が `no2.c` であることを確認して［はい］をクリックする。<br>
+   ![alt text](images/z2_winscp_no2_overwrite.png)
+
+   <!-- 画像を追加。WinSCP の左右で pi_zero_w を開き、転送した no2.c が見える画面。 -->
+
+4. Tera Term の **SSH 画面**で、作業フォルダに移動する。
 
    ```bash
-   cd ~/"フォルダ名"
+   cd ~/pi_zero_w
    ```
 
-3. 同じターミナルでビルドする。コマンドがエラーなく終わり、実行ファイル `no2` が表示されればビルド完了。
+5. 同じ SSH 画面で、次のコマンドを実行してビルドする。
 
    ```bash
-   make no2 && ls -l no2
+   make
    ```
 
-4. **Raspberry Pi Zero W のターミナル**で、実行ファイルを起動する。
+6. 作業フォルダのファイル一覧を表示する。
 
    ```bash
-   ./no2
+   ls 
    ```
 
-- **⑤動作確認:**
-![題材2_動作結果](images/no2_result.png)
+   > 確認: ビルド時にエラーが表示されず、`ls ` の結果に実行ファイル `no2` が表示されれば成功。<br>
+    ![alt text](images/z2_teratrem_no2.png)
 
-> 確認: 白スイッチを押すとRaspberry Pi基盤上の赤LEDが点灯し、CLI上に"LED点灯"と出力されることを確認する。
+   <!-- 画像を追加。Tera Term の SSH 画面で、make の結果と ls で表示した no2 が見える画面。 -->
 
-### 4.3 題材3:UART出力
-
-
-- **①作るもの:** 白スイッチを押した回数をパソコンに表示する
-- **②配線:** LED1(赤) = SW1(白スイッチ) = 24
-- **③プログラム:** 使うライブラリ gpiozero, pyserial
-
-<details>
-    <summary>no3.c</summary>
-
-```C
-#define _POSIX_C_SOURCE 200809L
-#define _DEFAULT_SOURCE
-
-#include <gpiod.h>
-#include <stdio.h>
-#include <signal.h>
-#include <fcntl.h>
-#include <unistd.h>
-#include <termios.h>
-#include <time.h>
-
-#define CHIP_PATH   "/dev/gpiochip0"
-#define SW1         24U
-#define UART_PATH   "/dev/ttyS0"
-#define BAUDRATE    B115200
-
-#define MESSAGE     "ボタン押下検知"
-
-volatile sig_atomic_t stop_flag = 0;
-
-void signal_handler(int signal_no)
-{
-    (void)signal_no;
-    stop_flag = 1;
-}
-
-int main(void)
-{
-    unsigned int sw1 = SW1;
-
-    struct gpiod_chip *chip = NULL;
-    struct gpiod_line_settings *settings = NULL;
-    struct gpiod_line_config *config = NULL;
-    struct gpiod_line_request *request = NULL;
-    struct gpiod_request_config *request_config = NULL;
-
-    struct termios uart_settings;
-    int uart_fd = -1;
-    int value;
-    int count = 0;
-    char data[32];
-    int data_size;
-
-    struct timespec delay = {0, 100000000L};
-
-    signal(SIGINT, signal_handler);
-
-    /* UART初期化 */
-    uart_fd = open(UART_PATH, O_RDWR | O_NOCTTY);
-
-    tcgetattr(uart_fd, &uart_settings);
-
-    cfmakeraw(&uart_settings);
-    cfsetispeed(&uart_settings, BAUDRATE);
-    cfsetospeed(&uart_settings, BAUDRATE);
-
-    uart_settings.c_cflag |= (CLOCAL | CREAD);
-    uart_settings.c_cflag &= ~CSTOPB;
-    uart_settings.c_cflag &= ~PARENB;
-    uart_settings.c_cflag &= ~CSIZE;
-    uart_settings.c_cflag |= CS8;
-
-    tcsetattr(uart_fd, TCSANOW, &uart_settings);
-
-    tcflush(uart_fd, TCOFLUSH);
-    nanosleep(&(struct timespec){1, 0}, NULL);
-
-    /* GPIO初期化 */
-    chip = gpiod_chip_open(CHIP_PATH);
-    settings = gpiod_line_settings_new();
-    config = gpiod_line_config_new();
-
-    gpiod_line_settings_set_direction(settings, GPIOD_LINE_DIRECTION_INPUT);
-    gpiod_line_settings_set_bias(settings, GPIOD_LINE_BIAS_PULL_DOWN);
-    gpiod_line_config_add_line_settings(config, &sw1, 1, settings);
-    request = gpiod_chip_request_lines(chip, request_config, config);
-
-    /* ボタン押下検知 */
-    while (!stop_flag) {
-        nanosleep(&delay, NULL);
-
-        value = gpiod_line_request_get_value(request, SW1);
-
-        if (value == 1) {
-            count++;
-
-            printf("%s\n", MESSAGE);
-
-            data_size = snprintf(data, sizeof(data),"Count:%d\r\n", count);
-
-            write(uart_fd, data, (size_t)data_size);
-
-            /* ボタンが離されるまで待機 */
-            while (!stop_flag) {
-                value = gpiod_line_request_get_value(request, SW1);
-
-                if (value == 0) {
-                    break;
-                }
-
-                nanosleep(&(struct timespec){0, 50000000L}, NULL);
-            }
-        }
-    }
-
-    printf("\n終了\n");
-
-    // clean up
-    gpiod_line_request_release(request);
-    gpiod_line_config_free(config);
-    gpiod_line_settings_free(settings);
-    gpiod_chip_close(chip);
-    close(uart_fd);
-
-    return 0;
-}
-
-```
-
-</details>
-
-- **④ ビルドと書込み**
-
-1. 作業フォルダの 1 つ上のフォルダを開いた **開発 PC のターミナル**で、`no3.c` を Raspberry Pi Zero W に転送する。
-
-   ```powershell
-   scp ".\フォルダ名\no3.c" "ユーザー名@ホスト名:フォルダ名/"
-   ```
-
-2. **Raspberry Pi Zero W のターミナル**で、転送先の作業フォルダに移動する。
-
-   ```bash
-   cd ~/"フォルダ名"
-   ```
-
-3. 同じターミナルでビルドする。コマンドがエラーなく終わり、実行ファイル `no3` が表示されればビルド完了。
-
-   ```bash
-   make no3 && ls -l no3
-   ```
-
-4. **Raspberry Pi Zero W のターミナル**で、実行ファイルを起動する。
+7. SSH 画面で、実行ファイル `no2` を起動する。
 
    ```bash
    ./no2
    ```
 
-- **⑤動作確認:**
+#### ⑤ 動作確認
 
-![題材3_動作結果](images/no3_result.png)
+1. HAT の白スイッチ（SW1）を押したままにする。
 
-> 確認: 白スイッチを押すと、CLI上に"ボタン押下検知"と出力されることを確認する。シリアル通信のCLI上に押下回数が出力されることを確認する。
+   > 確認: 押している間は赤 LED が点灯し、SSH 画面に `LED点灯` と 1 回表示されれば成功。
 
-### 4.4 題材4:タイマ割込み
+2. 白スイッチを離す。
 
-- **①作るもの:** 一定の周期で赤LEDを点滅
-- **②配線:** LED1(赤) = 17
-- **③プログラム:** 使うライブラリ gpiod
+   > 確認: 赤 LED が消灯すれば成功。
 
-<details>
-    <summary>no4.c</summary>
+3. SSH 画面で `Ctrl+C` を押してプログラムを終了する。
 
-```C
-#define _POSIX_C_SOURCE 200809L
+   > 確認: 赤 LED が消灯し、SSH 画面がコマンド入力待ちに戻れば成功。
 
-#include <stdio.h>
-#include <stdbool.h>
-#include <signal.h>
-#include <stdint.h>
-#include <unistd.h>
-#include <errno.h>
-#include <time.h>
-#include <sys/timerfd.h>
-#include <gpiod.h>
+<br><br>
 
-#define CHIP_PATH       "/dev/gpiochip0"
-#define LED1            17U
-#define TIMER_SEC       0
-#define TIMER_NSEC      500000000L
+### 4.3 題材 3: UART 出力
 
-static volatile sig_atomic_t stop_flag = 0;
+#### ① 作るもの
 
-void signal_handler(int signal_number)
-{
-    (void)signal_number;
-    stop_flag = 1;
-}
+IoT 学習 HAT の白スイッチを 1 回押すごとに、Raspberry Pi Zero W が押した回数を UART で送信する。開発 PC のシリアル受信画面には `Count:1`、`Count:2` の順に表示される。
 
-int main(void)
-{
-    const unsigned int led_offset = LED1;
+#### ② 配線
 
-    const struct itimerspec timer = {
-        .it_value = {
-            .tv_sec = TIMER_SEC,
-            .tv_nsec = TIMER_NSEC
-        },
-        .it_interval = {
-            .tv_sec = TIMER_SEC,
-            .tv_nsec = TIMER_NSEC
-        }
-    };
+> **配線前の注意**  
+> ジャンパワイヤを取り付けたり外したりする前に、必ず Raspberry Pi Zero W をシャットダウンする。シャットダウンが完了したら、Raspberry Pi Zero W の電源ケーブルと、CH340E を開発 PC につなぐ USB ケーブルを外してから作業する。
 
-    struct gpiod_chip *chip = gpiod_chip_open(CHIP_PATH);
-    struct gpiod_line_settings *settings = gpiod_line_settings_new();
-    struct gpiod_line_config *config = gpiod_line_config_new();
-    struct gpiod_line_request *request = NULL;
+メス－メスのジャンパワイヤ 2 本を使い、Raspberry Pi Zero W と USB シリアル変換モジュール（CH340E）を下図のとおり接続する。白スイッチ（SW1）は、HAT 上で GPIO24（物理ピン 18）に接続済みである。
 
-    bool led_state = false;
-    uint64_t total;
-    int timer_fd = -1;
+![物理ピン 8 の TXD から CH340E の RXD へ、物理ピン 6 の GND から CH340E の GND へ接続する配線図](images/z2_uart_photo%20.png)
 
-    // LEDを出力に設定し、初期状態を消灯にする
-    gpiod_line_settings_set_direction(settings, GPIOD_LINE_DIRECTION_OUTPUT);
-    gpiod_line_settings_set_output_value(settings, GPIOD_LINE_VALUE_INACTIVE);
-    gpiod_line_config_add_line_settings(config, &led_offset, 1U, settings);
+> **注意**  
+> 本研修で使用する CH340E の TXD は 5 V の信号を出力する。Raspberry Pi Zero W の GPIO は 3.3 V のため、CH340E の TXD と VCC は未接続にする。
 
-    // GPIOラインを要求
-    request = gpiod_chip_request_lines(chip, NULL, config);
+#### ③ プログラム
 
-    // タイマーを作成
-    timer_fd = timerfd_create(CLOCK_MONOTONIC, 0);
+1. 開発 PC の VS Code で、作業フォルダ `pi_zero_w` を開く。
+2. VS Code の［新しいファイル］で、`pi_zero_w` の直下に `no3.c` を作成する。
+![alt text](images/z2_vscode_create_no3_c.png)
 
-    // 初回0.5秒、以降0.5秒間隔でタイマーを設定
-    timerfd_settime(timer_fd, 0, &timer, NULL);
+3. `no3.c` に次のコードを記述し保存する。
 
-    signal(SIGINT, signal_handler);
+   ```c
+   #define _POSIX_C_SOURCE 200809L
+   #define _DEFAULT_SOURCE
 
-    printf("Ctrl+C:プログラム終了\n");
+   #include <gpiod.h>
+   #include <stdio.h>
+   #include <signal.h>
+   #include <fcntl.h>
+   #include <unistd.h>
+   #include <termios.h>
+   #include <time.h>
 
-    while (!stop_flag) {
+   #define CHIP_PATH   "/dev/gpiochip0"
+   #define SW1         24U
+   #define UART_PATH   "/dev/serial0"
+   #define BAUDRATE    B115200
 
-        // タイマー通知を読み取る
-        ssize_t read_size = read(timer_fd, &total, sizeof(total));
+   #define MESSAGE     "ボタン押下検知"
 
-        // タイマー通知があればLEDを反転
-        if (total != 0U) {
-            led_state = !led_state;
+   volatile sig_atomic_t stop_flag = 0;
 
-            int led_value = led_state
-                ? GPIOD_LINE_VALUE_ACTIVE
-                : GPIOD_LINE_VALUE_INACTIVE;
+   void signal_handler(int signal_no)
+   {
+       (void)signal_no;
+       stop_flag = 1;
+   }
 
-            gpiod_line_request_set_value(request, led_offset, led_value);
-        }
-    }
+   int main(void)
+   {
+       unsigned int sw1 = SW1;
 
-    printf("\n動作を終了します。\n");
+       struct gpiod_chip *chip = NULL;
+       struct gpiod_line_settings *settings = NULL;
+       struct gpiod_line_config *config = NULL;
+       struct gpiod_line_request *request = NULL;
+       struct gpiod_request_config *request_config = NULL;
 
-    // cleanup
-    gpiod_line_request_set_value(request, led_offset, GPIOD_LINE_VALUE_INACTIVE);
-    gpiod_line_request_release(request);
-    close(timer_fd);
-    gpiod_line_config_free(config);
-    gpiod_line_settings_free(settings);
-    gpiod_chip_close(chip);
+       struct termios uart_settings;
+       int uart_fd = -1;
+       int value;
+       int count = 0;
+       char data[32];
+       int data_size;
 
-    return 0;
-}
+       struct timespec delay = {0, 100000000L};
 
-```
+       signal(SIGINT, signal_handler);
 
-</details>
+       /* UART初期化 */
+       uart_fd = open(UART_PATH, O_RDWR | O_NOCTTY);
+       if (uart_fd < 0) {
+           perror(UART_PATH);
+           return 1;
+       }
 
-- **④ ビルドと書込み**
+       if (tcgetattr(uart_fd, &uart_settings) < 0) {
+           close(uart_fd);
+           return 1;
+       }
 
-1. 作業フォルダの 1 つ上のフォルダを開いた **開発 PC のターミナル**で、`no4.c` を Raspberry Pi Zero W に転送する。
+       cfmakeraw(&uart_settings);
+       cfsetispeed(&uart_settings, BAUDRATE);
+       cfsetospeed(&uart_settings, BAUDRATE);
 
-   ```powershell
-   scp ".\フォルダ名\no4.c" "ユーザー名@ホスト名:フォルダ名/"
+       uart_settings.c_cflag |= (CLOCAL | CREAD);
+       uart_settings.c_cflag &= ~(CSTOPB | CRTSCTS);
+       uart_settings.c_cflag &= ~PARENB;
+       uart_settings.c_cflag &= ~CSIZE;
+       uart_settings.c_cflag |= CS8;
+
+       if (tcsetattr(uart_fd, TCSANOW, &uart_settings) < 0) {
+           close(uart_fd);
+           return 1;
+       }
+
+       tcflush(uart_fd, TCOFLUSH);
+       nanosleep(&(struct timespec){1, 0}, NULL);
+
+       /* GPIO初期化 */
+       chip = gpiod_chip_open(CHIP_PATH);
+       settings = gpiod_line_settings_new();
+       config = gpiod_line_config_new();
+
+       gpiod_line_settings_set_direction(settings, GPIOD_LINE_DIRECTION_INPUT);
+       gpiod_line_settings_set_bias(settings, GPIOD_LINE_BIAS_PULL_DOWN);
+       gpiod_line_config_add_line_settings(config, &sw1, 1, settings);
+       request = gpiod_chip_request_lines(chip, request_config, config);
+
+       /* ボタン押下検知 */
+       while (!stop_flag) {
+           nanosleep(&delay, NULL);
+
+           value = gpiod_line_request_get_value(request, SW1);
+
+           if (value == 1) {
+               count++;
+
+               printf("%s\n", MESSAGE);
+
+               data_size = snprintf(data, sizeof(data),"Count:%d\r\n", count);
+
+               write(uart_fd, data, (size_t)data_size);
+
+               /* ボタンが離されるまで待機 */
+               while (!stop_flag) {
+                   value = gpiod_line_request_get_value(request, SW1);
+
+                   if (value == 0) {
+                       break;
+                   }
+
+                   nanosleep(&(struct timespec){0, 50000000L}, NULL);
+               }
+           }
+       }
+
+       printf("\n終了\n");
+
+       // clean up
+       gpiod_line_request_release(request);
+       gpiod_line_config_free(config);
+       gpiod_line_settings_free(settings);
+       gpiod_chip_close(chip);
+       close(uart_fd);
+
+       return 0;
+   }
    ```
 
-2. **Raspberry Pi Zero W のターミナル**で、転送先の作業フォルダに移動する。
+
+#### ④ ビルドと書込み
+
+配線を確認した後、Raspberry Pi Zero W の電源ケーブルをつないで起動する。WinSCP で Raspberry Pi Zero W に接続し、Tera Term で SSH 接続する。以下、Tera Term のこのウィンドウを **SSH 画面**と呼ぶ。
+
+1. WinSCP の Raspberry Pi Zero W 側で、ホームフォルダにある `pi_zero_w` を開く。
+
+   ![Raspberry Pi Zero W 側の作業フォルダの表示例](images/z2_winscp_pi_pi_zero_w.png)
+
+2. WinSCP の開発 PC 側で、`no3.c` を保存した `pi_zero_w` を開く。
+
+   ![開発 PC 側の作業フォルダの表示例](images/z2_winscp_pc_pi_zero_w.png)
+
+3. 開発 PC 側の `no3.c` を、Raspberry Pi Zero W 側のファイル一覧にドラッグ＆ドロップする。<br>
+  ![alt text](images/z2_winscp_no3_drag_and_drop.png)
+
+   > 確認: 次のように転送が完了していれば成功。
+  ![alt text](images/z2_winscp_no3_forward_check.png)
+
+   > 注意: 上書きの確認が表示された場合は、対象が `no3.c` であることを確認して［はい］をクリックする。<br>
+    ![alt text](images/z2_winscp_no3_overwrite.png)
+
+   <!-- 画像を追加。WinSCP の左右で pi_zero_w を開き、転送した no3.c が見える画面。 -->
+
+4. Tera Term の **SSH 画面**で、作業フォルダに移動する。
 
    ```bash
-   cd ~/"フォルダ名"
+   cd ~/pi_zero_w
    ```
 
-3. 同じターミナルでビルドする。コマンドがエラーなく終わり、実行ファイル `no4` が表示されればビルド完了。
+5. 同じ SSH 画面で、次のコマンドを実行してビルドする。
 
    ```bash
-   make no4 && ls -l no4
+   make
    ```
 
-4. **Raspberry Pi Zero W のターミナル**で、実行ファイルを起動する。
+6. 作業フォルダのファイル一覧を表示する。
+
+   ```bash
+   ls
+   ```
+
+   > 確認: ビルドがエラーなく終了し、一覧に拡張子のない実行ファイル `no3` が表示されれば成功。
+
+   <!-- 画像を追加。Tera Term の SSH 画面で、make の結果と ls で表示した no3 が見える画面。 -->
+
+7. SSH 画面で、次のコマンドを実行し、UART の送信に使う `/dev/serial0` が表示されることを確認する。
+
+   ```bash
+   ls -l /dev/serial0
+   ```
+   > 確認: UART に送信できることが確認できれば成功。
+   ![alt text](images/z2_serial.png)
+
+
+   > 注意: 上記が確認できない場合は、第 2 章の Raspberry Pi Zero W 側の UART 設定を確認する。<br>
+   ![alt text](images/z2_teratrem_no3_no_such.png)
+
+8. SSH 画面で、実行ファイル `no3` を起動する。
+
+   ```bash
+   ./no3
+   ```
+
+#### ⑤ 動作確認
+
+1. CH340E を USB ケーブルで開発 PC に接続する。Tera Term の別ウィンドウを開き、第 2 章に従って CH340E の COM ポートを選び、シリアル通信を設定する。以下、このウィンドウを **シリアル受信画面**と呼ぶ。
+
+2. HAT の白スイッチ（SW1）を押したままにする。
+
+   > 確認: SSH 画面に `ボタン押下検知`、シリアル受信画面に `Count:1` と表示され、押し続けても回数が増えなければ成功。
+
+3. 白スイッチを離す。
+4. もう一度、白スイッチを押す。
+
+   > 確認: シリアル受信画面に次の 2 行が順に表示されれば成功。
+
+   ```text
+   Count:1
+   Count:2
+   ```
+
+   <!-- 画像を追加。SSH 画面の「ボタン押下検知」と、別のシリアル受信画面の Count:1、Count:2 が見える画面。 -->
+
+5. **SSH 画面**で `Ctrl+C` を押してプログラムを終了する。
+
+   > 確認: SSH 画面に `終了` と表示され、コマンド入力待ちに戻れば成功。
+
+<br><br>
+
+### 4.4 題材 4: タイマ割込み
+
+#### ① 作るもの
+
+Raspberry Pi Zero W が Linux の周期タイマ（`timerfd`）から 0.5 秒ごとに通知を受け取り、IoT 学習 HAT の赤 LED の点灯と消灯を切り替える。
+
+#### ② 配線
+
+4.1 と同じ赤 LED（LED1）を使用する。GPIO17（物理ピン 11）は HAT の内部で赤 LED に接続されているため、追加の配線は不要である。<br>
+   ![IoT 学習 HAT の赤 LED と GPIO17（物理ピン 11）](images/z2_led_blink.png)
+
+#### ③ プログラム
+
+周期タイマを起動し、`read` でタイマの満了を待つ。通常は 0.5 秒ごとに満了が 1 回届き、そのたびに赤 LED が切り替わる。
+
+1. 開発 PC の VS Code で、作業フォルダ `pi_zero_w` を開く。
+2. VS Code の［新しいファイル］で、`pi_zero_w` の直下に `no4.c` を作成する。<br>
+![alt text](images/z2_vscode_create_no4_c.png)
+3. `no4.c` に次のコードを記述し保存する。
+
+   ```c
+   #define _POSIX_C_SOURCE 200809L
+
+   #include <stdio.h>
+   #include <stdbool.h>
+   #include <signal.h>
+   #include <stdint.h>
+   #include <unistd.h>
+   #include <errno.h>
+   #include <time.h>
+   #include <sys/timerfd.h>
+   #include <gpiod.h>
+
+   #define CHIP_PATH       "/dev/gpiochip0"
+   #define LED1            17U
+   #define TIMER_SEC       0
+   #define TIMER_NSEC      500000000L
+
+   static volatile sig_atomic_t stop_flag = 0;
+
+   void signal_handler(int signal_number)
+   {
+       (void)signal_number;
+       stop_flag = 1;
+   }
+
+   int main(void)
+   {
+       const unsigned int led_offset = LED1;
+
+       const struct itimerspec timer = {
+           .it_value = {
+               .tv_sec = TIMER_SEC,
+               .tv_nsec = TIMER_NSEC
+           },
+           .it_interval = {
+               .tv_sec = TIMER_SEC,
+               .tv_nsec = TIMER_NSEC
+           }
+       };
+
+       struct gpiod_chip *chip = gpiod_chip_open(CHIP_PATH);
+       struct gpiod_line_settings *settings = gpiod_line_settings_new();
+       struct gpiod_line_config *config = gpiod_line_config_new();
+       struct gpiod_line_request *request = NULL;
+
+       bool led_state = false;
+       uint64_t total;
+       int timer_fd = -1;
+
+       // LEDを出力に設定し、初期状態を消灯にする
+       gpiod_line_settings_set_direction(settings, GPIOD_LINE_DIRECTION_OUTPUT);
+       gpiod_line_settings_set_output_value(settings, GPIOD_LINE_VALUE_INACTIVE);
+       gpiod_line_config_add_line_settings(config, &led_offset, 1U, settings);
+
+       // GPIOラインを要求
+       request = gpiod_chip_request_lines(chip, NULL, config);
+
+       // タイマーを作成
+       timer_fd = timerfd_create(CLOCK_MONOTONIC, 0);
+
+       // 初回0.5秒、以降0.5秒間隔でタイマーを設定
+       timerfd_settime(timer_fd, 0, &timer, NULL);
+
+       signal(SIGINT, signal_handler);
+
+       printf("Ctrl+C:プログラム終了\n");
+
+       while (!stop_flag) {
+
+           // タイマー通知を読み取る
+           ssize_t read_size = read(timer_fd, &total, sizeof(total));
+
+           // Ctrl+C で読み取りが中断されたときは、LED を切り替えずに終了する。
+           if (stop_flag || read_size != (ssize_t)sizeof(total)) {
+               break;
+           }
+
+           // 満了回数が奇数なら、前回の出力から LED の状態が反転する。
+           if (total % 2U != 0U) {
+               led_state = !led_state;
+
+               int led_value = led_state
+                   ? GPIOD_LINE_VALUE_ACTIVE
+                   : GPIOD_LINE_VALUE_INACTIVE;
+
+               gpiod_line_request_set_value(request, led_offset, led_value);
+           }
+       }
+
+       printf("\n動作を終了します。\n");
+
+       // cleanup
+       gpiod_line_request_set_value(request, led_offset, GPIOD_LINE_VALUE_INACTIVE);
+       gpiod_line_request_release(request);
+       close(timer_fd);
+       gpiod_line_config_free(config);
+       gpiod_line_settings_free(settings);
+       gpiod_chip_close(chip);
+
+       return 0;
+   }
+   ```
+
+
+#### ④ ビルドと書込み
+
+1. WinSCP の Raspberry Pi Zero W 側で、ホームフォルダにある `pi_zero_w` を開く。
+
+   ![Raspberry Pi Zero W 側の作業フォルダの表示例](images/z2_winscp_pi_pi_zero_w.png)
+
+2. WinSCP の開発 PC 側で、`no4.c` を保存した `pi_zero_w` を開く。
+
+   ![開発 PC 側の作業フォルダの表示例](images/z2_winscp_pc_pi_zero_w.png)
+
+3. 開発 PC 側の `no4.c` を、Raspberry Pi Zero W 側のファイル一覧にドラッグ＆ドロップする。<br>
+![alt text](images/z2_winscp_no4_drag_and_drop.png)
+
+   > 確認: 次のように転送が完了していれば成功。
+  ![alt text](images/z2_winscp_no4_forward_check.png)
+
+   > 注意: 上書きの確認が表示された場合は、対象が `no4.c` であることを確認して［はい］をクリックする。<br>
+   ![alt text](images/z2_winscp_no4_overwrite.png)
+
+   <!-- 画像を追加。WinSCP の左右で pi_zero_w を開き、転送した no4.c が見える画面。 -->
+
+4. Tera Term の **SSH 画面**で、作業フォルダに移動する。
+
+   ```bash
+   cd ~/pi_zero_w
+   ```
+
+5. 同じ SSH 画面で、次のコマンドを実行してビルドする。
+
+   ```bash
+   make
+   ```
+
+6. 作業フォルダのファイル一覧を表示する。
+
+   ```bash
+   ls
+   ```
+
+   > 確認: ビルドがエラーなく終了し、一覧に拡張子のない実行ファイル `no4` が表示されれば成功。<br>
+   ![alt text](images/z2_teratrem_no4.png)
+
+7. SSH 画面で、実行ファイル `no4` を起動する。
 
    ```bash
    ./no4
    ```
 
-- **⑤動作確認:**
+#### ⑤ 動作確認
 
-![題材4_動作結果](images/no4_result.png)
+1. HAT の赤 LED を数秒間観察する。
 
-> 確認: 一定周期で赤LEDが点灯できていることを確認する。
+   > 確認: 約 0.5 秒の点灯と約 0.5 秒の消灯を繰り返し、点灯してから次に点灯するまでが約 1 秒であれば成功。
+
+2. SSH 画面で `Ctrl+C` を押してプログラムを終了する。
+
+   > 確認: 赤 LED が消灯し、SSH 画面がコマンド入力待ちに戻れば成功。
 
 
 ## 5. コーディング・ビルド・書込み(FreeRTOS)
