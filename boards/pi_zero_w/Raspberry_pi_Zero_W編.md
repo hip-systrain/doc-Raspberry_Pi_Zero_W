@@ -41,10 +41,10 @@ Raspberry Pi Zero W では、 Linux を搭載した Raspberry Pi OS 上でプロ
 具体的には、以下の内容を学習する。
 
 - Raspberry Pi OS の導入と開発環境の構築
-- PC から Raspberry Pi Zero W への SSH接続
+- PC から Raspberry Pi Zero W への SSH 接続
 - シリアルターミナルを使用した通信と出力の確認
 - プロジェクトの作成
-- C言語・Pythonによるプログラムの作成、ビルド、実行
+- C 言語・Pythonによるプログラムの作成、ビルド、実行
 - GPIO を使用したLEDやスイッチの制御
 - UART を使用したシリアル通信
 - GDB を使用したプログラムのデバッグ
@@ -55,12 +55,12 @@ Raspberry Pi Zero W では、 Linux を搭載した Raspberry Pi OS 上でプロ
 | 品名                             | 数量     | 備考                                          |
 | -------------------------------- | -------- | --------------------------------------------- |
 | Raspberry Pi Zero W              | 1台      | 開発対象のボード                              |
-| IoT学習HATキット                 | 1個      | LED・スイッチなどの制御に使用                 |
-| microSDカード（16 GB 以上）        | 1枚      | OSとプログラムの保存に使用                    |
-| USBケーブル（micro-B）と電源     | 1式      | Raspberry Pi Zero Wへの給電に使用             |
-| CH340E USBシリアル変換モジュール | 1個 | PCとRaspberry Pi Zero W間のシリアル通信に使用 |
-| ジャンパワイヤ（メス-メス）      | 2本      | Raspberry Pi Zero WとCH340Eの接続に使用       |
-| USBケーブル（Type-C）            | 1本      | CH340EとPCの接続に使用                        |
+| IoT 学習 HAT キット                 | 1個      | LED・スイッチなどの制御に使用                 |
+| microSD カード（16 GB 以上）        | 1枚      | OS とプログラムの保存に使用                    |
+| USBケーブル（micro-B）と電源     | 1式      | Raspberry Pi Zero W への給電に使用             |
+| CH340E USB シリアル変換モジュール | 1個 | PCとRaspberry Pi Zero W 間のシリアル通信に使用 |
+| ジャンパワイヤ（メス-メス）      | 2本      | Raspberry Pi Zero W と CH340E の接続に使用       |
+| USB ケーブル（Type-C）            | 1本      | CH340E と PC の接続に使用                        |
 
 ### 0.3 前提知識・事前準備
 
@@ -72,22 +72,22 @@ Raspberry Pi Zero W では、 Linux を搭載した Raspberry Pi OS 上でプロ
 | ----------------- | -------------------------------------------------------------------- |
 | Windows の基本操作 | アプリケーションの起動、ファイル操作、デバイスマネージャーの確認など |
 | コマンド操作      | Linux のターミナルでコマンドを入力する基本操作                        |
-| C言語の基礎       | 変数、条件分岐、繰り返し、関数などの基本的な文法                     |
+| C 言語の基礎       | 変数、条件分岐、繰り返し、関数などの基本的な文法                     |
 | Python の基礎      | 変数、条件分岐、繰り返し、関数などの基本的な文法                     |
 
 #### 用語の説明
 
 | 用語            | 説明                                                                               |
 | --------------- | ---------------------------------------------------------------------------------- |
-| Raspberry Pi OS | Raspberry Piで動作するLinuxベースの OS                                              |
+| Raspberry Pi OS | Raspberry Pi で動作する Linux ベースの OS                                              |
 | microSD カード   | OS やプログラムなどのデータを保存する記憶媒体                                       |
 | SSH             | ネットワークを経由して、別のコンピュータに接続し、コマンド操作を行うための通信方式 |
-| GPIO            | LEDやスイッチなどの外部機器と信号の入出力を行うための端子                          |
+| GPIO            | LED やスイッチなどの外部機器と信号の入出力を行うための端子                          |
 | UART            | 送信線と受信線を使用して、データを1ビットずつ順番に送受信するシリアル通信方式      |
 
 #### 事前準備
 
--   開発用PC を用意する。
+-   開発用 PC を用意する。
 - Raspberry Pi Zero W と必要な周辺機器を用意する。
 - Raspberry Pi Zero W を接続する Wi-Fi の SSID とパスワードを確認する。
 - PC にソフトウェアをインストールできる環境を用意する。
@@ -104,9 +104,9 @@ Raspberry Pi Zero W では、 Linux を搭載した Raspberry Pi OS 上でプロ
 | ストップビット | 1 bit      | 1回のデータ送信の終了を示すビット数を表す          |
 | フロー制御     | None       | 送受信のタイミングを制御する仕組みを使用しない設定 |
 
-#### IoT学習HAT のピン割り当て
+#### IoT 学習 HAT のピン割り当て
 
-IoT学習HAT のピン割り当てを下記に示す。
+IoT 学習 HAT のピン割り当てを下記に示す。
 
 | 部品            | GPIO(ピン番号)                       |
 | --------------- | ------------------------------------ |
@@ -222,7 +222,7 @@ Raspberry Pi OS (32-bit) を選択し、次へを押下する。
 
 ![Raspberry Pi Imager(11)](images/動確_1.1_RasPiOS(11).png)
 
-14. 書き込みが終了したらFINISH を押下する。
+14. 書き込みが終了したら FINISH を押下する。
 
 ![Raspberry Pi Imager(12)](images/動確_1.1_RasPiOS(12).png)
 
@@ -334,7 +334,7 @@ Visual Studio Code（以下、VS Code）は、プログラムの作成や編集�
 
 ![追加タスクを選択](images/z1_VsCodeAddTask.png) 
 
-8. GitHub Copilot CLIを確認し、「次へ」をクリックする。
+8. GitHub Copilot CLI を確認し、「次へ」をクリックする。
 ![GitHubCopilot確認](images/z1_VsCodeGitHubCopilot.png)
 
 9. 「インストール」をクリックする。
@@ -353,17 +353,17 @@ Raspberry Pi Zero W の電源を入れる方法と、安全に電源を切る方
 
 **1. 電源の入れ方**
 
-1. OS を書き込んだ microSDカードを Raspberry Pi Zero W に挿入する。
+1. OS を書き込んだ microSD カードを Raspberry Pi Zero W に挿入する。
 
 2. 必要な周辺機器を接続する。
 
 3. 配線が正しく接続されていることを確認する。
 
-4. USBケーブルを接続する。
+4. USB ケーブルを接続する。
 
 5. Raspberry Pi Zero W の起動が完了するまで待つ。
 
-> 確認：OS の起動が完了し、SSH接続できれば起動成功。
+> 確認：OS の起動が完了し、SSH 接続できれば起動成功。
 
 > 注意：電源を接続する前に、ジャンパワイヤなどの配線が正しく接続されていることを確認する。
 
@@ -381,15 +381,15 @@ sudo shutdown -h now
 
 3. OS の終了処理が完了するまで待つ。
 
-4. 終了したことを確認してから、USBケーブルを取り外す。
+4. 終了したことを確認してから、USB ケーブルを取り外す。
 
-> 確認：SSH接続が切断され、OS の終了処理が完了していれば電源を取り外すことができる。
+> 確認：SSH 接続が切断され、OS の終了処理が完了していれば電源を取り外すことができる。
 
 > 注意：OS の終了処理中に電源を取り外すと、microSD カード内のデータが破損するおそれがある。必ず終了処理が完了してから電源を取り外す。
 
 #### 1.1.8 SSH 接続の準備・接続
 
-SSH接続を使用すると、開発 PC から Raspberry Pi Zero W にコマンドを入力し、プログラムのビルドや実行を行える。
+SSH 接続を使用すると、開発 PC から Raspberry Pi Zero W にコマンドを入力し、プログラムのビルドや実行を行える。
 
 **1. 起動とネットワークの確認**
 
@@ -417,13 +417,13 @@ ping ホスト名.local
 
 ![tera_term設定画面](images/z1_TeraTermSetting.png) 
 
-7. SSH認証画面で、Raspberry Pi Imager で設定したユーザー名とパスワードを入力する。
+7. SSH 認証画面で、Raspberry Pi Imager で設定したユーザー名とパスワードを入力する。
 
 ![tera_termログイン画面](images/z1_TeraTermLogin.png) 
 
 > 確認：Raspberry Pi Zero W のコマンド入力画面が表示されれば SSH接続成功。
 
-> 注意：SSH接続には、Raspberry Pi Imager の初期設定で SSH を有効にしておく必要がある。
+> 注意：SSH 接続には、Raspberry Pi Imager の初期設定で SSH を有効にしておく必要がある。
 
 
 #### 1.1.9 Raspberry Pi 側の開発ツールの準備
@@ -529,7 +529,7 @@ sudo i2cdetect -y 1
 
 ### 1.2 ドライバのインストール
 
-本手順では、CH340E USB シリアル変換モジュールをドライバが認証することを確認する。
+本手順では、CH340E USB シリアル変換モジュールが開発PC上で認識されているかどうか確認する。
 
 1. CH340E USB シリアル変換モジュールを開発 PC に接続する。
 
@@ -537,7 +537,7 @@ sudo i2cdetect -y 1
 
 3. 「ポート（COM と LPT）」に接続した機器が表示されるか確認する。
 
-4. 機器が認識されない場合は、CH340E用ドライバを入手する。
+4. 機器が認識されない場合は、CH340E 用ドライバを入手する。
 
 5. ダウンロードしたドライバのインストーラーを実行する。
 
