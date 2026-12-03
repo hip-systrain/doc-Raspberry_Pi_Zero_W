@@ -15,6 +15,23 @@ typedef struct {
     int stop_flag;          /* スレッドの終了を通知するフラグ */
 } thread_data_t;
 
+/*
+ * 関数名：sleep_ms
+ * 概要  ：指定された時間だけ処理を待機させる。
+ * 引数  ：milliseconds - 待機時間（ミリ秒）
+ * 戻り値：なし
+ */
+static void sleep_ms(unsigned int milliseconds)
+{
+    struct timespec ts;
+
+    /* ミリ秒を秒とナノ秒に変換する */
+    ts.tv_sec = milliseconds / 1000;
+    ts.tv_nsec = (long)(milliseconds % 1000) * 1000000L;
+
+    /* 指定した時間だけ処理を待機させる */
+    nanosleep(&ts, NULL);
+}
 
 /*
  * 関数名：request_gpio
@@ -199,7 +216,7 @@ static void* switch_thread(void* arg)
         }
 
         /* 100ミリ秒待機してから次の入力確認を行う */
-        usleep(100000);
+        sleep_ms(100);
     }
 
     /* スイッチ用GPIOの使用を終了する */

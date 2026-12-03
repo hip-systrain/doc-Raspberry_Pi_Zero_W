@@ -2373,14 +2373,31 @@ typedef struct {
     int stop_flag;          /* スレッドの終了を通知するフラグ */
 } thread_data_t;
 
+/*
+ * 関数名：sleep_ms
+ * 概要  ：指定された時間だけ処理を待機させる。
+ * 引数  ：milliseconds - 待機時間（ミリ秒）
+ * 戻り値：なし
+ */
+static void sleep_ms(unsigned int milliseconds)
+{
+    struct timespec ts;
+
+    /* ミリ秒を秒とナノ秒に変換する */
+    ts.tv_sec = milliseconds / 1000;
+    ts.tv_nsec = (long)(milliseconds % 1000) * 1000000L;
+
+    /* 指定した時間だけ処理を待機させる */
+    nanosleep(&ts, NULL);
+}
 
 /*
- * 関数名 : request_gpio
- * 概要   : 指定されたGPIOを入力または出力として要求する。
- * 引数   : chip      - GPIOチップ
+ * 関数名：request_gpio
+ * 概要  ：指定されたGPIOを入力または出力として要求する。
+ * 引数  ：chip      - GPIOチップ
  *         offset    - GPIO番号
  *         direction - 入力または出力の方向
- * 戻り値 : GPIO要求情報へのポインタ
+ * 戻り値：GPIO要求情報へのポインタ
  *         失敗した場合はNULL
  */
 static struct gpiod_line_request* request_gpio(
@@ -2434,10 +2451,10 @@ static struct gpiod_line_request* request_gpio(
 }
 
 /*
- * 関数名 : is_stopping
- * 概要   : スレッドの終了要求が出ているか確認する。
- * 引数   : data - スレッド間で共有する情報
- * 戻り値 : 1 - 終了要求あり
+ * 関数名：is_stopping
+ * 概要  ：スレッドの終了要求が出ているか確認する。
+ * 引数  ：data - スレッド間で共有する情報
+ * 戻り値：1 - 終了要求あり
  *         0 - 終了要求なし
  */
 static int is_stopping(thread_data_t* data)
@@ -2457,10 +2474,10 @@ static int is_stopping(thread_data_t* data)
 }
 
 /*
- * 関数名 : led_thread
- * 概要   : LEDの点灯・消灯を繰り返すスレッド。
- * 引数   : arg - スレッド間で共有する情報
- * 戻り値 : NULL
+ * 関数名：led_thread
+ * 概要  ：LEDの点灯・消灯を繰り返すスレッド。
+ * 引数  ：arg - スレッド間で共有する情報
+ * 戻り値：NULL
  */
 static void* led_thread(void* arg)
 {
@@ -2506,10 +2523,10 @@ static void* led_thread(void* arg)
 }
 
 /*
- * 関数名 : switch_thread
- * 概要   : スイッチの入力状態を監視するスレッド。
- * 引数   : arg - スレッド間で共有する情報
- * 戻り値 : NULL
+ * 関数名：switch_thread
+ * 概要  ：スイッチの入力状態を監視するスレッド。
+ * 引数  ：arg - スレッド間で共有する情報
+ * 戻り値：NULL
  */
 static void* switch_thread(void* arg)
 {
@@ -2523,7 +2540,7 @@ static void* switch_thread(void* arg)
     /* スイッチの現在の入力値 */
     enum gpiod_line_value value;
 
-    /* 直前のスイッチ状態（0 : 未押下、1 : 押下中） */
+    /* 直前のスイッチ状態（0：未押下、1：押下中） */
     int previous_pressed = 0;
 
     /* GPIOチップを開く */
@@ -2557,7 +2574,7 @@ static void* switch_thread(void* arg)
         }
 
         /* 100ミリ秒待機してから次の入力確認を行う */
-        usleep(100000);
+        sleep_ms(100);
     }
 
     /* スイッチ用GPIOの使用を終了する */
@@ -2570,8 +2587,8 @@ static void* switch_thread(void* arg)
 }
 
 /*
- * 関数名 : main
- * 概要   : スレッドを作成し、終了処理を行う。
+ * 関数名：main
+ * 概要  ：スレッドを作成し、終了処理を行う。
  */
 int main(void)
 {
@@ -2644,9 +2661,7 @@ int main(void)
 
     return 0;
 }
-
 ```
-
 </details>
 
 <details>
@@ -2818,7 +2833,7 @@ IoT 学習 HAT に搭載されている赤 LED、白スイッチを使用する�
 /* スレッド間で共有する情報 */
 typedef struct {
     pthread_mutex_t mutex;  /* 共有変数への同時アクセスを防ぐ */
-    int stop_flag;          /* スレッドの終了要求 : 0=継続、1=終了 */
+    int stop_flag;          /* スレッドの終了要求：0=継続、1=終了 */
     double blink_interval;  /* LEDの点滅間隔（秒） */
 } thread_data_t;
 
@@ -2827,10 +2842,10 @@ typedef struct {
 static int is_stopping(thread_data_t* data);
 
 /*
- * 関数名 : sleep_ms
- * 概要   : 指定された時間だけ処理を待機させる。
- * 引数   : milliseconds - 待機時間（ミリ秒）
- * 戻り値 : なし
+ * 関数名：sleep_ms
+ * 概要  ：指定された時間だけ処理を待機させる。
+ * 引数  ：milliseconds - 待機時間（ミリ秒）
+ * 戻り値：なし
  */
 static void sleep_ms(unsigned int milliseconds)
 {
@@ -2845,12 +2860,12 @@ static void sleep_ms(unsigned int milliseconds)
 }
 
 /*
- * 関数名 : request_gpio
- * 概要   : 指定されたGPIOを入力または出力として要求する。
- * 引数   : chip      - GPIOチップ
+ * 関数名：request_gpio
+ * 概要  ：指定されたGPIOを入力または出力として要求する。
+ * 引数  ：chip      - GPIOチップ
  *         offset    - GPIO番号
  *         direction - 入力または出力の方向
- * 戻り値 : GPIO要求情報へのポインタ
+ * 戻り値：GPIO要求情報へのポインタ
  *         失敗した場合はNULL
  */
 static struct gpiod_line_request* request_gpio(
@@ -2894,11 +2909,11 @@ static struct gpiod_line_request* request_gpio(
 }
 
 /*
- * 関数名 : led_thread
- * 概要   : LEDを指定された間隔で点滅させる。
+ * 関数名：led_thread
+ * 概要  ：LEDを指定された間隔で点滅させる。
  *         終了要求を受け取ると、LEDを消灯して終了する。
- * 引数   : arg - スレッド間で共有する情報へのポインタ
- * 戻り値 : なし
+ * 引数  ：arg - スレッド間で共有する情報へのポインタ
+ * 戻り値：なし
  */
 static void* led_thread(void* arg)
 {
@@ -2955,11 +2970,11 @@ static void* led_thread(void* arg)
 }
 
 /*
- * 関数名 : switch_thread
- * 概要   : スイッチの入力状態を監視する。
+ * 関数名：switch_thread
+ * 概要  ：スイッチの入力状態を監視する。
  *         スイッチが押されると、LEDの点滅間隔を切り替える。
- * 引数   : arg - スレッド間で共有する情報へのポインタ
- * 戻り値 : なし
+ * 引数  ：arg - スレッド間で共有する情報へのポインタ
+ * 戻り値：なし
  */
 static void* switch_thread(void* arg)
 {
@@ -2986,7 +3001,7 @@ static void* switch_thread(void* arg)
         value = gpiod_line_request_get_value(request, SWITCH_GPIO);
 
         /*
-         * Active High : 
+         * Active High：
          * GPIOがHIGHになったときにスイッチ押下と判断する。
          */
         if (value == GPIOD_LINE_VALUE_ACTIVE) {
@@ -3017,7 +3032,7 @@ static void* switch_thread(void* arg)
                     pthread_mutex_unlock(&data->mutex);
 
                     /* 切り替え後の点滅間隔を表示する */
-                    printf("LED点滅間隔 : %.1f秒\n", interval);
+                    printf("LED点滅間隔：%.1f秒\n", interval);
 
                     /* 押下済みとして記録し、連続検出を防ぐ */
                     previous_pressed = 1;
@@ -3042,11 +3057,11 @@ static void* switch_thread(void* arg)
 }
 
 /*
- * 関数名 : is_stopping
- * 概要   : スレッドの終了要求状態を確認する。
+ * 関数名：is_stopping
+ * 概要  ：スレッドの終了要求状態を確認する。
  *         共有変数を安全に読み取るため、ミューテックスを使用する。
- * 引数   : data - スレッド間で共有する情報へのポインタ
- * 戻り値 : 終了要求がある場合は1、ない場合は0
+ * 引数  ：data - スレッド間で共有する情報へのポインタ
+ * 戻り値：終了要求がある場合は1、ない場合は0
  */
 static int is_stopping(thread_data_t* data)
 {
@@ -3064,8 +3079,8 @@ static int is_stopping(thread_data_t* data)
 }
 
 /*
- * 関数名 : main
- * 概要   : スレッドを作成し、終了処理を行う。
+ * 関数名：main
+ * 概要  ：スレッドを作成し、終了処理を行う。
  */
 int main(void)
 {
@@ -3124,9 +3139,7 @@ int main(void)
 
     return 0;
 }
-
 ```
-
 </details>
 
 <details>
