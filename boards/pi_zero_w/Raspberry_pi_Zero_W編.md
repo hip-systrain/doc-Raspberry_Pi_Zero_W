@@ -32,11 +32,11 @@
 
 本手順書では、Raspberry Pi Zero W を使用した開発環境の構築から、プログラムの作成・ビルド・実行、デバッグまでの手順を説明する。
 
-Raspberry Pi Zero W では、 Linux を搭載した Raspberry Pi OS 上でプログラムを実行する。PC から SSH やシリアル通信を利用して操作し、 GPIO などの機能を使用した開発を行う。
+Raspberry Pi Zero W では、 Linux ベースの Raspberry Pi OS 上でプログラムを実行する。PC から SSH やシリアル通信を利用して操作し、 GPIO などの機能を使用した開発を行う。
 
 ### 0.1 この手順書でできること
 
-本手順書に沿って作業することで、 Raspberry Pi Zero W を使用した基本的なプログラム開発ができるようになることを目的とする。
+本手順書は、Raspberry Pi Zero W を使用した基本的なプログラム開発を習得することを目的とする。
 
 具体的には、以下の内容を学習する。
 
@@ -64,7 +64,7 @@ Raspberry Pi Zero W では、 Linux を搭載した Raspberry Pi OS 上でプロ
 
 ### 0.3 前提知識・事前準備
 
-本手順書を進めるにあたり、以下の知識と準備を必要とする。
+本手順書を進めるにあたり、以下の知識と準備をが必要となる。
 
 #### 前提知識
 
@@ -150,7 +150,7 @@ Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をイン
 
 > 確認 : Raspberry Pi Imager のメイン画面が表示されればインストール成功。
 
-> 注意 : Raspberry Pi Imager で設定したホスト名・ユーザー名・パスワードは、後で SSH 接続するときに使用するため、忘れないように控えておくこと。
+> 注意 : ホスト名・ユーザー名・パスワードは、後で SSH 接続するときに使用するため、控えておく
 
 #### 1.1.2 Raspberry Pi OS の書き込み・初期設定
 
@@ -239,7 +239,7 @@ Raspberry Pi OS (32-bit) を選択し、次へを押下する。
 ![TeraTermダウンロード選択画面](images/S1_TeraTermDownLoadSelect.png)  
 1. 「インストールモードの選択」画面が開かれ、**現在のユーザー用にインストール(M)(推奨)** を押下する。  
 ![インストールモードの選択画面](images/S1_TeraTermInstallMode.png)  
-1. 「セットアップに使用する言語の選択」画面が開かれ、インストール中に利用する言語を**日本語**を選択する。
+1. 「セットアップに使用する言語の選択」画面が開かれ、インストール中に使用する言語として、**日本語**を選択する。
 ![セットアップ言語選択画面](images/S1_SetupLanguageSelect.png)  
 1. 「使用許諾契約書の同意」画面が開かれ、同意する(A)を押下する。  
 ![使用許諾契約書画面](images/S1_TeraTermLicense.png)  
@@ -270,7 +270,7 @@ Windows OpenSSH はインストール済みのため、本章ではインスト�
 
 WinSCP が未インストールの場合は、以下の手順でインストールする。
 
-1. 下記のリンクより、 WinSCP 公式にアクセスする。
+1. 下記のリンクより、 WinSCP の公式ダウンロードページにアクセスする。
 
 [WinSCP 公式](https://winscp.net/download/WinSCP-6.5.5-Setup.exe/download)
 
@@ -312,7 +312,7 @@ Visual Studio Code（以下、VS Code）は、プログラムの作成や編集�
 
 2. Windows 用の **VSCodeUserSetup-x64-1.148.0.exe** を選択し、ダウンロードする。
 
-![インストーラをダウンロード](images/z1_VsCodeDownload.png) 。
+![インストーラをダウンロード](images/z1_VsCodeDownload.png) 
 
 3. ダウンロードしたインストーラー **VSCodeUserSetup-x64-1.148.0.exe** を実行する。
 
@@ -661,7 +661,7 @@ pkg-config --modversion libgpiod
 
 4. 「OK」を押下する。
 
-> 確認 : TeraTerm の画面が開き、選択した COM ポートに接続できれば成功。
+> 確認 : TeraTerm が起動し、選択した COM ポートに接続できれば成功
 
 ### 2.2 通信設定
 
@@ -696,6 +696,8 @@ Raspberry Pi Zero W とシリアル通信を行うため、TeraTerm の通信設
 
 シリアル通信によって Raspberry Pi Zero W の起動メッセージが開発 PC に表示されることを確認する。
 
+シリアル通信による起動メッセージを確認するため、先に SSH 接続を行い、Raspberry Pi Zero W を再起動できる状態にする。
+
 1. TeraTerm を起動する。
 
 2. まずはRaspberry Pi Zero W と SSH 接続する。
@@ -711,7 +713,6 @@ Raspberry Pi Zero W とシリアル通信を行うため、TeraTerm の通信設
 ```bash
 sudo reboot
 ```
-> 確認 : TeraTerm の画面が開き、選択した COM ポートに接続できれば成功。
 
 ![TeraTerm新しい接続画面](images/z1_TeraTermNewConnection.png)
 
