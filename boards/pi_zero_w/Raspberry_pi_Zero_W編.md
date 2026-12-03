@@ -3280,14 +3280,14 @@ gcc -g -pthread -o no6 no6.c -lgpiod
 
 ## 10. Python編
 
-この章では、Pythonを使用してこれまでの課題で与えられたことを再度実装することで、C言語とPythonの違いを確認する。
-Raspberry Pi OSにはあらかじめPythonがインストールされており、コンパイル(ビルド)を行わずに実行できるため、ハードウェア制御の動作検証を素早く実施できる。
+この章では、Python を使用してこれまでの課題で与えられたことを再度実装することで、C言語と Python の違いを確認する。
+Raspberry Pi OS にはあらかじめ Python がインストールされており、コンパイル(ビルド)を行わずに実行できるため、ハードウェア制御の動作検証を素早く実施できる。
 
 ### 10.1 準備
 
-ここでは、本課題を達成するのに必要なPythonの環境確認と外部ライブラリの導入を行う。
+ここでは、本課題を達成するのに必要な Python の環境確認と外部ライブラリの導入を行う。
 
-### 10.1.1 Pythonと外部ライブラリの確認・インストール
+### 10.1.1 Python と外部ライブラリの確認・インストール
 
 前提条件として次のコマンドを実行し、想定しているバージョン`Python 3.13.x`が出力されていることを確認する。
 
@@ -3300,8 +3300,8 @@ python --version
 
 #### 外部ライブラリのインストール
 
-**・gpiozero** : Raspberry Pi上のGPIO(I/Oポート)を制御する為に必要なライブラリ<br>
-**・serial** : Pythonでシリアル通信を行うのに必要なライブラリ<br>
+**・gpiozero** : Raspberry Pi 上のGPIO(I/Oポート)を制御する為に必要なライブラリ<br>
+**・serial** : Python でシリアル通信を行うのに必要なライブラリ<br>
 
 ```bash
 sudo apt install -y python3-gpiozero python3-serial
@@ -3322,7 +3322,7 @@ sudo apt install -y python3-gpiozero python3-serial
 
 [IOT教材HATのサンプルプログラム](https://akizukidenshi.com/goodsaffix/lhat5_20240520.zip)をダウンロードし、ZIPファイルを解凍する。
 解凍したフォルダ```lhat5_20240520\lhat5```の
-WinSCPでRaspberry Piに転送する。
+WinSCPで Raspberry Pi に転送する。
 ![winscp転送](images/sample_tensou.png)
 
 - buzzer5.py (ブザーのテスト)
@@ -3338,7 +3338,7 @@ python buzzer5.py
 
 ![ブザーテスト](images/buzzertest.png)
 
-> 確認:LEDとブザーが点灯することを確認する。
+> 確認: LED とブザーが点灯することを確認する。
 
 他のスクリプトもそれぞれ実行する
 
@@ -3346,13 +3346,13 @@ python buzzer5.py
 python lcdtest5.py
 ```
 
-> 確認: LCDのバックライトが点灯すること、LCDに"Welcome IoTLHAT"と表示されることを確認する。
+> 確認: LCD のバックライトが点灯すること、LCDに"Welcome IoTLHAT"と表示されることを確認する。
 
 ``` bash
 python ledtest5.py
 ```
 
-> 確認: LED1(赤),LED2(黄),LED3(緑)が点灯することを確認する。
+> 確認: 赤LED,黄LED,緑LED3が点灯することを確認する。
 
 ``` bash
 python sw1test5.py
@@ -3362,20 +3362,20 @@ python sw1test5.py
 
 ### 10.1.3 Pythonプログラムのデバッグ
 
-Pythonのプログラムをデバッグするためには手段が大きく二つに分かれている。
+Python のプログラムをデバッグするためには手段が大きく二つに分かれている。
 
-- Pythonのデバッグ機能であるpbdを使う
-- print()のログ出力を使ったデバッグ。
+- Python のデバッグ機能である pbd を使う
+- print() のログ出力を使ったデバッグ。
 
-ここでは、pbd機能を使ってPythonのデバッグを実施することを説明する。
+ここでは、pbd 機能を使って Python のデバッグを実施することを説明する。
 
-1.以下のコマンドを実行してpdbを起動する。
+1. 以下のコマンドを実行して pdb を起動する。
 
 ```bash
 python -m pdb sw1test5.py
 ```
 
-2.pdbのコマンド入力画面が表示されることを確認する。
+2. pdb のコマンド入力画面が表示されることを確認する。
 >確認 : ```(Pdb)```と表示されれば成功
 
 ![pdb起動](images/pdb_launch.png)
@@ -3402,7 +3402,7 @@ q
 
 #### ブレークポイントの設定
 
-pdbのデバッグでは、デバッグ対象のPythonソースにbreakpoint()を追加し、ブレークポイントを設定する。
+pdbのデバッグでは、デバッグ対象の Python ソースコードに breakpoint() を追加し、ブレークポイントを設定する。
 
 <details>
     <summary>sw1test5.py</summary>
@@ -3444,7 +3444,7 @@ while True:
 
 </details>
 
-上記のプログラムと同様にbrakepoint()を設定し、下記コマンドを実行する。
+上記のプログラムと同様に brakepoint() を設定し、下記コマンドを実行する。
 
 ![デバッグ](images/pdb_brakepoint.png)
 
@@ -3464,21 +3464,21 @@ pdbで使用するコマンドは次の通りとなっている。
 
 ### 10.2 Pythonでの実装と実行
 
-ここでは、第4,9章でC言語を使用して書かれたプログラムをPythonで実装し、実行する。
+ここでは、第4,9章でC言語を使用して書かれたプログラムを Python で実装し、実行する。
 題材は次に示す。
 
-- **題材1 :** 赤LEDを0.5秒ごとに点滅
-- **題材2 :** 白スイッチを押している間だけ赤LEDを点灯
+- **題材1 :** 赤LED を0.5秒ごとに点滅
+- **題材2 :** 白スイッチを押している間だけ 赤LED を点灯
 - **題材3 :** 白スイッチを押した回数をパソコンに表示
-- **題材4 :** 一定の周期で赤LEDを点滅
-- **題材5 :** LEDとスイッチを別々のスレッドで動かす
-- **題材6 :** 白スイッチでLEDの点滅の速さを切り替える
+- **題材4 :** 一定の周期で 赤LED を点滅
+- **題材5 :** LED とスイッチを別々のスレッドで動かす
+- **題材6 :** 白スイッチで LED の点滅の速さを切り替える
 
-C言語で作成したプログラム同様、開発PC上でプログラムを作成し、SCP(WinSCP)を使用してRaspberry Pi上へ転送。 Raspberry Pi OS上でプログラムを実行する流れとなっている。
+C言語で作成したプログラム同様、開発PC上でプログラムを作成し、SCP(WinSCP)を使用してRaspberry Pi 上へ転送。 Raspberry Pi OS 上でプログラムを実行する流れとなっている。
 
 ### 10.2.1 題材1 : LED 点滅
 
-- **①作るもの :** aspberry Pi Zero W でプログラムを実行すると、IoT 学習 HAT の赤 LED が 0.5 秒ずつ点灯と消灯を繰り返す。
+- **①作るもの :** Raspberry Pi Zero W でプログラムを実行すると、IoT 学習 HAT の赤 LED が 0.5 秒ずつ点灯と消灯を繰り返す。
 - **②配線 :** [4.1 題材 1 : LED 点滅](#41-題材-1-led-点滅)を参考にすること。
 - **③プログラム :**
 
@@ -3489,11 +3489,11 @@ C言語で作成したプログラム同様、開発PC上でプログラムを�
 
 3. ```no1.py``` にサンプルプログラムの内容と次のヒントを基に実装する。
 
-- ```from gpiozero import LED``` LEDを扱う為の機能を```gpiozero```から読み込む。
-- ```LED(17)``` 赤LEDのBCM番号を指定。
-- ```<var>.on()``` LEDのオン
-- ```<var>.off()``` LEDのオフ
-- ```.close()``` 使い終わったGPIOリソースを解放する。
+- ```from gpiozero import LED``` LE を扱う為の機能を```gpiozero```から読み込む。
+- ```LED(17)``` 赤LED の BCM 番号を指定。
+- ```<var>.on()``` LED のオン
+- ```<var>.off()``` LED のオフ
+- ```.close()``` 使い終わった GPIOリソース を解放する。
 
 もしくは、次のコードを記述して保存する。
 
@@ -3535,7 +3535,7 @@ finally:
 - **④実行:**
 ![No1_転送](images/no1_tensou.png)
 
-WinSCP上でソースコードをRaspberry Pi上の任意のディレクトリに転送し、Raspberry Pi上のディレクトリで実行。
+WinSCP上でソースコードを Raspberry Pi 上の任意のディレクトリに転送し、Raspberry Pi 上のディレクトリで実行。
 
 ```bash
 python no1.py
@@ -3561,12 +3561,12 @@ python no1.py
 2. 作業フォルダ ```python``` 内に、ソースファイル ```no2.py``` を作成する。
 3. ```no2.py``` にサンプルプログラムの内容と次のヒントを基に実装する。
 
-- ```from gpiozero import LED, Button``` LEDとボタンを扱う為の機能を```gpiozero```から読み込む。
-- ```LED = 17``` 赤LEDのBCM番号を指定。
-- ```SW1 = 24``` 白スイッチのBCM番号を指定。
-- ```<var>.on()``` LEDのオン
-- ```<var>.off()``` LEDのオフ
-- ```.close()``` 使い終わったGPIOリソースを解放する。
+- ```from gpiozero import LED, Button``` LED とボタンを扱う為の機能を```gpiozero```から読み込む。
+- ```LED = 17``` 赤LED の BCM 番号を指定。
+- ```SW1 = 24``` 白スイッチのBCM 番号を指定。
+- ```<var>.on()``` LED のオン
+- ```<var>.off()``` LED のオフ
+- ```.close()``` 使い終わった GPIO リソースを解放する。
 
 もしくは、次のコードを記述して保存する。
 
@@ -3616,7 +3616,7 @@ finally:
 
 </details>
 
-- **④実行:** [題材1](#1021-題材1--led-点滅)と同様にプログラムをRaspberry Pi上に転送し、Raspberry Pi上にて下記コマンドを実行する
+- **④実行:** [題材1](#1021-題材1--led-点滅)と同様にプログラムを Raspberry Pi 上に転送し、Raspberry Pi 上にて下記コマンドを実行する
 
 ```bash
 python no2.py
@@ -3715,7 +3715,7 @@ if __name__ == '__main__':
 
 </details>
 
-- **④実行:** [題材1](#1021-題材1--led-点滅)と同様にプログラムをRaspberry Pi上に転送し、Raspberry Pi上にて下記コマンドを実行する
+- **④実行:** [題材1](#1021-題材1--led-点滅)と同様にプログラムをRaspberry Pi上に転送し、Raspberry Pi 上にて下記コマンドを実行する
 
     ```bash
     python no3.py
@@ -3755,7 +3755,7 @@ if __name__ == '__main__':
 2. 作業フォルダ ```python``` 内に、ソースファイル ```no4.py``` を作成する。
 3. ```no4.py``` にサンプルプログラムの内容と次のヒントを基に実装する。
 
-- **`from gpiozero import LED`**：LEDを制御するための `LED` クラスを読み込む。<br>`led.value` に `True` / `False` を代入して点灯・消灯を切り替えることもできる。
+- **`from gpiozero import LED`**：LED を制御するための `LED` クラスを読み込む。<br>`led.value` に `True` / `False` を代入して点灯・消灯を切り替えることもできる。
 - **`os.timerfd_create()` / `os.timerfd_settime()`**：一定周期のタイマを作成する<br>開始までの待ち時間（`initial`）と繰り返し周期（`interval`）を設定する。
 - **`os.read()` / `struct.unpack()`**：タイマの通知を `os.read()` で受け取る<br>バイト列を `struct.unpack("Q", buf)[0]` で数値に変換して周期経過を判定する。
 - **終了処理（`close()`）**：`Ctrl+C`（`KeyboardInterrupt`）で停止したときに、GPIOリソース（`led.close()`）を解放して終了する（C言語の終了・解放処理と対応）。<br>別スレッドで動かす場合は `pthread` ではなく `threading` の利用を検討する。
@@ -3811,7 +3811,7 @@ if __name__ == '__main__':
 
 </details>
 
-- **④実行:** [題材1](#1021-題材1--led-点滅)と同様にプログラムをRaspberry Pi上に転送し、Raspberry Pi上にて下記コマンドを実行する
+- **④実行:** [題材1](#1021-題材1--led-点滅)と同様にプログラムを Raspberry Pi 上に転送し、Raspberry Pi 上にて下記コマンドを実行する
 
 ```bash
 python no4.py
@@ -3910,7 +3910,67 @@ if __name__ == '__main__':
 
 </details>
 
-- **④実行:** [題材1](#1021-題材1--led-点滅)と同様にプログラムをRaspberry Pi上に転送し、Raspberry Pi上にて次のコマンドを実行する
+<details>
+<summary>題材5のシーケンス図(Python版)</summary>
+
+```mermaid
+
+sequenceDiagram
+    autonumber
+    participant Main as メインスレッド
+    participant LED as LED制御スレッド(led_check)
+    participant SW as スイッチ監視スレッド(sw_check)
+    participant GPIO as GPIO(gpiozero)
+
+    Main->>GPIO: LED(17) / Button(24, pull_up=False) 生成
+    Main->>Main: stop_event = threading.Event() 生成
+    Main->>Main: Thread(target=sw_check) / Thread(target=led_check) 生成
+
+    Main->>SW: thread1.start()
+    activate SW
+    Main->>LED: thread2.start()
+    activate LED
+
+    Main->>Main: while True ループで待機(time.sleep(1))
+
+    par LED制御
+        loop not stop_event.is_set()
+            LED->>LED: led_state を反転
+            LED->>GPIO: led.value = led_state
+            LED->>Main: 「LED点灯」または「LED消灯」を表示
+            LED->>Main: stop_event.wait(timeout=0.5)
+        end
+    and スイッチ監視
+        loop not stop_event.is_set()
+            SW->>GPIO: button.is_pressed を取得
+            GPIO-->>SW: 現在状態(current_state)
+            alt current_state and not last_state
+                SW->>Main: 「ボタン押下検知」を表示
+            end
+            SW->>SW: last_state = current_state
+            SW->>SW: time.sleep(0.1)
+        end
+    end
+
+    Note over Main: Ctrl+C (KeyboardInterrupt) を検知
+    Main->>Main: 「動作を終了します。」を表示
+    Main->>Main: stop_event.set()
+
+    Main->>SW: thread1.join()
+    SW-->>Main: スレッド終了
+    deactivate SW
+
+    Main->>LED: thread2.join()
+    LED-->>Main: スレッド終了
+    deactivate LED
+
+    Main->>GPIO: led.close() / button.close()
+    Main->>Main: sys.exit()
+```
+
+</details>
+
+- **④実行:** [題材1](#1021-題材1--led-点滅)と同様にプログラムを Raspberry Pi 上に転送し、Raspberry Pi 上にて次のコマンドを実行する
 
 ```bash
 python no5.py
@@ -4014,6 +4074,80 @@ if __name__ == '__main__':
 
 </details>
 
+<details>
+    <summary>題材6のシーケンス図(Python版)</summary>
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Main as メインスレッド
+    participant LED as LED制御スレッド(led_check)
+    participant SW as スイッチ監視スレッド(sw_check)
+    participant Queue as キュー(cmd_queue)
+    participant GPIO as GPIO(gpiozero)
+
+    Main->>GPIO: LED(17) / Button(24, pull_up=False) 生成
+    Main->>Main: stop_event = threading.Event() 生成
+    Main->>Queue: cmd_queue = queue.Queue() 生成
+    Main->>Main: Thread(target=sw_check) / Thread(target=led_check) 生成
+
+    Main->>SW: thread1.start()
+    activate SW
+    Main->>LED: thread2.start()
+    activate LED
+
+    Main->>Main: while True ループで待機(time.sleep(1))
+
+    par LED制御
+        loop not stop_event.is_set()
+            LED->>Queue: cmd_queue.get(timeout=0.05)
+            alt 新しい間隔を取得
+                Queue-->>LED: new_interval
+                LED->>LED: current_interval = new_interval
+            else キューが空(queue.Empty)
+                Queue-->>LED: タイムアウト(継続)
+            end
+
+            alt 経過時間 >= current_interval
+                LED->>LED: led_state を反転
+                LED->>GPIO: led.value = led_state
+                LED->>LED: last_toggle = time.monotonic()
+            end
+        end
+    and スイッチ監視
+        loop not stop_event.is_set()
+            SW->>GPIO: button.is_pressed を取得
+            GPIO-->>SW: 現在状態(current_state)
+
+            alt current_state and not last_state
+                SW->>Main: 点灯間隔メッセージを表示
+                SW->>Queue: cmd_queue.put(interval[raw])
+                SW->>SW: raw = (raw + 1) % len(interval)
+            end
+
+            SW->>SW: last_state = current_state
+            SW->>SW: time.sleep(0.1)
+        end
+    end
+
+    Note over Main: Ctrl+C (KeyboardInterrupt) を検知
+    Main->>Main: 「動作を終了します。」を表示
+    Main->>Main: stop_event.set()
+
+    Main->>SW: thread1.join()
+    SW-->>Main: スレッド終了
+    deactivate SW
+
+    Main->>LED: thread2.join()
+    LED-->>Main: スレッド終了
+    deactivate LED
+
+    Main->>GPIO: led.close() / button.close()
+    Main->>Main: sys.exit()
+```
+
+</details>
+
 - **④実行:** [題材1](#1021-題材1--led-点滅)と同様にプログラムをRaspberry Pi上に転送し、Raspberry Pi上にて下記コマンドを実行する
 
 ```bash
@@ -4031,12 +4165,12 @@ python no6.py
 
 ### 10.3. C言語との違い
 
-本章で実装した題材を通して確認できる、C言語とPythonの主な違いは次のとおりである。
+本章で実装した題材を通して確認できる、C言語 と Python の主な違いは次のとおりである。
 
 | **C言語** | **Python** | **Pythonの特徴** |
 | --- | --- | --- |
-| GCCやGDBなどの開発ツールを導入し、ソースコードをコンパイルしてから実行する必要がある | PythonはRaspberry Pi OSにインタプリタと標準デバッガ（`pdb`）が最初から含まれており、コンパイルを行わずにスクリプトをそのまま実行できる（GPIOやシリアル通信を行う場合のみ、必要なライブラリを追加する）| **ビルド不要で実行・デバッグを開始できる** |
-| GDBでは変数に加えてメモリアドレスやCPUレジスタの値まで確認できる | `pdb`ではメモリやレジスタを直接参照することはできず、主に処理の流れや変数の値を確認するために使用する。 | **デバッガで確認できる範囲が異なる** |
-| 初期化やリソース解放・排他制御などの前処理・後処理を明示的に記述する必要があり、コード量が増えやすい。 | `gpiozero` や標準ライブラリ（`threading`、`queue` など）を利用することで、GPIOの初期化・解放やスレッド間の排他制御を簡潔に記述でき、C言語に比べてコードの行数を抑えて実装できる。 | **少ないコード量で実装できる** |
+| GCC や GDB などの開発ツールを導入し、ソースコードをコンパイルしてから実行する必要がある | Python は Raspberry Pi OS にインタプリタと標準デバッガ（`pdb`）が最初から含まれており、コンパイルを行わずにスクリプトをそのまま実行できる（ GPIO やシリアル通信を行う場合のみ、必要なライブラリを追加する）| **ビルド不要で実行・デバッグを開始できる** |
+| GDB では変数に加えてメモリアドレスや CPUレジスタ の値まで確認できる | `pdb`ではメモリやレジスタを直接参照することはできず、主に処理の流れや変数の値を確認するために使用する。 | **デバッガで確認できる範囲が異なる** |
+| 初期化やリソース解放・排他制御などの前処理・後処理を明示的に記述する必要があり、コード量が増えやすい。 | `gpiozero` や標準ライブラリ（`threading`、`queue` など）を利用することで、GPIO の初期化・解放やスレッド間の排他制御を簡潔に記述でき、C言語に比べてコードの行数を抑えて実装できる。 | **少ないコード量で実装できる** |
 
 ---
