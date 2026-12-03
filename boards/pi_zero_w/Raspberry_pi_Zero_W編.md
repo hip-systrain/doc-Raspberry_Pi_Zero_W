@@ -3376,7 +3376,7 @@ python -m pdb sw1test5.py
 ```
 
 2. pdb のコマンド入力画面が表示されることを確認する。
->確認 : ```(Pdb)```と表示されれば成功
+>確認 : ```(Pdb)```と表示されれば成功。
 
 ![pdb起動](images/pdb_launch.png)
 
