@@ -221,7 +221,7 @@ flowchart TD
 ![](../pi_zero_w/images/z2_winscp_hostname.png)<br>
 
 5. [ポート番号]に、標準のSSHポートである `22` を設定する。<br>
-![](../pi_zero_w/images/z2_winscp_poot.png)<br>
+![](../pi_zero_w/images/z2_winscp_port.png)<br>
 
 6. [ユーザー名]に、**1.1.1 Raspberry Pi Imager のインストール**で設定した `username` を設定する。<br>
 ![](../pi_zero_w/images/z2_winscp_username.png)<br>
@@ -628,7 +628,7 @@ IoT 学習 HAT の白スイッチを 1 回押すごとに、Raspberry Pi Zero W 
 
 #### ② 配線
 
-> **配線前の注意**  
+> 注意:
 > ジャンパワイヤを取り付けたり外したりする前に、必ず Raspberry Pi Zero W をシャットダウンする。シャットダウンが完了したら、Raspberry Pi Zero W の電源ケーブルと、CH340E を開発 PC につなぐ USB ケーブルを外してから作業する。
 
 メス－メスのジャンパワイヤ 2 本を使い、Raspberry Pi Zero W と USB シリアル変換モジュール（CH340E）を下図のとおり接続する。白スイッチ（SW1）は、HAT 上で GPIO24（物理ピン 18）に接続済みである。
