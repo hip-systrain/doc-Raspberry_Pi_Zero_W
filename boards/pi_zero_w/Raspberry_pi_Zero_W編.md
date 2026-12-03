@@ -2584,11 +2584,27 @@ int main(void)
         .stop_flag = 0
     };
 
+    int ret;
+
     /* LED制御用スレッドを作成する */
-    pthread_create(&led_id, NULL, led_thread, &data);
+    ret = pthread_create(&led_id, NULL, led_thread, &data);
+    if (ret != 0) {
+        fprintf(stderr, "led_thread の作成に失敗しました: %s\n", strerror(ret));
+        pthread_mutex_destroy(&data.mutex);
+        return 1;
+    }
 
     /* スイッチ入力用スレッドを作成する */
-    pthread_create(&switch_id, NULL, switch_thread, &data);
+    ret = pthread_create(&switch_id, NULL, switch_thread, &data);
+    if (ret != 0) {
+        fprintf(stderr, "switch_thread の作成に失敗しました: %s\n", strerror(ret));
+        pthread_mutex_lock(&data.mutex);
+        data.stop_flag = 1;
+        pthread_mutex_unlock(&data.mutex);
+        pthread_join(led_id, NULL);
+        pthread_mutex_destroy(&data.mutex);
+        return 1;
+    }
 
     /* 2つのスレッドによる並行処理を30秒間実行する */
     printf("30秒間、並行処理を実行します。\n");
@@ -3066,9 +3082,23 @@ int main(void)
 
     /* LED制御用スレッドを作成する */
     ret = pthread_create(&led_id, NULL, led_thread, &data);
+    if (ret != 0) {
+        fprintf(stderr, "led_thread の作成に失敗しました: %s\n", strerror(ret));
+        pthread_mutex_destroy(&data.mutex);
+        return 1;
+    }
 
     /* スイッチ入力用スレッドを作成する */
     ret = pthread_create(&switch_id, NULL, switch_thread, &data);
+    if (ret != 0) {
+        fprintf(stderr, "switch_thread の作成に失敗しました: %s\n", strerror(ret));
+        pthread_mutex_lock(&data.mutex);
+        data.stop_flag = 1;
+        pthread_mutex_unlock(&data.mutex);
+        pthread_join(led_id, NULL);
+        pthread_mutex_destroy(&data.mutex);
+        return 1;
+    }
 
     /* 並行処理の実行開始を表示する */
     printf("30秒間、並行処理を実行します。\n");
