@@ -201,8 +201,9 @@ Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をイン
 
 11. 「Localisation」画面が開かれ、下記のロケーションを設定する。
 
-| Capital city         | Tokyo (Japan) |
+| 設定項目             | 設定値        |
 | -------------------- | ------------- |
+| Capital city         | Tokyo (Japan) |
 | Time Zone            | Asia/Tokyo    |
 | キーボードレイアウト | jp            |
 
@@ -432,13 +433,15 @@ sudo shutdown -h now
 > 確認： SSH 接続が切断され、本体の緑色 LED が消灯していれば、OS の終了処理が完了している。
 
 > 注意： OS の終了処理中に電源を取り外すと、microSD カード内のデータが破損するおそれがある。必ず本体の緑色 LED が消灯してから電源を取り外す。
+
 #### 1.1.8 SSH 接続の準備・接続
 
 SSH 接続を使用すると、開発 PC から Raspberry Pi Zero W にコマンドを入力し、プログラムのビルドや実行を行える。
 
 **起動とネットワークの確認**
 
-Raspberry Pi Zero W の電源を入れ、OS の起動が完了していることを確認する。電源操作は「1.1.7 Raspberry Pi Zero W の電源操作」を参照する。
+Raspberry Pi Zero W の電源を入れ、OS の起動が完了していることを確認する。<br>
+電源操作は[1.1.7 Raspberry Pi Zero W の電源操作](#117-Raspberry-Pi-Zero-W-の電源操作)を参照する。
 
 開発 PC のコマンドプロンプトで以下を実行し、Raspberry Pi Zero W に接続できることを確認する。
 
@@ -693,7 +696,8 @@ pkg-config --modversion libgpiod
 
 3. CH340E USB シリアル変換モジュールを USB ケーブルで開発 PC に接続する。
 
-4. Raspberry Pi Zero W の電源を ON にする。
+4. Raspberry Pi Zero W の電源を ON にする。<br>
+電源操作は[1.1.7 Raspberry Pi Zero W の電源操作](#117-Raspberry-Pi-Zero-W-の電源操作)を参照する。
 
 > 確認 : CH340E が開発 PC に接続され、Raspberry Pi Zero W の電源が ON になっていれば成功。
 
