@@ -3428,9 +3428,9 @@ while True:
 
 </details>
 
-上記のプログラムと同様に brakepoint() を設定し、下記コマンドを実行する。
+上記のプログラムと同様に breakpoint() を設定し、下記コマンドを実行する。
 
-![デバッグ](images/pdb_brakepoint.png)
+![デバッグ](images/pdb_breakpoint.png)
 
 pdbで使用するコマンドは次の通りとなっている。
 
