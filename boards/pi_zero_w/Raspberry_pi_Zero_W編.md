@@ -7,7 +7,7 @@
 | IDE・ツール | TeraTerm 5.7.1 / Raspberry Pi Imager v2.0.12 / <br>OpenSSH_10 / GCC 14.2.0 / <br>GNU Make 4.4.1 / GDB 16.2 / <br>WinSCP-6.5.5 / Visual Studio Code v1.148.0 |
 | SDK・ライブラリ | libgpiod 2.2.1 |
 | 開発PCのOS | Windows 11 26H2 |
-| 最終検証日 | 2026/11/24 |
+| 最終検証日 | 2026/12/4 |
 
 ## 改版履歴
 
@@ -129,6 +129,8 @@ IoT 学習 HAT のピン割り当ては次の通りである。
 
 開発 PC から Raspberry Pi Zero W を操作し、Raspberry Pi 上でプログラムのビルドやデバッグを行う。
 
+本節では、開発に使用するツールのインストール手順を示す。
+
 #### 1.1.1 Raspberry Pi Imager のインストール
 
 Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をインストールする。
@@ -153,81 +155,112 @@ Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をイン
 
 > 確認 : Raspberry Pi Imager のメイン画面が表示されればインストール成功。
 
-> 注意 : ホスト名・ユーザー名・パスワードは、後で SSH 接続するときに使用するため、控えておく
-
 #### 1.1.2 Raspberry Pi OS の書き込み・初期設定
 
 1. Raspberry Pi Zero W の microSD カードを PC に挿入する。
 
 2. Raspberry Pi Imager を起動する。
 
-3. Device を設定する。
+3. 「Device」 画面が開かれ、Raspberry Pi Zero を選択する。
 
-Raspberry Pi Zero を選択し、次へを押下する。
+![Raspberry Pi Imager(1)](images/z1_ImagerDeviceSelect.png)
 
-![Raspberry Pi Imager(1)](images/動確_1.1_RasPiOS(1).png)
+4. 次へを押下する。
 
-4. OS を設定する。
+![Raspberry Pi Imager(1)](images/z1_ImagerDeviceSelectNext.png)
 
-Raspberry Pi OS (32-bit) を選択し、次へを押下する。
+5. 「OS」画面が開かれ、Raspberry Pi OS (32-bit) を選択する。
 
-![Raspberry Pi Imager(2)](images/動確_1.1_RasPiOS(2).png)
+![Raspberry Pi Imager(2)](images/z1_ImagerOsSelect.png)
 
-5. ストレージを設定する。
+6. 次へを押下する。
 
-表示されているストレージデバイスから選択し、次へを押下する。
+![Raspberry Pi Imager(2)](images/z1_ImagerOsSelectNext.png)
 
-**※ Exclude system drives のチェックはつけておく。**
+7. 「ストレージ」画面が開かれ、表示されているストレージデバイスを選択する。
 
-![Raspberry Pi Imager(3)](images/動確_1.1_RasPiOS(3).png)
+![Raspberry Pi Imager(3)](images/z1_ImagerStorage.png)
 
-6. hostname を設定する。
+> 注意 : Exclude system drives のチェックはつける。
 
-文字、数字、ハイフンのみで入力し、次へを押下する。
+8. 次へを押下する。
+
+![Raspberry Pi Imager(3)](images/z1_ImagerStorageNext.png)
+
+9. hostname を設定する。
 
 ![Raspberry Pi Imager(4)](images/動確_1.1_RasPiOS(4).png)
 
-7. Localisation を設定する。
+> 確認 : hostname は文字、数字、ハイフンのみで入力する。
+
+> 注意 : ホスト名は SSH 接続するときに使用するため、控えておく。
+
+10. 次へを押下する。
+
+![Raspberry Pi Imager(4)](images/z1_ImagerHostnameNext.png)
+
+11. 「Localisation」画面が開かれ、下記のロケーションを設定する。
+
+| Capital city         | Tokyo (Japan) |
+| -------------------- | ------------- |
+| Time Zone            | Asia/Tokyo    |
+| キーボードレイアウト | jp            |
 
 ![Raspberry Pi Imager(5)](images/動確_1.1_RasPiOS(5).png)
 
-8. username を設定する。
+12. 次へを押下する。
 
-小文字で、文字、数字、アンダースコア、ハイフンのみで入力、パスワードも入力を行い、次へを押下する。
+![Raspberry Pi Imager(5)](images/z1_ImagerLocationNext.png)
+
+13. 「User」画面が開かれ、ユーザー名とパスワードを設定する。
 
 ![Raspberry Pi Imager(6)](images/動確_1.1_RasPiOS(6).png)
 
-9. Wi-Fi を設定する。
+> 確認 : ユーザー名、パスワードは半角英数のみで入力し、空白は含めない。
+
+> 注意 : ユーザー名・パスワードは SSH 接続するときに使用するため、控えておく。
+
+14. 次へを押下する。
+
+![Raspberry Pi Imager(6)](images/z1_ImagerUsernameNext.png)
+
+15. 「Wi-Fi」画面が開かれ、SSIDとパスワードを入力する。
 
 ![Raspberry Pi Imager(7)](images/動確_1.1_RasPiOS(7).png)
 
 > 確認 : 研修用 Wi-Fi の SSID とパスワードを講師から受け取る。
 
-10. SSH authentication を設定する。
+16. 次へを押下する。
+
+![Raspberry Pi Imager(7)](images/z1_ImagerWi-FiNext.png)
+
+17. 「SSH authentication」画面が開かれ、SSHを有効化する。
 
 ![Raspberry Pi Imager(8)](images/動確_1.1_RasPiOS(08).png)
 
-> 確認 : SSH は有効に設定する。
+17. 次へを押下する。
 
-11. Raspberry Pi Connect を設定する。
+18. 「Raspberry Pi Connect」画面が開かれ、Raspberry Pi Connect を無効化する。
 
 ![Raspberry Pi Imager(09)](images/動確_1.1_RasPiOS(09).png)
 
-> 確認 : Raspberry Pi Connect は無効に設定する。
+19. 次へを押下する。
+
+![Raspberry Pi Imager(09)](images/z1_ImagerSshNext.png)
 
 12. Write を押下し、書き込みを始める。
 
-![Raspberry Pi Imager(10)](images/動確_1.1_RasPiOS(10).png)
+![Raspberry Pi Imager(10)](images/z1_ImagerWrite.png)
 
 13. I UNDERSTAND, ERASE AND WRITE を押下する。
 
-書き込み時に、現在 microSD カードに書かれている内容を削除してから書き込むことを確認されているため、理解していることを伝える。
+![Raspberry Pi Imager(11)](images/z1_ImagerUnderstandAndWrite.png)
 
-![Raspberry Pi Imager(11)](images/動確_1.1_RasPiOS(11).png)
+> 確認 : 書き込み時に、現在 microSD カードに書かれている内容を削除してから書き込むことを確認されているため、理解していることを伝える。
 
 14. 書き込みが終了したら FINISH を押下する。
 
-![Raspberry Pi Imager(12)](images/動確_1.1_RasPiOS(12).png)
+![Raspberry Pi Imager(12)](images/z1_ImagerFin.png)
 
 15. microSD カードを抜く。
 
@@ -267,11 +300,11 @@ Raspberry Pi OS (32-bit) を選択し、次へを押下する。
 
 Windows OpenSSH は、開発 PC から Raspberry Pi Zero W に SSH 接続したり、ファイルを転送したりするために使用する。
 
-Windows OpenSSH はインストール済みのため、本章ではインストール作業を行わない。
+Windows 11 環境では Windows OpenSSH がインストール済みのため、本節ではインストール作業を行わない。
 
 #### 1.1.5 WinSCP のインストール
 
-WinSCP が未インストールの場合は、次の手順でインストールする。
+本節では、PC とマイコンを SCP 通信で接続し、ファイルの送受信や確認をするために使用する WinSCP のインストール手順を記載する。
 
 1. 下記のリンクより、 WinSCP の公式ダウンロードページにアクセスする。
 
@@ -403,7 +436,8 @@ Raspberry Pi Zero W の電源を入れ、OS の起動が完了していること
 ```bash
 ping ホスト名.local
 ```
-> 確認 : 開発 PC と Raspberry Pi Zero W が同じネットワークに接続されていることを確認する。
+
+> 注意 : 開発 PC と Raspberry Pi Zero W で同じ Wi-Fi を使用する。
 
 **SSH 接続**
 
@@ -703,7 +737,7 @@ Raspberry Pi Zero W とシリアル通信を行うため、TeraTerm の通信設
 
 1. TeraTerm を起動する。
 
-2. まずはRaspberry Pi Zero W と SSH 接続する。
+2. まずは Raspberry Pi Zero W と SSH 接続する。
 
 3. 「ファイル」->「新しい接続」画面で「シリアル」を選択する。
 
