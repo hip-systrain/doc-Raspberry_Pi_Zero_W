@@ -238,31 +238,33 @@ Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をイン
 
 ![Raspberry Pi Imager(8)](images/動確_1.1_RasPiOS(08).png)
 
-17. 次へを押下する。
+18. 次へを押下する。
 
-18. 「Raspberry Pi Connect」画面が開かれ、Raspberry Pi Connect を無効化する。
+![Raspberry Pi Imager(8)](images/z1_ImagerSshNext.png)
+
+19. 「Raspberry Pi Connect」画面が開かれ、Raspberry Pi Connect を無効化する。
 
 ![Raspberry Pi Imager(09)](images/動確_1.1_RasPiOS(09).png)
 
-19. 次へを押下する。
+20. 次へを押下する。
 
-![Raspberry Pi Imager(09)](images/z1_ImagerSshNext.png)
+![Raspberry Pi Imager(09)](images/z1_ImagerConnectNext.png)
 
-12. Write を押下し、書き込みを始める。
+21. Write を押下し、書き込みを始める。
 
 ![Raspberry Pi Imager(10)](images/z1_ImagerWrite.png)
 
-13. I UNDERSTAND, ERASE AND WRITE を押下する。
+22. I UNDERSTAND, ERASE AND WRITE を押下する。
 
 ![Raspberry Pi Imager(11)](images/z1_ImagerUnderstandAndWrite.png)
 
 > 確認 : 書き込み時に、現在 microSD カードに書かれている内容を削除してから書き込むことを確認されているため、理解していることを伝える。
 
-14. 書き込みが終了したら FINISH を押下する。
+23. 書き込みが終了したら FINISH を押下する。
 
 ![Raspberry Pi Imager(12)](images/z1_ImagerFin.png)
 
-15. microSD カードを抜く。
+24. microSD カードを抜く。
 
 #### 1.1.3 TeraTerm のインストール
 本節では、PC とマイコンをシリアル通信で接続し、データの送受信や確認をするために使用する TeraTerm のインストール手順を記載する。<br>
