@@ -170,7 +170,7 @@ flowchart TD
 ### 題材を実施する前の準備
 
 #### Raspberry Pi Zero W に接続する
-- Raspberry Pi Zero W の接続方法については、[1. 電源の入れ方](#1-電源の入れ方)を参照する。<br>
+- Raspberry Pi Zero W の接続方法については、[1.1.7 Raspberry Pi Zero W の電源操作](#117-Raspberry-Pi-Zero-W-の電源操作)の**電源の入れ方**を参照する。<br>
 
 #### 作業フォルダを用意する
 
@@ -247,7 +247,7 @@ flowchart TD
 
 
 #### Tera Term で SSH 接続する
-- Tera Term で SSH 接続する方法については、[1.1.8 SSH 接続の準備・接続](#118-ssh-接続の準備接続)を参照する。
+- Tera Term で SSH 接続する方法については、[1.1.8 SSH 接続の準備・接続](#118-ssh-接続の準備接続)の**SSH 接続**を参照する。
 
 #### libgpiod のバージョンを確認する
 - Tera Term の **SSH 画面**で、IoT 学習 HAT の GPIO 操作に使うライブラリ `libgpiod` のバージョンを次のコマンドで確認する。
