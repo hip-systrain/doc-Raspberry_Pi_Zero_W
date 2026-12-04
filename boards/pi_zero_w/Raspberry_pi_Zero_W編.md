@@ -7,7 +7,7 @@
 | IDE・ツール | TeraTerm 5.7.1 / Raspberry Pi Imager v2.0.12 / <br>OpenSSH_10 / GCC 14.2.0 / <br>GNU Make 4.4.1 / GDB 16.2 / <br>WinSCP-6.5.5 / Visual Studio Code v1.148.0 |
 | SDK・ライブラリ | libgpiod 2.2.1 |
 | 開発PCのOS | Windows 11 26H2 |
-| 最終検証日 | 2026/11/24 |
+| 最終検証日 | 2026/12/4 |
 
 ## 改版履歴
 
@@ -129,6 +129,8 @@ IoT 学習 HAT のピン割り当ては次の通りである。
 
 開発 PC から Raspberry Pi Zero W を操作し、Raspberry Pi 上でプログラムのビルドやデバッグを行う。
 
+本節では、開発に使用するツールのインストール手順を示す。
+
 #### 1.1.1 Raspberry Pi Imager のインストール
 
 Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をインストールする。
@@ -153,83 +155,116 @@ Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をイン
 
 > 確認 : Raspberry Pi Imager のメイン画面が表示されればインストール成功。
 
-> 注意 : ホスト名・ユーザー名・パスワードは、後で SSH 接続するときに使用するため、控えておく
-
 #### 1.1.2 Raspberry Pi OS の書き込み・初期設定
 
 1. Raspberry Pi Zero W の microSD カードを PC に挿入する。
 
 2. Raspberry Pi Imager を起動する。
 
-3. Device を設定する。
+3. 「Device」 画面が開かれ、Raspberry Pi Zero を選択する。
 
-Raspberry Pi Zero を選択し、次へを押下する。
+![Raspberry Pi Imager(1)](images/z1_ImagerDeviceSelect.png)
 
-![Raspberry Pi Imager(1)](images/動確_1.1_RasPiOS(1).png)
+4. 次へを押下する。
 
-4. OS を設定する。
+![Raspberry Pi Imager(1)](images/z1_ImagerDeviceSelectNext.png)
 
-Raspberry Pi OS (32-bit) を選択し、次へを押下する。
+5. 「OS」画面が開かれ、Raspberry Pi OS (32-bit) を選択する。
 
-![Raspberry Pi Imager(2)](images/動確_1.1_RasPiOS(2).png)
+![Raspberry Pi Imager(2)](images/z1_ImagerOsSelect.png)
 
-5. ストレージを設定する。
+6. 次へを押下する。
 
-表示されているストレージデバイスから選択し、次へを押下する。
+![Raspberry Pi Imager(2)](images/z1_ImagerOsSelectNext.png)
 
-**※ Exclude system drives のチェックはつけておく。**
+7. 「ストレージ」画面が開かれ、表示されているストレージデバイスを選択する。
 
-![Raspberry Pi Imager(3)](images/動確_1.1_RasPiOS(3).png)
+![Raspberry Pi Imager(3)](images/z1_ImagerStorage.png)
 
-6. hostname を設定する。
+> 注意 : Exclude system drives のチェックはつける。
 
-文字、数字、ハイフンのみで入力し、次へを押下する。
+8. 次へを押下する。
+
+![Raspberry Pi Imager(3)](images/z1_ImagerStorageNext.png)
+
+9. hostname を設定する。
 
 ![Raspberry Pi Imager(4)](images/動確_1.1_RasPiOS(4).png)
 
-7. Localisation を設定する。
+> 確認 : hostname は文字、数字、ハイフンのみで入力する。
+
+> 注意 : ホスト名は SSH 接続するときに使用するため、控えておく。
+
+10. 次へを押下する。
+
+![Raspberry Pi Imager(4)](images/z1_ImagerHostnameNext.png)
+
+11. 「Localisation」画面が開かれ、下記のロケーションを設定する。
+
+| Capital city         | Tokyo (Japan) |
+| -------------------- | ------------- |
+| Time Zone            | Asia/Tokyo    |
+| キーボードレイアウト | jp            |
 
 ![Raspberry Pi Imager(5)](images/動確_1.1_RasPiOS(5).png)
 
-8. username を設定する。
+12. 次へを押下する。
 
-小文字で、文字、数字、アンダースコア、ハイフンのみで入力、パスワードも入力を行い、次へを押下する。
+![Raspberry Pi Imager(5)](images/z1_ImagerLocationNext.png)
+
+13. 「User」画面が開かれ、ユーザー名とパスワードを設定する。
 
 ![Raspberry Pi Imager(6)](images/動確_1.1_RasPiOS(6).png)
 
-9. Wi-Fi を設定する。
+> 確認 : ユーザー名、パスワードは半角英数のみで入力し、空白は含めない。
+
+> 注意 : ユーザー名・パスワードは SSH 接続するときに使用するため、控えておく。
+
+14. 次へを押下する。
+
+![Raspberry Pi Imager(6)](images/z1_ImagerUsernameNext.png)
+
+15. 「Wi-Fi」画面が開かれ、SSIDとパスワードを入力する。
 
 ![Raspberry Pi Imager(7)](images/動確_1.1_RasPiOS(7).png)
 
 > 確認 : 研修用 Wi-Fi の SSID とパスワードを講師から受け取る。
 
-10. SSH authentication を設定する。
+16. 次へを押下する。
+
+![Raspberry Pi Imager(7)](images/z1_ImagerWi-FiNext.png)
+
+17. 「SSH authentication」画面が開かれ、SSHを有効化する。
 
 ![Raspberry Pi Imager(8)](images/動確_1.1_RasPiOS(08).png)
 
-> 確認 : SSH は有効に設定する。
+18. 次へを押下する。
 
-11. Raspberry Pi Connect を設定する。
+![Raspberry Pi Imager(8)](images/z1_ImagerSshNext.png)
+
+19. 「Raspberry Pi Connect」画面が開かれ、Raspberry Pi Connect を無効化する。
 
 ![Raspberry Pi Imager(09)](images/動確_1.1_RasPiOS(09).png)
 
-> 確認 : Raspberry Pi Connect は無効に設定する。
+20. 次へを押下する。
 
-12. Write を押下し、書き込みを始める。
+![Raspberry Pi Imager(09)](images/z1_ImagerConnectNext.png)
 
-![Raspberry Pi Imager(10)](images/動確_1.1_RasPiOS(10).png)
+21. Write を押下し、書き込みを始める。
 
-13. I UNDERSTAND, ERASE AND WRITE を押下する。
+![Raspberry Pi Imager(10)](images/z1_ImagerWrite.png)
 
-書き込み時に、現在 microSD カードに書かれている内容を削除してから書き込むことを確認されているため、理解していることを伝える。
+22. I UNDERSTAND, ERASE AND WRITE を押下する。
 
-![Raspberry Pi Imager(11)](images/動確_1.1_RasPiOS(11).png)
+![Raspberry Pi Imager(11)](images/z1_ImagerUnderstandAndWrite.png)
 
-14. 書き込みが終了したら FINISH を押下する。
+> 確認 : 書き込み時に、現在 microSD カードに書かれている内容を削除してから書き込むことを確認されているため、理解していることを伝える。
 
-![Raspberry Pi Imager(12)](images/動確_1.1_RasPiOS(12).png)
+23. 書き込みが終了したら FINISH を押下する。
 
-15. microSD カードを抜く。
+![Raspberry Pi Imager(12)](images/z1_ImagerFin.png)
+
+24. microSD カードを抜く。
 
 #### 1.1.3 TeraTerm のインストール
 本節では、PC とマイコンをシリアル通信で接続し、データの送受信や確認をするために使用する TeraTerm のインストール手順を記載する。<br>
@@ -267,11 +302,11 @@ Raspberry Pi OS (32-bit) を選択し、次へを押下する。
 
 Windows OpenSSH は、開発 PC から Raspberry Pi Zero W に SSH 接続したり、ファイルを転送したりするために使用する。
 
-Windows OpenSSH はインストール済みのため、本章ではインストール作業を行わない。
+Windows 11 環境では Windows OpenSSH がインストール済みのため、本節ではインストール作業を行わない。
 
 #### 1.1.5 WinSCP のインストール
 
-WinSCP が未インストールの場合は、次の手順でインストールする。
+本節では、PC とマイコンを SCP 通信で接続し、ファイルの送受信や確認をするために使用する WinSCP のインストール手順を記載する。
 
 1. 下記のリンクより、 WinSCP の公式ダウンロードページにアクセスする。
 
@@ -403,7 +438,8 @@ Raspberry Pi Zero W の電源を入れ、OS の起動が完了していること
 ```bash
 ping ホスト名.local
 ```
-> 確認 : 開発 PC と Raspberry Pi Zero W が同じネットワークに接続されていることを確認する。
+
+> 注意 : 開発 PC と Raspberry Pi Zero W で同じ Wi-Fi を使用する。
 
 **SSH 接続**
 
@@ -703,7 +739,7 @@ Raspberry Pi Zero W とシリアル通信を行うため、TeraTerm の通信設
 
 1. TeraTerm を起動する。
 
-2. まずはRaspberry Pi Zero W と SSH 接続する。
+2. まずは Raspberry Pi Zero W と SSH 接続する。
 
 3. 「ファイル」->「新しい接続」画面で「シリアル」を選択する。
 
@@ -3275,11 +3311,11 @@ gcc -g -pthread -o no6 no6.c -lgpiod
 ## 10. Python編
 
 この章では、Python を使用してこれまでの課題で与えられたことを再度実装することで、C 言語と Python の違いを確認する。
-Raspberry Pi OS にはあらかじめ Python がインストールされており、コンパイル(ビルド)を行わずに実行できるため、ハードウェア制御の動作検証を素早く実施できる。
+Raspberry Pi にはあらかじめ Python がインストールされており、コンパイル(ビルド)を行わずに実行できるため、ハードウェア制御の動作検証を素早く実施できる。
 
 ### 10.1 準備
 
-ここでは、本課題を達成するのに必要な Python の環境確認と外部ライブラリの導入を行う。
+ここでは、本課題を達成するのに必要な Python の環境確認と外部ライブラリの導入、プロジェクト作成を行う。
 
 ### 10.1.1 Python と外部ライブラリの確認・インストール
 
@@ -3297,34 +3333,45 @@ python --version
 **・gpiozero** : Raspberry Pi 上のGPIO(I/Oポート)を制御する為に必要なライブラリ<br>
 **・serial** : Python でシリアル通信を行うのに必要なライブラリ<br>
 
+ライブラリをインストールする為に、Raspberry Pi 上で次のコマンドを実行する。
+
 ```bash
 sudo apt install -y python3-gpiozero python3-serial
 ```
 
 ![ライブラリインストール](images/library.png)
-> 確認: 上記実行結果のようにエラーが表示されず、実行結果が表示されていれば、問題なし。
+> 確認: 実行結果のようにエラーが表示されず、実行結果が表示されていれば、問題なし。
 
 #### プロジェクトの作成
 
-[3.1新規プロジェクトの作成 - 開発PCに作業フォルダを作成する](#31-新規プロジェクトの作成)と同じ手順を実施し、開発PCに新規プロジェクトを作成する。
+この節では、Python によるプログラム開発に必要なファイルを整理・管理し、Raspberry Pi Zero W へ転送して実行しやすい状態にすることを目的として、新規プロジェクトを作成する。
+
+Python におけるプロジェクトの作成とは、開発 PC に作業フォルダを作成し、その中に Python のソースコード（`.py`）を配置するまでのことである。
+
+- 1 [3.1新規プロジェクトの作成 - 開発PCに作業フォルダを作成する](#31-新規プロジェクトの作成)と同じ手順を実施し、開発PCに新規プロジェクトを作成する。
+<br>
+- 2 ここでは、Python というフォルダをプロジェクト名とした。
+このフォルダに、Python のソースコードを置く。
 
 ![プロジェクト作成_python](images/python_project.png)
-ここでは、Python というフォルダをプロジェクト名とした。
-このフォルダに、Python のソースコードを置く。
 
 ### 10.1.2 サンプルプログラムの実行
 
 [IOT教材HATのサンプルプログラム](https://akizukidenshi.com/goodsaffix/lhat5_20240520.zip)をダウンロードし、ZIPファイルを解凍する。
-解凍したフォルダ```lhat5_20240520\lhat5```の
-WinSCPで Raspberry Pi に転送する。
+解凍したフォルダ```lhat5_20240520\lhat5```を
+WinSCP を使い Raspberry Pi へ転送する。
 ![winscp転送](images/sample_tensou.png)
 
-- buzzer5.py (ブザーのテスト)
-- lcdtest5.py (LCDのテスト ※同一ディレクトリにdisplay.pyが入ってないと動かないので確認すること)
-- ledtest5.py (LEDのテスト)
-- sw1test5.py (SW1※白スイッチのテスト)
+>確認:次のPythonファイルが存在することを確認する
+> - buzzer5.py (ブザーのテスト)
+> - lcdtest5.py ( LCD のテスト ※同一ディレクトリにdisplay.pyが入ってないと動かないので確認すること)
+> - display.py (lcdを制御するために必要なPythonライブラリ集)
+> - ledtest5.py ( LED のテスト)
+> - sw1test5.py ( SW1 ※白スイッチのテスト)
 
-転送が完了したら、Raspberry Pi上で次のコマンドを実行する
+![winscp転送_確認](images/sample_tensou_confirm.png)
+
+転送が完了したら、Raspberry Pi 上で次のコマンドを実行する
 
 ``` bash
 python buzzer5.py
@@ -3396,7 +3443,9 @@ q
 
 #### ブレークポイントの設定
 
-pdb のデバッグでは、デバッグ対象の Python ソースコードに breakpoint() を追加し、ブレークポイントを設定する。
+pdb のデバッグでは、デバッグ対象の Python ソースコードに 関数 ```breakpoint()``` を追加し、ブレークポイントを設定する。
+
+- 1 次のプログラムと同様に breakpoint() を設定する。
 
 <details>
     <summary>sw1test5.py</summary>
@@ -3438,9 +3487,25 @@ while True:
 
 </details>
 
-上記のプログラムと同様に breakpoint() を設定し、下記コマンドを実行する。
+- 2 設定が完了した後、次のコマンドを実行する。
+
+```bash
+python -m pdb sw1test5.py
+```
+
+- 3 pdb のコマンド入力画面が表示されることを確認する
+
+- 次のコマンドを実行してプログラムを開始する。
+
+```bash
+r
+``` 
 
 ![デバッグ](images/pdb_breakpoint.png)
+
+> 確認:
+> ```->breakpoint()```
+> と表示され、ブレークポイントで停止できていることを確認する。
 
 pdbで使用するコマンドは次の通りとなっている。
 
@@ -3527,17 +3592,18 @@ finally:
 </details>
 
 - **④実行:**
-![No1_転送](images/no1_tensou.png)
 
-WinSCP上でソースコードを Raspberry Pi 上の任意のディレクトリに転送し、Raspberry Pi 上のディレクトリで実行。
+    - 1 WinSCP上でソースコードを Raspberry Pi 上の任意のディレクトリに転送する。
 
-```bash
-python no1.py
-```
+    ![No1_転送](images/no1_tensou.png)
+
+    - 2 Raspberry Pi 上のディレクトリで実行。
+    
+    ```bash
+    python no1.py
+    ```
 
 - **⑤動作確認:**
-
-![題材1_動作結果](images/no1_result.png)
 
    > 確認:IoT 学習 HAT の赤 LED が約 0.5 秒ずつ点灯と消灯を繰り返すことを確認したら成功。
 
@@ -3545,24 +3611,26 @@ python no1.py
 
    > 確認: 赤 LED が消灯し、Tera Term の SSH 画面がコマンド入力待ちに戻れば成功。
 
+    ![題材1_動作結果](images/no1_result.png)
+
 ### 10.2.2 題材 2 : ボタン入力
 
 - **①作るもの:** IoT 学習 HAT の白スイッチを押している間だけ赤 LED が点灯し、スイッチを離すと消灯する。
 - **②配線 :** [4.2 題材 2 : ボタン入力](#42-題材-2-ボタン入力)を参考にすること。
 - **③プログラム :**
 
-1. 開発 PC の VS Code で、作業フォルダ ```python``` を開く。
-2. 作業フォルダ ```python``` 内に、ソースファイル ```no2.py``` を作成する。
-3. ```no2.py``` にサンプルプログラムの内容と次のヒントを基に実装する。
+    - 1 開発 PC の VS Code で、作業フォルダ ```python``` を開く。
+    - 2 作業フォルダ ```python``` 内に、ソースファイル ```no2.py``` を作成する。
+    - 3 ```no2.py``` にサンプルプログラムの内容と次のヒントを基に実装する。
 
-- ```from gpiozero import LED, Button``` LED とボタンを扱う為の機能を```gpiozero```から読み込む。
-- ```LED = 17``` 赤LED の BCM 番号を指定。
-- ```SW1 = 24``` 白スイッチのBCM 番号を指定。
-- ```<var>.on()``` LED のオン
-- ```<var>.off()``` LED のオフ
-- ```.close()``` 使い終わった GPIO リソースを解放する。
+        - ```from gpiozero import LED, Button``` LED とボタンを扱う為の機能を```gpiozero```から読み込む。
+        - ```LED = 17``` 赤LED の BCM 番号を指定。
+        - ```SW1 = 24``` 白スイッチのBCM 番号を指定。
+        - ```<var>.on()``` LED のオン
+        - ```<var>.off()``` LED のオフ
+        - ```.close()``` 使い終わった GPIO リソースを解放する。
 
-もしくは、次のコードを記述して保存する。
+    もしくは、次のコードを記述して保存する。
 
 <details>
     <summary>no2.py</summary>
@@ -3618,19 +3686,21 @@ python no2.py
 
 - **⑤動作確認:**
 
-1. HAT の白スイッチ（SW1）を押したままにする。
+    - 1 HAT の白スイッチ（SW1）を押したままにする。
 
-   > 確認: 押している間は赤 LED が点灯し、SSH 画面に `LED点灯` と 1 回表示されれば成功。
+        > 確認: 押している間は赤 LED が点灯し、SSH 画面に `LED点灯` と 1 回表示されれば成功。
 
-   ![題材2_動作結果](images/no2_result.png)
+    - 2 白スイッチを離す。
 
-2. 白スイッチを離す。
+        > 確認: 赤 LED が消灯すれば成功。
 
-   > 確認: 赤 LED が消灯すれば成功。
+        ![題材2_動作結果](images/no2_result0.png)
 
-3. SSH 画面で `Ctrl+C` を押してプログラムを終了する。
+    - 3 SSH 画面で `Ctrl+C` を押してプログラムを終了する。
 
-   > 確認: 赤 LED が消灯し、SSH 画面がコマンド入力待ちに戻れば成功。
+        > 確認: 赤 LED が消灯し、SSH 画面がコマンド入力待ちに戻れば成功。
+        
+        ![題材2_動作結果](images/no2_result2.png)
 
 ### 10.2.3 題材3 : UART 出力
 
@@ -3638,17 +3708,17 @@ python no2.py
 - **②配線:** [4.3 題材 3 : UART 出力](#43-題材-3-uart-出力)を参考にすること。
 - **③プログラム:**
 
-1. 開発 PC の VS Code で、作業フォルダ ```python``` を開く。
-2. 作業フォルダ ```python``` 内に、ソースファイル ```no3.py``` を作成する。
-3. ```no3.py``` にサンプルプログラムの内容と次のヒントを基に実装する。
+    - 1 開発 PC の VS Code で、作業フォルダ ```python``` を開く。
+    - 2 作業フォルダ ```python``` 内に、ソースファイル ```no3.py``` を作成する。
+    - 3 ```no3.py``` にサンプルプログラムの内容と次のヒントを基に実装する。
 
-- **`import serial`**：シリアル通信（UART）を行うための機能を読み込む。**`serial.Serial('/dev/ttyS0', 115200, ...)`** でシリアルポートを開き、**`.write(...)`** でデータを送信する。
-- **`from gpiozero import Button`**：スイッチ入力を扱うための **`Button`** クラスを読み込む。
-- **```SW1 = 24```** 白スイッチのBCM番号を指定。
-- **`Button(24, pull_up=False)`** : で SW1（BCM 24）を指定し、**`is_pressed`** で押下状態を判定する。
-- **```.close()```** 使い終わったGPIOリソースを解放する。
+        - **`import serial`**：シリアル通信（UART）を行うための機能を読み込む。**`serial.Serial('/dev/ttyS0', 115200, ...)`** でシリアルポートを開き、**`.write(...)`** でデータを送信する。
+        - **`from gpiozero import Button`**：スイッチ入力を扱うための **`Button`** クラスを読み込む。
+        - **```SW1 = 24```** 白スイッチのBCM番号を指定。
+        - **`Button(24, pull_up=False)`** : で SW1（BCM 24）を指定し、**`is_pressed`** で押下状態を判定する。
+        - **```.close()```** 使い終わったGPIOリソースを解放する。
 
-もしくは、次のコードを記述して保存する。
+    もしくは、次のコードを記述して保存する。
 
 <details>
     <summary>no3.py</summary>
@@ -3717,27 +3787,28 @@ if __name__ == '__main__':
 
 - **⑤動作確認:**
 
-1. CH340E を USB ケーブルで開発 PC に接続する。Tera Term の別ウィンドウを開き、第 2 章に従って CH340E の COM ポートを選び、シリアル通信を設定する。以下、このウィンドウを **シリアル受信画面**と呼ぶ。
+    - 1 CH340E を USB ケーブルで開発 PC に接続する。Tera Term の別ウィンドウを開き、第 2 章に従って CH340E の COM ポートを選び、シリアル通信を設定する。以下、このウィンドウを **シリアル受信画面**と呼ぶ。
 
-2. HAT の白スイッチ（SW1）を押したままにする。
+    - 2 HAT の白スイッチ（SW1）を押したままにする。
 
-   > 確認: SSH 画面に `ボタン押下検知`、シリアル受信画面に `Count:1` と表示され、押し続けても回数が増えなければ成功。
+        > 確認: SSH 画面に `ボタン押下検知`、シリアル受信画面に `Count:1` と表示されれば成功。
 
-3. 白スイッチを離す。
-4. もう一度、白スイッチを押す。
+        ![題材3_動作結果](images/no3_result1.png)
 
-   > 確認: シリアル受信画面に次の 2 行が順に表示されれば成功。
+    - 3 白スイッチを離す。
+    - 4 もう一度、白スイッチを押す。
 
-   ```text
-   Count:1
-   Count:2
-   ```
+        > 確認: シリアル受信画面に次の行が順に表示されれば成功。
+        >```
+        >Count:1
+        >Count:2
+        >```
 
-   ![題材3_動作結果](images/no3_result.png)
+    - 5 **SSH 画面**で `Ctrl+C` を押してプログラムを終了する。
 
-5. **SSH 画面**で `Ctrl+C` を押してプログラムを終了する。
+        > 確認: SSH 画面に `終了` と表示され、コマンド入力待ちに戻れば成功。
 
-   > 確認: SSH 画面に `終了` と表示され、コマンド入力待ちに戻れば成功。
+        ![題材3_動作結果2](images/no3_result2.png)
 
 ### 10.2.4 題材 4 : タイマ割込み
 
@@ -3745,16 +3816,15 @@ if __name__ == '__main__':
 - **②配線:** [4.4 題材 4 : タイマ割込み](#44-題材-4-タイマ割込み)を参考にすること。
 - **③プログラム:**
 
-1. 開発 PC の VS Code で、作業フォルダ ```python``` を開く。
-2. 作業フォルダ ```python``` 内に、ソースファイル ```no4.py``` を作成する。
-3. ```no4.py``` にサンプルプログラムの内容と次のヒントを基に実装する。
+    - 1 開発 PC の VS Code で、作業フォルダ ```python``` を開く。
+    - 2 作業フォルダ ```python``` 内に、ソースファイル ```no4.py``` を作成する。
+    - 3 ```no4.py``` にサンプルプログラムの内容と次のヒントを基に実装する。
 
-- **`from gpiozero import LED`**：LED を制御するための `LED` クラスを読み込む。<br>`led.value` に `True` / `False` を代入して点灯・消灯を切り替えることもできる。
-- **`os.timerfd_create()` / `os.timerfd_settime()`**：一定周期のタイマを作成する<br>開始までの待ち時間（`initial`）と繰り返し周期（`interval`）を設定する。
-- **`os.read()` / `struct.unpack()`**：タイマの通知を `os.read()` で受け取る<br>バイト列を `struct.unpack("Q", buf)[0]` で数値に変換して周期経過を判定する。
-- **終了処理（`close()`）**：`Ctrl+C`（`KeyboardInterrupt`）で停止したときに、GPIOリソース（`led.close()`）を解放して終了する（C言語の終了・解放処理と対応）。<br>別スレッドで動かす場合は `pthread` ではなく `threading` の利用を検討する。
-
-もしくは、次のコードを記述して保存する。
+        - **`from gpiozero import LED`**：LED を制御するための `LED` クラスを読み込む。<br>`led.value` に `True` / `False` を代入して点灯・消灯を切り替えることもできる。
+        - **`os.timerfd_create()` / `os.timerfd_settime()`**：一定周期のタイマを作成する<br>開始までの待ち時間（`initial`）と繰り返し周期（`interval`）を設定する。
+        - **`os.read()` / `struct.unpack()`**：タイマの通知を `os.read()` で受け取る<br>バイト列を `struct.unpack("Q", buf)[0]` で数値に変換して周期経過を判定する。
+        - **終了処理（`close()`）**：`Ctrl+C`（`KeyboardInterrupt`）で停止したときに、GPIOリソース（`led.close()`）を解放して終了する（C言語の終了・解放処理と対応）。<br>別スレッドで動かす場合は `pthread` ではなく `threading` の利用を検討する。
+    もしくは、次のコードを記述して保存する。
 
 <details>
     <summary>no4.py</summary>
@@ -3813,15 +3883,15 @@ python no4.py
 
 - **⑤動作確認:**
 
-![題材4_動作結果](images/no4_result.png)
+    - 1 HAT の赤 LED を数秒間観察する。
 
-1. HAT の赤 LED を数秒間観察する。
+        > 確認: 約 0.5 秒の点灯と約 0.5 秒の消灯を繰り返し、点灯してから次に点灯するまでが約 1 秒であれば成功。
 
-   > 確認: 約 0.5 秒の点灯と約 0.5 秒の消灯を繰り返し、点灯してから次に点灯するまでが約 1 秒であれば成功。
+    - 2 SSH 画面で `Ctrl+C` を押してプログラムを終了する。
 
-2. SSH 画面で `Ctrl+C` を押してプログラムを終了する。
-
-   > 確認: 赤 LED が消灯し、SSH 画面がコマンド入力待ちに戻れば成功。
+        > 確認: 赤 LED が消灯し、SSH 画面がコマンド入力待ちに戻れば成功。
+        
+        ![題材4_動作結果](images/no4_result.png)
 
 ### 10.2.5 題材 5 : 複数タスク
 
@@ -3829,16 +3899,16 @@ python no4.py
 - **②配線:** [9.3 題材5 : 複数タスク](#93-題材5複数タスク)を参考にすること。
 - **③プログラム:**
 
-1. 開発 PC の VS Code で、作業フォルダ ```python``` を開く。
-2. 作業フォルダ ```python``` 内に、ソースファイル ```no5.py``` を作成する。
-3. ```no5.py``` にサンプルプログラムの内容と次のヒントを基に実装する。
+    - 1 開発 PC の VS Code で、作業フォルダ ```python``` を開く。
+    - 2 作業フォルダ ```python``` 内に、ソースファイル ```no5.py``` を作成する。
+    - 3 ```no5.py``` にサンプルプログラムの内容と次のヒントを基に実装する。
 
-    - **`from gpiozero import LED, Button`**：赤LED（BCM 17）と白スイッチ（BCM 24、`pull_up=False`）を操作するためのクラスを読み込む。
-    - **`threading.Thread`**：スイッチ監視とLED点滅を別々のスレッドで動かす（C言語の `pthread` に対応）。`.start()` で開始し、終了時は `.join()` でスレッドの終了を待つ。
-    - **`threading.Event`**：スレッドに停止を伝えるフラグ（`set()` / `is_set()` / `wait()`）として利用する。複数スレッドで共有データを更新する場合は `threading.Lock` などの排他制御も検討する。
-    - **押下瞬間の判定と後片付け**：前回の状態（`last_state`）を保持して押した瞬間を検出し、停止後は `close()` でLED・ボタンのGPIOリソースを解放する。
+        - **`from gpiozero import LED, Button`**：赤LED（BCM 17）と白スイッチ（BCM 24、`pull_up=False`）を操作するためのクラスを読み込む。
+        - **`threading.Thread`**：スイッチ監視とLED点滅を別々のスレッドで動かす（C言語の `pthread` に対応）。`.start()` で開始し、終了時は `.join()` でスレッドの終了を待つ。
+        - **`threading.Event`**：スレッドに停止を伝えるフラグ（`set()` / `is_set()` / `wait()`）として利用する。複数スレッドで共有データを更新する場合は `threading.Lock` などの排他制御も検討する。
+        - **押下瞬間の判定と後片付け**：前回の状態（`last_state`）を保持して押した瞬間を検出し、停止後は `close()` でLED・ボタンのGPIOリソースを解放する。
 
-もしくは、次のコードを記述して保存する。
+    もしくは、次のコードを記述して保存する。
 
 <details>
     <summary>no5.py</summary>
@@ -3966,15 +4036,15 @@ sequenceDiagram
 
 - **④実行:** [題材1](#1021-題材1--led-点滅)と同様にプログラムを Raspberry Pi 上に転送し、Raspberry Pi 上にて次のコマンドを実行する
 
-```bash
-python no5.py
-```
+    ```bash
+    python no5.py
+    ```
 
 - **⑤動作確認:**
 
-![題材5_動作結果](images/no5_result.png)
+    > 確認 : <br> ・LED が一定間隔で点灯・消灯すること。<br> ・LED の点灯・消灯中もスイッチの入力を受け付けること。<br>・プログラムを終了した際に、各スレッドが終了すること。
 
-> 確認 : <br> ・LED が一定間隔で点灯・消灯すること。<br> ・LED の点灯・消灯中もスイッチの入力を受け付けること。<br>・プログラムを終了した際に、各スレッドが終了すること。
+    ![題材5_動作結果](images/no5_result.png)
 
 ### 10.2.6 題材6 : タスク間通信
 
@@ -3982,15 +4052,15 @@ python no5.py
 - **②配線:** [9.4 題材6 : 複数タスク](#94-題材6タスク間通信)を参考にすること。
 - **③プログラム:**
 
-1. 開発 PC の VS Code で、作業フォルダ ```python``` を開く。
-2. 作業フォルダ ```python``` 内に、ソースファイル ```no6.py``` を作成する。
-3. ```no6.py``` にサンプルプログラムの内容と次のヒントを基に実装する。
+    - 1 開発 PC の VS Code で、作業フォルダ ```python``` を開く。
+    - 2 作業フォルダ ```python``` 内に、ソースファイル ```no6.py``` を作成する。
+    - 3 ```no6.py``` にサンプルプログラムの内容と次のヒントを基に実装する。
 
-    - **`queue.Queue`**：スイッチ監視スレッドからLED制御スレッドへ、新しい点滅間隔を安全に渡すためのキュー（`put()` / `get(timeout=...)`）を利用する（第9章のスレッド間連携・排他制御の考え方と対応）。
-    - **`time.monotonic()`**：前回状態を切り替えた時刻を記録し、経過時間が現在の点滅間隔に達したタイミングで点灯・消灯を切り替える。
-    - **点滅間隔の切り替えと終了処理**：点滅間隔のリストと剰余（`%`）を使って順番に切り替え、`Ctrl+C` 時は `stop_event.set()` と `join()` でスレッドを停止したあと、`finally` で `led.close()` と `button.close()` を実行する。
+        - **`queue.Queue`**：スイッチ監視スレッドからLED制御スレッドへ、新しい点滅間隔を安全に渡すためのキュー（`put()` / `get(timeout=...)`）を利用する（第9章のスレッド間連携・排他制御の考え方と対応）。
+        - **`time.monotonic()`**：前回状態を切り替えた時刻を記録し、経過時間が現在の点滅間隔に達したタイミングで点灯・消灯を切り替える。
+        - **点滅間隔の切り替えと終了処理**：点滅間隔のリストと剰余（`%`）を使って順番に切り替え、`Ctrl+C` 時は `stop_event.set()` と `join()` でスレッドを停止したあと、`finally` で `led.close()` と `button.close()` を実行する。
 
-もしくは、次のコードを記述して保存する。
+    もしくは、次のコードを記述して保存する。
 
 <details>
     <summary>no6.py</summary>
@@ -4150,12 +4220,12 @@ python no6.py
 
 - **⑤動作確認:**
 
-![題材6_動作結果](images/no6_result.png)
+    > 確認:
+    > - LEDが点滅すること。
+    > - 白スイッチを操作するとLEDの点滅速度が切り替わること。
+    > - スイッチの操作を繰り返しても正常に動作すること。
 
-> 確認:
-> - LEDが点滅すること。
-> - 白スイッチを操作するとLEDの点滅速度が切り替わること。
-> - スイッチの操作を繰り返しても正常に動作すること。
+    ![題材6_動作結果](images/no6_result.png)
 
 ### 10.3. C言語との違い
 
