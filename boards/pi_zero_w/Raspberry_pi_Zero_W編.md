@@ -25,6 +25,9 @@
 | 0.10 | (2026/11/27) | 長島 翔 | 10章追加 |
 | 0.11 | (2026/11/27) | 熊谷 琉希 | 3章追加 |
 | 0.12 | (2026/12/1) | 熊谷 琉希 | 4章追加 |
+| 0.13 | (2026/12/3) | 谷口 亮太郎 | 第0章/第1章/第2章/第6章/第9章記載修正 |
+| 0.14 | (2026/12/3) | 熊谷 琉希 | 第3章/第4章記載修正 |
+| 0.15 | (2026/12/3) | 長島　翔 | 第10章記載修正 |
 
 ---
 
@@ -32,20 +35,20 @@
 
 本手順書では、Raspberry Pi Zero W を使用した開発環境の構築から、プログラムの作成・ビルド・実行、デバッグまでの手順を説明する。
 
-Raspberry Pi Zero W では、 Linux を搭載した Raspberry Pi OS 上でプログラムを実行する。PC から SSH やシリアル通信を利用して操作し、 GPIO などの機能を使用した開発を行う。
+Raspberry Pi Zero W では、 Linux ベースの Raspberry Pi OS 上でプログラムを実行する。PC から SSH やシリアル通信を利用して操作し、 GPIO などの機能を使用した開発を行う。
 
 ### 0.1 この手順書でできること
 
-本手順書に沿って作業することで、 Raspberry Pi Zero W を使用した基本的なプログラム開発ができるようになることを目的とする。
+本手順書は、Raspberry Pi Zero W を使用した基本的なプログラム開発を習得することを目的とする。
 
-具体的には、以下の内容を学習する。
+具体的には、次の内容を学習する。
 
 - Raspberry Pi OS の導入と開発環境の構築
 - PC から Raspberry Pi Zero W への SSH 接続
 - シリアルターミナルを使用した通信と出力の確認
 - プロジェクトの作成
-- C 言語・Pythonによるプログラムの作成、ビルド、実行
-- GPIO を使用したLEDやスイッチの制御
+- C 言語・ Python によるプログラムの作成、ビルド、実行
+- GPIO を使用した LED やスイッチの制御
 - UART を使用したシリアル通信
 - GDB を使用したプログラムのデバッグ
 - pthread を使用したマルチスレッド処理
@@ -64,7 +67,7 @@ Raspberry Pi Zero W では、 Linux を搭載した Raspberry Pi OS 上でプロ
 
 ### 0.3 前提知識・事前準備
 
-本手順書を進めるにあたり、以下の知識と準備を必要とする。
+本手順書を進めるにあたり、次の知識と準備をが必要となる。
 
 #### 前提知識
 
@@ -94,7 +97,7 @@ Raspberry Pi Zero W では、 Linux を搭載した Raspberry Pi OS 上でプロ
 
 #### シリアル通信の通信条件
 
-本手順書では、 UART によるシリアル通信に以下の通信条件を使用する。
+本手順書の UART によるシリアル通信の通信条件は次の通りである。
 
 | 通信条件       | 設定値     | 説明                                               |
 | -------------- | ---------- | -------------------------------------------------- |
@@ -106,17 +109,17 @@ Raspberry Pi Zero W では、 Linux を搭載した Raspberry Pi OS 上でプロ
 
 #### IoT 学習 HAT のピン割り当て
 
-IoT 学習 HAT のピン割り当てを下記に示す。
+IoT 学習 HAT のピン割り当ては次の通りである。
 
-| 部品            | GPIO(ピン番号)                       |
-| --------------- | ------------------------------------ |
-| 赤LED           | GPIO17 (11番ピン)                     |
-| 黄LED           | GPIO27 (13番ピン)                         |
-| 緑LED           | GPIO22 (15番ピン)                         |
-| 白スイッチ(SW1) | GPIO24 (18番ピン)                     |
-| 黒スイッチ(SW2) | GPIO21 (40番ピン)                     |
-| ブザー          | GPIO23 (16番ピン)                     |
-| LCD            | GPIO26 (37番ピン)                     |
+| 部品       | GPIO(ピン番号)    |
+| ---------- | ----------------- |
+| 赤 LED      | GPIO17 (11番ピン) |
+| 黄 LED      | GPIO27 (13番ピン) |
+| 緑 LED      | GPIO22 (15番ピン) |
+| 白スイッチ | GPIO24 (18番ピン) |
+| 黒スイッチ | GPIO21 (40番ピン) |
+| ブザー     | GPIO23 (16番ピン) |
+| LCD        | GPIO26 (37番ピン) |
 
 ## 1. 開発環境構築
 
@@ -124,7 +127,7 @@ IoT 学習 HAT のピン割り当てを下記に示す。
 
 ### 1.1 ツールのインストール
 
-開発PC から Raspberry Pi Zero W を操作し、Raspberry Pi 上でプログラムのビルドやデバッグを行う。
+開発 PC から Raspberry Pi Zero W を操作し、Raspberry Pi 上でプログラムのビルドやデバッグを行う。
 
 #### 1.1.1 Raspberry Pi Imager のインストール
 
@@ -148,13 +151,13 @@ Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をイン
 
 ![Raspberry Pi Imager 起動画面](images/z1_RaspberryPiImagerStart.png)
 
-> 確認：Raspberry Pi Imager のメイン画面が表示されればインストール成功。
+> 確認 : Raspberry Pi Imager のメイン画面が表示されればインストール成功。
 
-> 注意：Raspberry Pi Imager で設定したホスト名・ユーザー名・パスワードは、後で SSH 接続するときに使用するため、忘れないように控えておくこと。
+> 注意 : ホスト名・ユーザー名・パスワードは、後で SSH 接続するときに使用するため、控えておく
 
 #### 1.1.2 Raspberry Pi OS の書き込み・初期設定
 
-1. Raspberry Pi Zero W の microSD を PC に挿入する。
+1. Raspberry Pi Zero W の microSD カードを PC に挿入する。
 
 2. Raspberry Pi Imager を起動する。
 
@@ -198,19 +201,19 @@ Raspberry Pi OS (32-bit) を選択し、次へを押下する。
 
 ![Raspberry Pi Imager(7)](images/動確_1.1_RasPiOS(7).png)
 
-> 確認：研修用 Wi-Fi の SSID とパスワードを講師から受け取る。
+> 確認 : 研修用 Wi-Fi の SSID とパスワードを講師から受け取る。
 
 10. SSH authentication を設定する。
 
 ![Raspberry Pi Imager(8)](images/動確_1.1_RasPiOS(08).png)
 
-> 確認：SSHは有効に設定する。
+> 確認 : SSH は有効に設定する。
 
 11. Raspberry Pi Connect を設定する。
 
 ![Raspberry Pi Imager(09)](images/動確_1.1_RasPiOS(09).png)
 
-> 確認：Raspberry Pi Connect は無効に設定する。
+> 確認 : Raspberry Pi Connect は無効に設定する。
 
 12. Write を押下し、書き込みを始める。
 
@@ -218,7 +221,7 @@ Raspberry Pi OS (32-bit) を選択し、次へを押下する。
 
 13. I UNDERSTAND, ERASE AND WRITE を押下する。
 
-書き込み時に、現在 microSD に書かれている内容を削除してから書き込むことを確認されているため、理解していることを伝える。
+書き込み時に、現在 microSD カードに書かれている内容を削除してから書き込むことを確認されているため、理解していることを伝える。
 
 ![Raspberry Pi Imager(11)](images/動確_1.1_RasPiOS(11).png)
 
@@ -228,18 +231,18 @@ Raspberry Pi OS (32-bit) を選択し、次へを押下する。
 
 15. microSD カードを抜く。
 
-#### 1.1.3 TeraTermのインストール
+#### 1.1.3 TeraTerm のインストール
 本節では、PC とマイコンをシリアル通信で接続し、データの送受信や確認をするために使用する TeraTerm のインストール手順を記載する。<br>
 なお、Tera TermがPCにインストールされていない場合のみ、本節の手順を実施すること。  
-1. 下記のリンクより、 TerTerm 公式 GitHub にアクセスする。  
-[TerTerm 公式 GitHub](https://github.com/TeraTermProject/teraterm/releases)
+1. 下記のリンクより、 TeraTerm 公式 GitHub にアクセスする。  
+[TeraTerm 公式 GitHub](https://github.com/TeraTermProject/teraterm/releases)
 1. TeraTerm 5.7.1の Assets から **teraterm-5.7.1-x64.exe** をダウンロードする。  
 ![TeraTermダウンロード画面](images/S1_TeraTermDownLoad.png)  
 1. ダウンロードした**teraterm-5.7.1-x64.exe** をダブルクリックする。
 ![TeraTermダウンロード選択画面](images/S1_TeraTermDownLoadSelect.png)  
 1. 「インストールモードの選択」画面が開かれ、**現在のユーザー用にインストール(M)(推奨)** を押下する。  
 ![インストールモードの選択画面](images/S1_TeraTermInstallMode.png)  
-1. 「セットアップに使用する言語の選択」画面が開かれ、インストール中に利用する言語を**日本語**を選択する。
+1. 「セットアップに使用する言語の選択」画面が開かれ、インストール中に使用する言語として、**日本語**を選択する。
 ![セットアップ言語選択画面](images/S1_SetupLanguageSelect.png)  
 1. 「使用許諾契約書の同意」画面が開かれ、同意する(A)を押下する。  
 ![使用許諾契約書画面](images/S1_TeraTermLicense.png)  
@@ -257,20 +260,20 @@ Raspberry Pi OS (32-bit) を選択し、次へを押下する。
 ![追加タスクの選択画面](images/S1_TeraTermAddTask.png)  
 1. 「インストールの準備完了」画面が開かれ、インストール(I)を押下する。  
 ![インストール準備完了](images/S1_TeraTermSetupOK.png)  
-    >確認：TeraTerm セットアップウィザードの完了が表示されればインストール成功。  
+    >確認 : TeraTerm セットアップウィザードの完了が表示されればインストール成功。  
     ![インストール完了画面](images/S1_TeraTermInstallOK.png)  
 
 #### 1.1.4 Windows OpenSSH のインストール
 
-Windows OpenSSH は、開発PC から Raspberry Pi Zero W に SSH接続したり、ファイルを転送したりするために使用する。
+Windows OpenSSH は、開発 PC から Raspberry Pi Zero W に SSH 接続したり、ファイルを転送したりするために使用する。
 
 Windows OpenSSH はインストール済みのため、本章ではインストール作業を行わない。
 
 #### 1.1.5 WinSCP のインストール
 
-WinSCP が未インストールの場合は、以下の手順でインストールする。
+WinSCP が未インストールの場合は、次の手順でインストールする。
 
-1. 下記のリンクより、 WinSCP 公式にアクセスする。
+1. 下記のリンクより、 WinSCP の公式ダウンロードページにアクセスする。
 
 [WinSCP 公式](https://winscp.net/download/WinSCP-6.5.5-Setup.exe/download)
 
@@ -290,29 +293,29 @@ WinSCP が未インストールの場合は、以下の手順でインストー�
 
 ![セットアップ形式画面](images/z1_WinScpSetupStlye.png) 
 
-> 確認：インターフェーススタイルはコマンダーを選択すること。
+> 確認 : インターフェーススタイルはコマンダーを選択すること。
 
 6. 「インストール準備完了」画面が開かれ、インストール(I)を押下する。
 
 ![インストール準備完了画面](images/z1_WinScpSetupOk.png) 
 
-> 確認：WinSCP セットアップウィザードの完了が表示されればインストール成功。
+> 確認 : WinSCP セットアップウィザードの完了が表示されればインストール成功。
 
 ![インストール完了画面](images/z1_WinScpInstallOk.png) 
 
-> 確認：WinSCP で Raspberry Pi Zero W に接続する際は、SSH 接続に使用するホスト名、IP アドレス、ユーザー名、パスワードを使用すること。
+> 確認 : WinSCP で Raspberry Pi Zero W に接続する際は、SSH 接続に使用するホスト名、IP アドレス、ユーザー名、パスワードを使用すること。
 
 #### 1.1.6 Visual Studio Code のインストール
 
 Visual Studio Code（以下、VS Code）は、プログラムの作成や編集を行うために使用する。
 
-1. 以下の公式サイトにアクセスする。
+1. 下記のリンクより、公式サイトにアクセスする。
 
 [Visual Studio Code ダウンロードページ](https://code.visualstudio.com/download)
 
 2. Windows 用の **VSCodeUserSetup-x64-1.148.0.exe** を選択し、ダウンロードする。
 
-![インストーラをダウンロード](images/z1_VsCodeDownload.png) 。
+![インストーラをダウンロード](images/z1_VsCodeDownload.png) 
 
 3. ダウンロードしたインストーラー **VSCodeUserSetup-x64-1.148.0.exe** を実行する。
 
@@ -351,7 +354,7 @@ Visual Studio Code（以下、VS Code）は、プログラムの作成や編集�
 
 Raspberry Pi Zero W の電源を入れる方法と、安全に電源を切る方法を説明する。
 
-**1. 電源の入れ方**
+**電源の入れ方**
 
 1. OS を書き込んだ microSD カードを Raspberry Pi Zero W に挿入する。
 
@@ -363,17 +366,17 @@ Raspberry Pi Zero W の電源を入れる方法と、安全に電源を切る方
 
 5. Raspberry Pi Zero W の起動が完了するまで待つ。
 
-> 確認：OS の起動が完了し、SSH 接続できれば起動成功。
+> 確認 : OS の起動が完了し、SSH 接続できれば起動成功。
 
-> 注意：電源を接続する前に、ジャンパワイヤなどの配線が正しく接続されていることを確認する。
+> 注意 : 電源を接続する前に、ジャンパワイヤなどの配線が正しく接続されていることを確認する。
 
-**2. 安全な電源の切り方**
+**安全な電源の切り方**
 
 Raspberry Pi Zero W の電源を切る際は、OS を正常に終了してから電源を取り外す。
 
-1. Raspberry Pi Zero W に SSH接続する。
+1. Raspberry Pi Zero W に SSH 接続する。
 
-2. 以下のコマンドを実行する。
+2. 次のコマンドを実行する。
 
 ```bash
 sudo shutdown -h now
@@ -383,25 +386,26 @@ sudo shutdown -h now
 
 4. 終了したことを確認してから、USB ケーブルを取り外す。
 
-> 確認：SSH 接続が切断され、OS の終了処理が完了していれば電源を取り外すことができる。
+> 確認 : SSH 接続が切断され、OS の終了処理が完了していれば電源を取り外すことができる。
 
-> 注意：OS の終了処理中に電源を取り外すと、microSD カード内のデータが破損するおそれがある。必ず終了処理が完了してから電源を取り外す。
+> 注意 : OS の終了処理中に電源を取り外すと、microSD カード内のデータが破損するおそれがある。必ず終了処理が完了してから電源を取り外す。
 
 #### 1.1.8 SSH 接続の準備・接続
 
 SSH 接続を使用すると、開発 PC から Raspberry Pi Zero W にコマンドを入力し、プログラムのビルドや実行を行える。
 
-**1. 起動とネットワークの確認**
+**起動とネットワークの確認**
 
 Raspberry Pi Zero W の電源を入れ、OS の起動が完了していることを確認する。電源操作は「1.1.7 Raspberry Pi Zero W の電源操作」を参照する。
 
-開発 PC のコマンドプロンプトで以下を実行し、Raspberry Pi Zero W に接続できることを確認する。<br>
+開発 PC のコマンドプロンプトで以下を実行し、Raspberry Pi Zero W に接続できることを確認する。
+
 ```bash
 ping ホスト名.local
 ```
-> 確認：開発 PC と Raspberry Pi Zero W が同じネットワークに接続されていることを確認する。
+> 確認 : 開発 PC と Raspberry Pi Zero W が同じネットワークに接続されていることを確認する。
 
-**2. SSH接続**
+**SSH 接続**
 
 1. 開発 PC で Tera Term を起動する。
 
@@ -421,14 +425,14 @@ ping ホスト名.local
 
 ![tera_termログイン画面](images/z1_TeraTermLogin.png) 
 
-> 確認：Raspberry Pi Zero W のコマンド入力画面が表示されれば SSH接続成功。
+> 確認 : Raspberry Pi Zero W のコマンド入力画面が表示されれば SSH 接続成功。
 
-> 注意：SSH 接続には、Raspberry Pi Imager の初期設定で SSH を有効にしておく必要がある。
+> 注意 : SSH 接続には、Raspberry Pi Imager の初期設定で SSH を有効にしておく必要がある。
 
 
 #### 1.1.9 Raspberry Pi 側の開発ツールの準備
 
-Raspberry Pi 上で C 言語のプログラムをビルド・デバッグするため、以下のツールを使用する。
+Raspberry Pi 上で C 言語のプログラムをビルド・デバッグするため、下記のツールを使用する。
 
 | ツール   | 用途                 |
 | -------- | -------------------- |
@@ -439,7 +443,7 @@ Raspberry Pi 上で C 言語のプログラムをビルド・デバッグする�
 
 1. Tera Term を起動する。
 
-2. Raspberry Pi Zero W に SSH接続する。
+2. Raspberry Pi Zero W に SSH 接続する。
 
 3. パッケージ情報を更新する。
 
@@ -457,19 +461,19 @@ sudo apt install -y build-essential
 sudo apt install -y libgpiod-dev
 ```
 
-> 確認：インストールが完了し、エラーが表示されなければ成功。
+> 確認 : インストールが完了し、エラーが表示されなければ成功。
 
 #### 1.1.10 I2C の設定
 
 I2C は、センサーなどの周辺機器と通信するためのインターフェースである。
 
-**1. I2C の有効化**
+**I2C の有効化**
 
 1. Tera Term を起動する。
 
-2. Raspberry Pi Zero W に SSH接続する。
+2. Raspberry Pi Zero W に SSH 接続する。
 
-3. 以下のコマンドを実行する。
+3. 次のコマンドを実行する。
 
 ```bash
 sudo raspi-config
@@ -491,17 +495,17 @@ sudo raspi-config
 
 ![tera_term設定画面](images/z1_TeraTermFinSetting.png) 
 
-8. 下記コマンドを実行して、Raspberry Pi Zero W を再起動する。
+8. 次のコマンドを実行して、Raspberry Pi Zero W を再起動する。
 
 ```bash
 sudo reboot
 ```
 
-**2. I2C の動作確認**
+**I2C の動作確認**
 
 1. Raspberry Pi Zero W に SSH 接続する。
 
-2. 以下のコマンドを実行する。
+2. 次のコマンドを実行する。
 
 ```bash
 ls /dev/i2c*
@@ -511,11 +515,11 @@ ls /dev/i2c*
 
 ![I2C デバイス確認画面](images/z1_TeraTermCheckI2Cdiv.png) 
 
-> 確認：`/dev/i2c-1` などのデバイスファイルが表示されれば、I2C が有効になっていることを確認できる。
+> 確認 : `/dev/i2c-1` などのデバイスファイルが表示されれば、I2C が有効になっていることを確認できる。
 
-**3. I2C 接続機器の確認**
+**I2C 接続機器の確認**
 
-I2C 対応機器を接続している場合は、以下のコマンドで接続機器のアドレスを確認する。
+I2C 対応機器を接続している場合は、次のコマンドで接続機器のアドレスを確認する。
 
 ```bash
 sudo i2cdetect -y 1
@@ -523,9 +527,9 @@ sudo i2cdetect -y 1
 
 ![I2Cアドレス確認](images/z1_TeraTermCheckI2CdivAddr.png) 
 
-> 確認：接続した I2C 機器のアドレスが表示されれば、検出できている。
+> 確認 : 接続した I2C 機器のアドレスが表示されれば、検出できている。
 
-> 注意：I2C 機器を接続していない場合は、アドレスが表示されない。表示がないことだけを理由に、設定失敗と判断しない。
+> 注意 : I2C 機器を接続していない場合は、アドレスが表示されない。表示がないことだけを理由に、設定失敗と判断しない。
 
 ### 1.2 ドライバのインストール
 
@@ -545,21 +549,21 @@ sudo i2cdetect -y 1
 
 7. 必要に応じて USB シリアル変換モジュールを接続し直す。
 
-> 確認：「ポート（COM と LPT）」に USB-SERIAL CH340 などの機器が表示されれば成功。
+> 確認 : 「ポート（COM と LPT）」に USB-SERIAL CH340 などの機器が表示されれば成功。
 
 ![デバイスマネージャーの確認](images/z1_check_USBport.png)
 
-> 注意：ドライバの名称や表示内容は、ドライバのバージョンによって異なる場合がある。
+> 注意 : ドライバの名称や表示内容は、ドライバのバージョンによって異なる場合がある。
 
 ### 1.3 インストールできたことの確認
 
 インストールしたツールが使用できることを確認する。
 
-#### 1.3.1 開発 PC側の確認
+#### 1.3.1 開発 PC 側の確認
 
 1. コマンドプロンプトを起動する。
 
-2. 以下のコマンドを実行する。
+2. 次のコマンドを実行する。
 
 ```cmd
 ssh -V
@@ -573,7 +577,7 @@ ssh -V
 
 5. デバイスマネージャーで CH340E が認識されていることを確認する。
 
-> 確認：各ツールが起動でき、CH340E が認識されていれば成功。
+> 確認 : 各ツールが起動でき、CH340E が認識されていれば成功。
 
 ![デバイスマネージャーの確認](images/z1_check_USBport.png)
 
@@ -607,26 +611,26 @@ gdb --version
 pkg-config --modversion libgpiod
 ```
 
-> 確認：各ツールのバージョンが表示されれば成功。
+> 確認 : 各ツールのバージョンが表示されれば成功。
 
 ![各ツールのバージョン確認](images/z1_checkToolVer.png)
 
 ## 2. シリアルターミナルの使い方
 
-本章では、CH340E USB シリアル変換モジュールを使用して、開発PCと Raspberry Pi Zero W をシリアル通信で接続し、TeraTerm から操作する方法を説明する。
+本章では、CH340E USB シリアル変換モジュールを使用して、開発 PC と Raspberry Pi Zero W をシリアル通信で接続し、TeraTerm から操作する方法を説明する。
 
 ### 2.1 使用するツールと接続方法
 
-本手順では、TeraTerm と CH340E USBシリアル変換モジュールを使用して、Raspberry Pi Zero W と開発PCを接続する。
+本手順では、TeraTerm と CH340E USBシリアル変換モジュールを使用して、Raspberry Pi Zero W と開発 PC を接続する。
 
 #### 2.1.1 使用するツール
 
 | ツール                            | 用途                                     |
 | --------------------------------- | ---------------------------------------- |
 | TeraTerm                          | シリアル通信によるコマンド入力・出力確認 |
-| CH340E USB シリアル変換モジュール | PCとRaspberry Pi間のシリアル通信         |
-| USBケーブル                       | CH340Eと開発PCの接続                     |
-| ジャンパーワイヤー                | CH340EとRaspberry Piの接続               |
+| CH340E USB シリアル変換モジュール | PC と Raspberry Pi 間のシリアル通信         |
+| USB ケーブル                       | CH340E と開発 PC の接続                     |
+| ジャンパーワイヤー                | CH340E と Raspberry Pi の接続               |
 
 #### 2.1.2 Raspberry Pi と CH340E の接続
 
@@ -640,15 +644,15 @@ pkg-config --modversion libgpiod
 | GND      | GND                   | 6            | 接続     |
 | TXD      | GPIO15（RXD）         | 10           | 非接続     |
 
-> 注意：CH340E の信号は 5V、Raspberry Pi Zero W は 3.3Vである。CH340E の TXD を Raspberry Pi Zero W につなぐと、Raspberry Pi Zero W が壊れるおそれがあるため接続しない。
+> 注意 : CH340E の信号は 5 V、Raspberry Pi Zero W は 3.3 Vである。CH340E の TXD を Raspberry Pi Zero W につなぐと、Raspberry Pi Zero W が壊れるおそれがあるため接続しない。
 
 ![Raspberry Pi Zero WとCH340Eの接続図](images/z1_SerialConnection.png)
 
-3. CH340E USBシリアル変換モジュールを USBケーブルで開発PCに接続する。
+3. CH340E USB シリアル変換モジュールを USB ケーブルで開発 PC に接続する。
 
 4. Raspberry Pi Zero W の電源を ON にする。
 
-> 確認：CH340E が開発PCに接続され、Raspberry Pi Zero W の電源が ON になっていれば成功。
+> 確認 : CH340E が開発 PC に接続され、Raspberry Pi Zero W の電源が ON になっていれば成功。
 
 #### 2.1.3 TeraTerm の起動と接続
 
@@ -660,7 +664,7 @@ pkg-config --modversion libgpiod
 
 4. 「OK」を押下する。
 
-> 確認：TeraTerm の画面が開き、選択した COM ポートに接続できれば成功。
+> 確認 : TeraTerm が起動し、選択した COM ポートに接続できれば成功。
 
 ### 2.2 通信設定
 
@@ -668,7 +672,7 @@ Raspberry Pi Zero W とシリアル通信を行うため、TeraTerm の通信設
 
 1. TeraTerm のメニューから「設定」→「シリアルポート」を選択する。
 
-2. 以下の通信設定を行う。
+2. 下記の通信設定を行う。
 
 | 設定項目       | 設定値                             |
 | -------------- | ---------------------------------- |
@@ -683,7 +687,7 @@ Raspberry Pi Zero W とシリアル通信を行うため、TeraTerm の通信設
 
 3. 設定内容を確認して「OK」を押下する。
 
-> 確認：各通信設定が表の値と一致していれば成功。
+> 確認 : 各通信設定が表の値と一致していれば成功。
 
 4. TeraTerm のメニューから「設定」→「端末」を選択する。
 
@@ -695,9 +699,11 @@ Raspberry Pi Zero W とシリアル通信を行うため、TeraTerm の通信設
 
 シリアル通信によって Raspberry Pi Zero W の起動メッセージが開発 PC に表示されることを確認する。
 
+シリアル通信による起動メッセージを確認するため、先に SSH 接続を行い、Raspberry Pi Zero W を再起動できる状態にする。
+
 1. TeraTerm を起動する。
 
-2. まずはRaspberry Pi Zero WとSSH接続する。
+2. まずはRaspberry Pi Zero W と SSH 接続する。
 
 3. 「ファイル」->「新しい接続」画面で「シリアル」を選択する。
 
@@ -705,54 +711,45 @@ Raspberry Pi Zero W とシリアル通信を行うため、TeraTerm の通信設
 
 5. 「OK」を押下する。
 
-6. SSH接続側の画面で下記コマンドを実行して再起動する。
+6. SSH 接続側の画面で次のコマンドを実行して再起動する。
 
 ```bash
 sudo reboot
 ```
-> 確認：TeraTerm の画面が開き、選択した COM ポートに接続できれば成功。
 
 ![TeraTerm新しい接続画面](images/z1_TeraTermNewConnection.png)
 
-> 確認：TeraTerm の画面に Raspberry Pi Zero W の起動メッセージが表示されれば成功。
+> 確認 : TeraTerm の画面に Raspberry Pi Zero W の起動メッセージが表示されれば成功。
 
-> 注意：本手順では CH340E の TXD を Raspberry Pi Zero W に接続しないため、TeraTerm からコマンドを入力することはできない。起動メッセージの表示確認のみを行う。
+> 注意 : 本手順では CH340E の TXD を Raspberry Pi Zero W に接続しないため、TeraTerm からコマンドを入力することはできない。起動メッセージの表示確認のみを行う。
 
 ## 3. プロジェクト作成
 本手順書でいう**プロジェクト**とは、プログラムの開発に使うファイルを1つの作業フォルダにまとめたものである。
 
 ### 3.1 新規プロジェクトの作成
 
-開発 PC に作業フォルダを作成し、その中に `Makefile` と`ソースファイル(.c)`を用意する。<br>WinSCP で作業を Raspberry Pi Zero W に転送し、 WinSCP の両方のファイルが届いたことを確認する。
-<br>
+本節では、新規プロジェクトの作成手順を記載する。プロジェクトの作成とは、開発 PC に作業フォルダを作成し、その中に `Makefile` を用意するまでのことである。<br>
 
-#### 【新規プロジェクトの作成手順】<br>
-　今回の手順では、例として作業フォルダ名を `sample` 、ソースファイル名を `sample.c` とする。<br>
-
- > **手順前の準備**：Raspberry Pi Zero W に SSH 接続していない場合は、第 1 章の手順で開発 PC から接続する。<br>　　　　　　　※Raspberry Pi Zero W のターミナルは、転送したファイルの確認が終わるまで開いたままにする。
- <br>
-
-#### 開発 PC に作業フォルダを作成する
-
+#### 開発 PC に作業フォルダを作成する<br>
 1. 開発 PC のエクスプローラーを開く。<br>
-
 
 2. 作業フォルダを作成する任意の場所に移動する。<br>
 ![任意のエクスプローラー](../pi_zero_w/images/z2_exp.png)<br>
 
 3. エクスプローラーのファイル一覧の空いている場所を右クリックし、タブを開く。<br>
-![タブ](../pi_zero_w/images/z2_file_tab.png)<br>
+![タブ](../pi_zero_w/images/z2_new_folder_tab.png)<br>
 
 4. 新規作成を選択する。<br>
-![新規作成](../pi_zero_w/images/z2_new_file.png)<br>
+![新規作成](../pi_zero_w/images/z2_new_create.png)<br>
 
 5. フォルダーを選択する。<br>
-![フォルダー](../pi_zero_w/images/z2_new_file_create.png)<br>
+![フォルダー](../pi_zero_w/images/z2_new_folder_create.png)<br>
 
-6. 名前を `sample` でフォルダを作成する。<br>
-![sampleフォルダ](../pi_zero_w/images/z2_sample_file.png)<br>
+6. フォルダの名前を入力してフォルダを作成する。<br>
+※今回の手順では、例として `pi_zero_w` とする。<br>
+![pi_zero_wフォルダ](../pi_zero_w/images/z2_new_folder_name.png)<br>
 
-#### VS Code で作業フォルダを開く
+#### VS Code で作業フォルダを開く<br>
 
 1. 開発 PC で VS Code を起動する。<br>
 
@@ -760,223 +757,102 @@ sudo reboot
 ![メニューバーファイル](../pi_zero_w/images/z2_vscode_file.png)<br>
 
 3. [フォルダーを開く]を選択する。<br>
-![](../pi_zero_w/images/z2_vscode_folder.png)<br>
+![フォルダーを開く](../pi_zero_w/images/z2_vscode_folder.png)<br>
 
-4. フォルダー選択画面で `sample` フォルダを選択する。<br>
-![](../pi_zero_w/images/z2_vscode_folder_open.png)<br>
+4. フォルダー選択画面でフォルダを選択する。<br>
+![作業フォルダを選択](../pi_zero_w/images/z2_vscode_folder_open.png)<br>
 
 5. [フォルダーの選択]をクリックする。<br>
 ![](../pi_zero_w/images/z2_vscode_folder_open_click.png)<br>
 　
-   >　確認： VS Code のエクスプローラーに `sample` フォルダが表示されれば成功。<br><br>
-   ![](../pi_zero_w/images//z2_check_vscode_folder.png)
+   >　確認： VS Code のエクスプローラーに選択したフォルダが表示されれば成功。<br><br>
+   ![](../pi_zero_w/images/z2_vscode_pi_zero_w.png)
 <br>
 
-#### Makefile と ソースファイル(.c)を作成する
+#### Makefile を作成する
 
 1. VS Code のエクスプローラーで、作業フォルダ名の横にある[新しいファイル]をクリックする。<br>
-![](../pi_zero_w/images/z2_vscode_file_create.png)<br>
+![](../pi_zero_w/images//z2_vscode_file_create.png)<br>
 
 2. ファイル名を `Makefile` で作成する。<br>※ファイル名は大文字の `M` で始め、拡張子は不要とする。<br>
-![](../pi_zero_w/images/z2_vscode_makefile_create.png)<br>
+![](../pi_zero_w/images/z2_vscode_create_makefile.png)<br>
 
-3.  `Makefile` の編集画面に、次の内容を記述し、保存する。
-
-      ```makefile
-      # C のコンパイラ、言語規格、警告、デバッグ情報の設定
-      CC = gcc
-      CFLAGS += -std=c11 -Wall -Wextra -g
-
-      # Raspberry Pi Zero W の GRaspberry Pi Zero WO を操作するライブラリの設定
-      CPPFLAGS += $(shell pkg-config --cflags libgpiod)
-      LDLIBS += $(shell pkg-config --libs libgpiod)
-
-      # 作業フォルダ直下のソースファイル(.c)から実行ファイル名を求める
-      SOURCES := $(wildcard *.c)
-      PROGRAMS := $(SOURCES:.c=)
-
-      .PHONY: all
-      all: $(PROGRAMS)
-
-      # .c からコンパイルされた .o とライブラリをリンクして実行ファイルを作る
-      $(PROGRAMS): %: %.o ; $(CC) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-      ```
-
-      >　確認： `Makefile` の内容が次のようになっていれば成功。<br>
-      ![](../pi_zero_w/images/z2_check_vscode_makefile.png)<br>
+   >　確認： VS Code のエクスプローラーが次のようになっていれば成功。<br>
+   ![](../pi_zero_w/images/z2_vscode_check_project.png)<br>
 
 <br>
-
-4. VS Code のエクスプローラーで、再度[新しいファイル]をクリックする。<br>
-![](../pi_zero_w/images/z2_vscode_cfile_create.png)<br>
-
-5. ファイル名を `sample.c` で作成する。<br>※プログラムは後で記述するため、この時点では空のファイルでよい。<br>
-![](../pi_zero_w/images/z2_vscode_c_file_create.png)<br>
-
-   >　確認： 作業フォルダの直下に `Makefile` と `sample.c` が並んで表示されていれば成功。<br><br>
-   ![](../pi_zero_w/images/z2_check_vscode_files.png)<br>
-
-
-####  WinSCP で Raspberry Pi Zero W に接続する
-
-1. 開発 PC で WinSCP を起動する。<br>
-
-2. ログイン画面で[新しいサイト]を選択する。<br>
-![](../pi_zero_w/images/z2_winscp_login.png)<br>
-
-3. セッションの[転送プロトコル]で `SCP` を選択する。<br>
-![](../pi_zero_w/images/z2_winscp_session.png)<br>
-
-4. [ホスト名]に、**1.1.1 Raspberry Pi Imager のインストール**で設定した `hostname` を設定する。<br>
-![](../pi_zero_w/images/z2_winscp_hostname.png)<br>
-
-5. [ポート番号]に、標準のSSHポートである `22` を設定する。<br>
-![](../pi_zero_w/images/z2_winscp_poot.png)<br>
-
-6. [ユーザー名]に、**1.1.1 Raspberry Pi Imager のインストール**で設定した `username` を設定する。<br>
-![](../pi_zero_w/images/z2_winscp_username.png)<br>
-
-7. [保存]をクリックする。
-<br>![](../pi_zero_w/images/z2_winscp_save.png)<br>
-
-8. [セッションの保存名]を入力する。<br>※今回の手順では、 `Raspberry Pi Zero W` と入力する。
-<br>![](../pi_zero_w/images/z2_winscp_savename.png)<br>
-
-9. [OK]をクリックしてセッションを保存する。<br>
-![](../pi_zero_w/images/z2_winscp_session_save.png)<br>
-
-   >　確認： ログイン画面の左側の一覧から、保存した `Raspberry Pi Zero W` が表示されていれば成功。<br><br>
-   ![](../pi_zero_w/images//z2_check_winscp_session.png)<br>
-
-10. ログイン画面の左側の一覧から、保存した `Raspberry Pi Zero W` を選択する。
-<br>![](../pi_zero_w/images/z2_winscp_login_raspizero.png)<br>
-
-11. [ログイン]をクリックする。<br>
-※パスワードの入力を求められた場合は、**1.1.1 Raspberry Pi Imager のインストール**で設定したログインユーザーのパスワードを入力する。<br>
-![](../pi_zero_w/images/z2_winscp_login_click.png)<br>
-
-      >　確認：  WinSCP のリモート側(右側)に Raspberry Pi Zero W のファイル一覧が表示されれば接続成功。<br>
-      ![](../pi_zero_w/images/z2_check_winscp.png)<br>
-
-####  作業フォルダを転送する
-1. WinSCP のリモート側で、ログインユーザーのホームフォルダを表示する。今回の手順では、ユーザー名を `pi` 、ホームフォルダを `/home/pi` とする。<br>
- 別の場所が表示されている場合は、リモート側の一覧をクリックして `Ctrl` + `O` を押し、表示されたダイアログにホームフォルダのパスを入力して開く。<br>
-![](../pi_zero_w/images/z2_winscp_pi.png)<br>
-
-<br>
-
-2. 開発 PC のエクスプローラーで、`sample` フォルダが見えるように、その 1 つ上のフォルダを表示する。<br>
-![](../pi_zero_w/images/z2_winscp_samplefolder.png)<br>
-
-3. エクスプローラーから `sample` フォルダをドラッグし、WinSCP のリモート側のファイル一覧の空いている場所にドロップする。<br>
-![](../pi_zero_w/images/z2_winscp_sample_folder_cd.png)<br>
-      >　注意： 別のフォルダのアイコンに重ねると、そのフォルダが転送先になる。転送先に同名のファイルがある場合は、上書きするファイルを確認する。<br>
-
-
-
-
-4. アップロード画面の「OK」を選択し、転送を開始する。<br>
-![](../pi_zero_w/images/z2_winscp_forward_OK.png)<br>
-
-   >　確認： 転送先のリモートディレクトリのパスがあっているかを確認。<br>
-   ![](../pi_zero_w/images/z2_winscp_forward.png)<br>
-
-5. 転送が終わったら、WinSCP のリモート側に sample フォルダが表示されたことを確認する。<br>
-![](../pi_zero_w/images/z2_check_winscp_sample_folder.png)<br>
-      >　確認： Raspberry Pi Zero W 側の `sample` フォルダに `Makefile` と `sample.c` の両方が表示されれば、新規プロジェクトの作成は完了。<br><br>![](../pi_zero_w/images/z2_check_winscp_file.png)
-
-####  Raspberry Pi Zero W 側で転送したファイルを確認する
-
-1. WinSCP のリモート側で、転送した `sample` フォルダを開く。<br>
-![](../pi_zero_w/images//z2_winscp_remote_folder.png)<br>
-
-2. 開発 PC のエクスプローラーで `sample` フォルダを開く。<br>
-![](../pi_zero_w/images/z2_winscp_pc_folder.png)<br>
-
-3. 開発 PC と WinSCP のリモート側のファイル一覧を見比べる。<br>
-![](../pi_zero_w/images/z2_check_winscp_sample_files.png)<br>
-
 
 
 ### 3.2 プロジェクトの構成（フォルダ・ファイルの役割）
-本節では、プロジェクトの構成についてを記載する。
-プロジェクトは、開発 PC でプログラムを作成・編集し、Raspberry Pi Zero W 上でビルドして動作を確認する。<br>`ソースファイル(.c)`と `Makefile` を 1 つの作業フォルダにまとめ、それぞれのファイルを Raspberry Pi Zero W に転送できるように構成している。<br>
+本節では、プロジェクトの構成についてを記載する。<br>
+本プロジェクトは、必要なファイルを1つの作業フォルダにまとめ、Raspberry Pi Zero W に転送して作業する。<br>
 
 | フォルダ | 備考 |
 | --- | --- |
-| 作業フォルダ | プロジェクトで使うファイルを管理する。<br>Raspberry Pi Zero W に WinSCP で転送する際、ファイルをまとめて転送することができる。 |
+| `作業フォルダ` | プロジェクトで使うファイルを管理する。<br> |
 <br>
 
 | ファイル | 備考 |
 | --- | --- |
-| `Makefile` | ビルドの手順を記述するファイル。<br>**1つのプロジェクトにつき、作業フォルダの直下に1つ作成し、各題材で共用する。** <br> Tera Term で `make` を実行すると、このファイルに従ってビルドが行われる。 |
-|　ソースファイル(`.c`) | C 言語でプログラムを記述する。 |
-| オブジェクトファイル(`.o`) | Raspberry Pi Zero W でソースファイル(`.c`)をコンパイルすると生成される中間ファイル。 |
-| 実行ファイル | オブジェクトファイルと、必要なライブラリを組み合わせて作るファイル。この処理をリンクという。生成されたファイルを Tera Term の SSH 画面から起動し、動作を確認する。 |
+| `Makefile` | ビルドの手順を記述するファイル。<br> |
+| `ソースファイル(.c)` | C 言語でプログラムを記述するファイル。 |
+| `オブジェクトファイル(.o)` | Raspberry Pi Zero W でソースファイル( .c )をコンパイルすると生成される中間ファイル。 |
+| `実行ファイル` | オブジェクトファイルと、必要なライブラリを組み合わせて作るファイル。 |
 <br>
 
 ## 4. コーディング・ビルド・書込み(RTOSなし)
 
-本章では、IoT 学習 HAT を取り付けた Raspberry Pi Zero W で、次の 4 つの題材を実施する。本ボードでの「書込み」は、開発 PC からソースファイルを転送し、Raspberry Pi Zero W 上でビルドして実行することにあたる。
+本章では、IoT 学習 HAT を取り付けた Raspberry Pi Zero W で、次の 4 つの題材を実施する。
 
 
 ### 各題材に共通する作業の流れ
-
 ```mermaid
 flowchart TD
     subgraph prep["題材を実施する前の準備"]
         connect["Raspberry Pi Zero W に接続する"]
-        folder["作業フォルダと Makefile を用意する"]
-        copy["作業フォルダを転送する"]
+        folder["作業フォルダを用意する"]
+        makefile["Makefile を作成する"]
+        winscp["WinSCP で接続する"]
+        ssh["Tera Term で SSH 接続する"]
         version["libgpiod のバージョンを確認する"]
-        connect --> folder --> copy --> version
+
+        connect --> folder --> makefile --> winscp --> ssh --> version
     end
 
-　　subgraph work["各題材の作業"]
-        goal["① 作るもの"] --> wiring["② 配線"]
-        wiring --> program["③ プログラム"]
-        program --> build["④ ビルドと書込み"]
-        build --> check["⑤ 動作確認"]
+    subgraph work["各題材の作業"]
+        goal["① 作るもの"]
+        wiring["② 配線"]
+        program["③ プログラム"]
+        build["④ ビルドと書き込み"]
+        check["⑤ 動作確認"]
+
+        goal --> wiring --> program --> build --> check
     end
 
     version --> goal
 
     classDef prepStep fill:#F2F7FC,stroke:#7498B8,color:#173650
     classDef workStep fill:#F1F8F5,stroke:#75A28E,color:#1B4337
-    class connect,folder,copy,version prepStep
+    class connect,folder,makefile,winscp,ssh,version prepStep
     class goal,wiring,program,build,check workStep
 ```
 
 ### 題材を実施する前の準備
 
 #### Raspberry Pi Zero W に接続する
+- Raspberry Pi Zero W の接続方法については、[1. 電源の入れ方](#1-電源の入れ方)を参照する。<br>
 
-IoT 学習 HAT を取り付け、第 1 章の方法で起動した Raspberry Pi Zero W を使用する。
+#### 作業フォルダを用意する
 
-1. 開発 PC の WinSCP で、Raspberry Pi Zero W にログインする。
+- 開発 PC のエクスプローラーで、任意の保存先に作業フォルダを作成する。<br>
+題材では、例としてフォルダ名を `pi_zero_w`とする。 <br>
 
-   > 確認: Raspberry Pi Zero W 側のファイル一覧が表示されれば成功。
+   ![開発 PC に作成した作業フォルダ](images/z2_new_folder_name.png)
 
-2. 開発 PC の Tera Term で、同じ Raspberry Pi Zero W に WinSCP と同じユーザー名で SSH 接続する。
+#### Makefileを作成する
+1. [3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)を参照して Makefile を作成する。
 
-   > 確認: ログインしたユーザー名とホスト名が表示され、コマンドを入力できれば成功。
-
-WinSCP はファイルの転送に、Tera Term の SSH 画面はビルドと実行に使用する。作業中は両方の接続を維持する。
-
-#### 作業フォルダと Makefile を用意する
-
-1. 開発 PC のエクスプローラーで、任意の保存先に作業フォルダ `pi_zero_w` を作成する。
-
-   ![開発 PC に作成した作業フォルダ](images/z2_desktop_folder.png)
-
-2. VS Code の［ファイル］→［フォルダーを開く］で、`pi_zero_w` を開く。
-3. VS Code の［新しいファイル］で、作業フォルダの直下に `Makefile` を作成する。
-
-   > 確認: `pi_zero_w` の下に、大文字の `M` で始まる拡張子のない `Makefile` が表示されれば成功。
-
-   ![VS Code で作業フォルダに作成した Makefile](images/z2_vscode_create_makefile.png)
-
-4. `Makefile` に次の内容を記述し保存する。
+2. `Makefile` に次の内容を記述して保存する。
 
    ```makefile
    # C のコンパイラ、言語規格、警告、デバッグ情報の設定
@@ -998,43 +874,62 @@ WinSCP はファイルの転送に、Tera Term の SSH 画面はビルドと実�
    $(PROGRAMS): %: %.o ; $(CC) $(LDFLAGS) -o $@ $^ $(LDLIBS)
    ```
 
+   この `Makefile` は、4 つの題材で共用する。<br>
+   Raspberry Pi Zero W の作業フォルダでを実行すると、フォルダ直下の `ソースファイル (.c) ` がビルドの対象となる。ビルドでは、ソースファイルをコンパイルして `オブジェクトファイル (.o) ` を生成し、そのオブジェクトファイルを `libgpiod` とリンクして実行ファイルを作成する。
 
-この `Makefile` は 4 つの題材で共用する。Raspberry Pi Zero W 上で `make` を実行すると、その時点で作業フォルダにある各 `.c` ファイルを対象に、必要な実行ファイルをビルドする。
+#### WinSCP で転送する
 
-#### 作業フォルダを転送する
+1. 開発 PC で WinSCP を起動する。<br>
 
-1. WinSCP の開発 PC 側で、作成した `pi_zero_w` が一覧に表示されるように、1 つ上のフォルダを開く。
-2. WinSCP の Raspberry Pi Zero W 側で、ログインしたユーザーのホームフォルダを開く。
+2. ログイン画面で[新しいサイト]を選択する。<br>
+![](../pi_zero_w/images/z2_winscp_login.png)<br>
 
-   ![WinSCP で開いた Raspberry Pi Zero W 側のホームフォルダ](images/z2_winscp_home.png)
+3. セッションの[転送プロトコル]で `SCP` を選択する。<br>
+![](../pi_zero_w/images/z2_winscp_session.png)<br>
 
-3. 開発 PC 側の `pi_zero_w` を、Raspberry Pi Zero W 側のホームフォルダにドラッグ＆ドロップする。
+4. [ホスト名]に、**1.1.1 Raspberry Pi Imager のインストール**で設定した `hostname` を設定する。<br>
+![](../pi_zero_w/images/z2_winscp_hostname.png)<br>
 
-   ![WinSCP で作業フォルダごと転送する操作](images/z2_winscp_drag_and_drop.png)
+5. [ポート番号]に、標準のSSHポートである `22` を設定する。<br>
+![](../pi_zero_w/images/z2_winscp_port.png)<br>
 
-   > 確認: 転送後、Raspberry Pi Zero W 側の一覧に `pi_zero_w` が表示されれば成功。
+6. [ユーザー名]に、**1.1.1 Raspberry Pi Imager のインストール**で設定した `username` を設定する。<br>
+![](../pi_zero_w/images/z2_winscp_username.png)<br>
 
-   ![Raspberry Pi Zero W 側に表示された作業フォルダ](images/z2_winscp_forward_check.png)
+7. [ログイン]をクリックする。<br>
+![](../pi_zero_w/images/z2_winscp_login_click.png)
 
-4. Raspberry Pi Zero W 側に届いた `pi_zero_w` を開く。
+8. パスワードの入力を求められた場合は、**1.1.1 Raspberry Pi Imager のインストール**で設定したログインユーザーのパスワードを入力する。<br>
+![WinSCPのログイン時パスワード](../pi_zero_w/images/z2_winscp_login_passward.png)
 
-   > 確認: フォルダ内に `Makefile` が表示されれば成功。
+9. [OK]をクリックする。
 
-   ![転送先にある Makefile](images/z2_winscp_folder_forward_check.png)
+      >　確認：  WinSCP のリモート側(右側)に Raspberry Pi Zero W のファイル一覧が表示されれば接続成功。<br>
+      ![](../pi_zero_w/images/z2_check_winscp.png)<br>
+
+10. 開発 PC 側の作業フォルダを、Raspberry Pi Zero W 側のフォルダ・ファイル一覧の空いている場所にドラッグ & ドロップする。<br>
+※題材のRaspberry Pi Zero W 側のパスは、`/home/pi` とする。( `pi` はユーザーフォルダを示す。)
+![](../pi_zero_w/images/z2_winscp_forward_folder.png)<br>
+
+
+      >確認： 両方のフォルダ・ファイル一覧に、作業フォルダがあることを確認できたら成功。<br>
+      ![](../pi_zero_w/images/z2_winscp_folder_forward_check.png)<br>
+
+
+#### Tera Term で SSH 接続する
+- Tera Term で SSH 接続する方法については、[1.1.8 SSH 接続の準備・接続](#118-ssh-接続の準備接続)を参照する。
 
 #### libgpiod のバージョンを確認する
-
-1. Tera Term の **SSH 画面**で、HAT の GPIO 操作に使うライブラリ `libgpiod` のバージョンを確認する。
+- Tera Term の **SSH 画面**で、IoT 学習 HAT の GPIO 操作に使うライブラリ `libgpiod` のバージョンを次のコマンドで確認する。
 
    ```bash
    pkg-config --modversion libgpiod
    ```
 
-   > 確認: `2.2.1` など、`2.` で始まるバージョンが表示されれば成功。この章のコードは `libgpiod` 2 系を使用する。
-
+   > 確認: `2.2.1` など、`2.` で始まるバージョンが表示されれば成功。この章のコードは `libgpiod` 2 系を使用する。<br>
    ![Tera Term の SSH 画面に表示された libgpiod のバージョン](images/z2_teratrem_ver.png)
 
-   > 注意: `1.` で始まる場合やパッケージが見つからない場合は、第 1 章で開発パッケージの設定を確認する。
+   > 注意: `1.` で始まる場合やパッケージが見つからない場合は、○○で開発パッケージの設定を確認する。
 
 ### 4.1 題材 1: LED 点滅
 
@@ -1055,7 +950,8 @@ IoT 学習 HAT に搭載されている赤 LED（LED1）を使用する。赤 LE
 ![alt text](images/z2_vscode_create_no1_c.png)
 2. `no1.c` に次のコードを記述して保存する。
 
-
+<details>
+<summary>no1.c</summary>
     ```c
     #define _POSIX_C_SOURCE 200809L
 
@@ -1149,7 +1045,7 @@ IoT 学習 HAT に搭載されている赤 LED（LED1）を使用する。赤 LE
         return result;
     }
     ```
-
+</details>
 
 #### ④ ビルドと書込み
 
@@ -1226,6 +1122,9 @@ IoT 学習 HAT の白スイッチを押している間だけ赤 LED が点灯し
 2. VS Code の［新しいファイル］で、`pi_zero_w` の直下に `no2.c` を作成する。<br>
 ![alt text](images/z2_vscode_create_no2_c.png)
 3. `no2.c` に次のコードを記述し保存する。
+
+<details>
+<summary>no2.c</summary>
 
    ```c
    #define _POSIX_C_SOURCE 200809L
@@ -1321,6 +1220,8 @@ IoT 学習 HAT の白スイッチを押している間だけ赤 LED が点灯し
        return 0;
    }
    ```
+</details>
+
 
 
 #### ④ ビルドと書込み
@@ -1397,12 +1298,12 @@ IoT 学習 HAT の白スイッチを 1 回押すごとに、Raspberry Pi Zero W 
 
 #### ② 配線
 
-> **配線前の注意**  
+> 注意:
 > ジャンパワイヤを取り付けたり外したりする前に、必ず Raspberry Pi Zero W をシャットダウンする。シャットダウンが完了したら、Raspberry Pi Zero W の電源ケーブルと、CH340E を開発 PC につなぐ USB ケーブルを外してから作業する。
 
 メス－メスのジャンパワイヤ 2 本を使い、Raspberry Pi Zero W と USB シリアル変換モジュール（CH340E）を下図のとおり接続する。白スイッチ（SW1）は、HAT 上で GPIO24（物理ピン 18）に接続済みである。
 
-![物理ピン 8 の TXD から CH340E の RXD へ、物理ピン 6 の GND から CH340E の GND へ接続する配線図](images/z2_uart_photo%20.png)
+![物理ピン 8 の TXD から CH340E の RXD へ、物理ピン 6 の GND から CH340E の GND へ接続する配線図](images/z2_uart_photo.png)
 
 > **注意**  
 > 本研修で使用する CH340E の TXD は 5 V の信号を出力する。Raspberry Pi Zero W の GPIO は 3.3 V のため、CH340E の TXD と VCC は未接続にする。
@@ -1414,6 +1315,9 @@ IoT 学習 HAT の白スイッチを 1 回押すごとに、Raspberry Pi Zero W 
 ![alt text](images/z2_vscode_create_no3_c.png)
 
 3. `no3.c` に次のコードを記述し保存する。
+
+<details>
+<summary>no3.c</summary>
 
    ```c
    #define _POSIX_C_SOURCE 200809L
@@ -1543,6 +1447,7 @@ IoT 学習 HAT の白スイッチを 1 回押すごとに、Raspberry Pi Zero W 
        return 0;
    }
    ```
+</details>
 
 
 #### ④ ビルドと書込み
@@ -1654,6 +1559,9 @@ Raspberry Pi Zero W が Linux の周期タイマ（`timerfd`）から 0.5 秒ご
 ![alt text](images/z2_vscode_create_no4_c.png)
 3. `no4.c` に次のコードを記述し保存する。
 
+<details>
+<summary>no4.c</summary>
+
    ```c
    #define _POSIX_C_SOURCE 200809L
 
@@ -1758,6 +1666,7 @@ Raspberry Pi Zero W が Linux の周期タイマ（`timerfd`）から 0.5 秒ご
    }
    ```
 
+</details>
 
 #### ④ ビルドと書込み
 
@@ -1819,29 +1728,29 @@ Raspberry Pi Zero W が Linux の周期タイマ（`timerfd`）から 0.5 秒ご
 
 ## 5. コーディング・ビルド・書込み（FreeRTOS）
 
-本手順書で使用するRaspberry Pi Zero Wは、Linuxが動作するボードである。
+本手順書で使用する Raspberry Pi Zero W は、Linux が動作するボードである。
 
-そのため、リアルタイムOSであるFreeRTOSの導入・設定は行わない。
+そのため、リアルタイム OS である FreeRTOS の導入・設定は行わない。
 
-また、FreeRTOSを使用した複数タスクの実行やタスク間通信についても、本手順書では実施しない。
+また、FreeRTOS を使用した複数タスクの実行やタスク間通信についても、本手順書では実施しない。
 
-なお、複数の処理を並行して実行する方法については、Linuxのpthreadを使用し、第9章「マルチスレッド（pthread）」で説明する。
+なお、複数の処理を並行して実行する方法については、Linux の pthread を使用し、第9章「マルチスレッド（pthread）」で説明する。
 
 ### 5.1 FreeRTOSの導入・設定
 
-Raspberry Pi Zero WではLinuxを使用するため、FreeRTOSの導入・設定は実施しない。
+Raspberry Pi Zero W では Linux を使用するため、FreeRTOS の導入・設定は実施しない。
 
-### 5.2 題材5：複数タスク
+### 5.2 題材5 : 複数タスク
 
-FreeRTOSを使用しないため、複数タスクの作成・実行は実施しない。
+FreeRTOS を使用しないため、複数タスクの作成・実行は実施しない。
 
 複数の処理を並行して実行する方法については、第9章「マルチスレッド（pthread）」で説明する。
 
-### 5.3 題材6：タスク間通信
+### 5.3 題材6 : タスク間通信
 
-FreeRTOSを使用しないため、FreeRTOSによるタスク間通信は実施しない。
+FreeRTOS を使用しないため、FreeRTOS によるタスク間通信は実施しない。
 
-pthreadを使用したスレッド間のデータ共有と排他制御については、第9章「マルチスレッド（pthread）」で説明する。
+pthread を使用したスレッド間のデータ共有と排他制御については、第9章「マルチスレッド（pthread）」で説明する。
 
 ## 6. デバッグ
 
@@ -1849,41 +1758,41 @@ pthreadを使用したスレッド間のデータ共有と排他制御につい�
 
 プログラムの実行中に処理の流れや変数の値を確認することで、想定どおりに動作していない箇所を特定する。
 
-本研修では、デバッガとしてGDBを使用する。
+本研修では、デバッガとして GDB を使用する。
 
-##### GDBとは
+##### GDB とは
 
 GDB（GNU Debugger）は、プログラムの実行状態を確認しながらデバッグを行うためのツールである。
 
 ブレークポイントの設定、ステップ実行、変数やメモリの値の確認などを、コマンドで操作できる。
 
-GCCと同様にLinux環境で利用でき、コマンドラインから操作する。
+GCC と同様に Linux 環境で利用でき、コマンドラインから操作する。
 
-IDEに搭載されたデバッガを使用できない環境でも利用できるため、本研修ではGDBを使用する。
+IDE に搭載されたデバッガを使用できない環境でも利用できるため、本研修では GDB を使用する。
 
 ### 6.1 デバッガの接続（配線図・写真）
 
-GDBを使用するために、Raspberry Pi Zero WへのSSH接続と、デバッグ対象プログラムのビルドを行う。
+GDB を使用するために、Raspberry Pi Zero W への SSH 接続と、デバッグ対象プログラムのビルドを行う。
 
-##### SSH接続
+##### SSH 接続
 
-パソコンからSSHを使用してRaspberry Pi Zero Wに接続する。
+パソコンから SSH を使用して Raspberry Pi Zero W に接続する。
 
-##### GDBのインストール確認
+##### GDB のインストール確認
 
-1. 以下のコマンドを実行する。
+1. 次のコマンドを実行する。
 
    ```bash
    gdb --version
    ```
 
-2. GDBのバージョン情報が表示されることを確認する。
+2. GDB のバージョン情報が表示されることを確認する。
 
-   > 確認：GDBのバージョン情報が表示されれば成功。
+   > 確認 : GDB のバージョン情報が表示されれば成功。
 
    ![GDBのバージョン確認](images/z3_GdbVer.png)
 
-3. GDBがインストールされていない場合は、以下のコマンドでインストールする。
+3. GDB がインストールされていない場合は、次のコマンドでインストールする。
 
    ```bash
    sudo apt update
@@ -1906,41 +1815,41 @@ cd ディレクトリ名
    gcc -g -o 実行ファイル名 ソースファイル名 -lgpiod
    ```
 
-   pthreadを使用するプログラムの場合は、`-pthread` を追加する。
+   pthread を使用するプログラムの場合は、`-pthread` を追加する。
 
    ```bash
    gcc -g -pthread -o 実行ファイル名 ソースファイル名 -lgpiod
    ```
 
-   ※ `-g` は、GDBでソースコードや変数の情報を確認するためのデバッグ情報を実行ファイルに付加するオプションである。
+   ※ `-g` は、GDB でソースコードや変数の情報を確認するためのデバッグ情報を実行ファイルに付加するオプションである。
 
 2. ビルド結果を確認する。
 
-   > 確認：コンパイルエラーが発生せず、実行ファイルが作成されれば成功。
+   > 確認 : コンパイルエラーが発生せず、実行ファイルが作成されれば成功。
 
    ![デバッグビルド](images/z3_DebugBuld.png)
 
 ### 6.2 デバッグの開始
 
-GDBを起動し、デバッグ対象のプログラムを実行する。
+GDB を起動し、デバッグ対象のプログラムを実行する。
 
-##### GDBの起動
+##### GDB の起動
 
-1. 以下のコマンドを実行してGDBを起動する。
+1. 次のコマンドを実行してGDB を起動する。
 
    ```bash
    gdb ./実行ファイル名
    ```
 
-2. GDBのコマンド入力画面が表示されることを確認する。
+2. GDB のコマンド入力画面が表示されることを確認する。
 
-   > 確認：`(gdb)` と表示されれば成功。
+   > 確認 : `(gdb)` と表示されれば成功。
 
    ![デバッグ開始](images/z3_GdbStart.png)
 
 ##### プログラムの実行
 
-1. 以下のコマンドを実行してプログラムを開始する。
+1. 次のコマンドを実行してプログラムを開始する。
 
    ```gdb
    run
@@ -1948,13 +1857,13 @@ GDBを起動し、デバッグ対象のプログラムを実行する。
 
 2. プログラムが最後まで実行されることを確認する。
 
-   > 確認：プログラムが正常に終了すれば成功。
+   > 確認 : プログラムが正常に終了すれば成功。
 
    ![デバッグ終了](images/z3_DebugEnd.png)
 
-#### 3. デバッグの終了
+#### デバッグの終了
 
-以下のコマンドを実行してGDBを終了する。
+次のコマンドを実行して GDB を終了する。
 
 ```gdb
 quit
@@ -1968,7 +1877,7 @@ quit
 
 ブレークポイントは、プログラムの実行を一時停止させる位置を指定する機能である。
 
-1. 以下のコマンドを実行し、デバッグ対象のプログラムに含まれる関数を確認する。
+1. 次のコマンドを実行し、デバッグ対象のプログラムに含まれる関数を確認する。
 
    ```gdb
    info functions
@@ -1976,25 +1885,25 @@ quit
 
    ![関数情報](images/z3_DebugInfoFunc.png)
 
-2. 以下のコマンドを実行し、指定した関数にブレークポイントを設定する。
+2. 次のコマンドを実行し、指定した関数にブレークポイントを設定する。
 
    ```gdb
    break 関数名
    ```
 
-   例：`main` 関数にブレークポイントを設定する場合
+   例 : `main` 関数にブレークポイントを設定する場合
 
    ```gdb
    break main
    ```
 
-3. 以下のコマンドを実行し、ブレークポイントが設定されたことを確認する。
+3. 次のコマンドを実行し、ブレークポイントが設定されたことを確認する。
 
    ```gdb
    info breakpoints
    ```
 
-   > 確認：指定した関数にブレークポイントが設定されていれば成功。
+   > 確認 : 指定した関数にブレークポイントが設定されていれば成功。
 
    ![ブレークポイント情報](images/z3_DebugInfoBreakpoints.png)
 
@@ -2004,7 +1913,7 @@ quit
 break ファイル名:行番号
 ```
 
-例：
+例 : `main.c`の20行目にブレークポイントを設定する場合
 
 ```gdb
 break main.c:20
@@ -2012,7 +1921,7 @@ break main.c:20
 
 ##### プログラムの実行・停止
 
-1. ブレークポイントを設定後、以下のコマンドを実行してプログラムを開始する。
+1. ブレークポイントを設定後、次のコマンドを実行してプログラムを開始する。
 
    ```gdb
    run
@@ -2020,7 +1929,7 @@ break main.c:20
 
 2. プログラムがブレークポイントの位置で停止することを確認する。
 
-   > 確認：設定した位置で実行が停止すれば成功。
+   > 確認 : 設定した位置で実行が停止すれば成功。
 
    ![ブレークポイントでの停止](images/z3_DebugRunToBreakpoints.png)
 
@@ -2042,7 +1951,7 @@ list
 list 行番号
 ```
 
-例：
+例 : 20行目を表示する場合
 
 ```gdb
 list 20
@@ -2050,7 +1959,7 @@ list 20
 
 ###### ステップ実行
 
-以下のコマンドを使用して、プログラムを1行ずつ実行する。
+次のコマンドを使用して、プログラムを1行ずつ実行する。
 
 | コマンド          | 内容                                                       |
 | ----------------- | ---------------------------------------------------------- |
@@ -2060,31 +1969,31 @@ list 20
 
 ##### ブレークポイントの削除
 
-設定されているブレークポイントは、以下のコマンドで確認できる。
+設定されているブレークポイントは、次のコマンドで確認できる。
 
 ```gdb
 info breakpoints
 ```
 
-ブレークポイントを削除する場合は、以下のコマンドを実行する。
+ブレークポイントを削除する場合は、次のコマンドを実行する。
 
 ```gdb
 delete ブレークポイント番号
 ```
 
-例：
+例 : 1番のブレークポイントを削除する場合
 
 ```gdb
 delete 1
 ```
 
-> 確認：指定したブレークポイントが削除されていれば成功。
+> 確認 : 指定したブレークポイントが削除されていれば成功。
 
 ![ブレークポイントの削除](images/z3_DelBreakpoints.png)
 
 ### 6.4 変数・メモリ・レジスタの確認
 
-プログラムの実行を一時停止した状態で、変数やメモリ、CPUのレジスタに格納されている値を確認する。
+プログラムの実行を一時停止した状態で、変数やメモリ、CPU のレジスタに格納されている値を確認する。
 
 ##### 変数の確認
 
@@ -2116,7 +2025,7 @@ display 変数名
 x/4xb アドレス
 ```
 
-例：変数のアドレスから4バイト分のデータを確認する場合
+例 : 変数のアドレスから4バイト分のデータを確認する場合
 
 ```gdb
 x/4xb &変数名
@@ -2139,15 +2048,15 @@ x/4xb &変数名
 
 ##### レジスタの確認
 
-レジスタとは、CPU内部にある高速な記憶領域であり、演算やデータの受け渡しなどに使用される。
+レジスタとは、CPU 内部にある高速な記憶領域であり、演算やデータの受け渡しなどに使用される。
 
-`info registers` コマンドを使用すると、CPUのレジスタに格納されている値を確認できる。
+`info registers` コマンドを使用すると、CPU のレジスタに格納されている値を確認できる。
 
 ```gdb
 info registers
 ```
 
-> 確認：レジスタ名と格納されている値が表示されれば成功。
+> 確認 : レジスタ名と格納されている値が表示されれば成功。
 
 ![レジスタ情報](images/z3_DebugInfoReg.png)
 
@@ -2172,7 +2081,7 @@ info registers
 
 ## 8. 参考資料
 
-- [製品紹介：Raspberry Pi Zero W](https://www.raspberrypi.com/products/raspberry-pi-zero-w/)
+- [製品紹介 : Raspberry Pi Zero W](https://www.raspberrypi.com/products/raspberry-pi-zero-w/)
 - [Started Guide](https://www.raspberrypi.com/documentation/computers/getting-started.html)
 - [CH340E使用　USBシリアル変換モジュール](https://akizukidenshi.com/goodsaffix/AE-CH340E-TYPEC.pdf?utm_source=chatgpt.com)
 - [BOOT UART設定](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html?utm_source=chatgpt.com)
@@ -2185,15 +2094,15 @@ info registers
 
 ## 9. マルチスレッド(pthread)
 
-本章では、pthreadを使用したマルチスレッド処理について説明する。
+本章では、pthread を使用したマルチスレッド処理について説明する。
 
 pthreadの基本的な仕組みと関数の使い方を確認し、複数のスレッドで処理を実行するプログラムを作成する。
 
 あわせて、スレッド間のデータ共有と排他制御について学習する。
 
-### 9.1 pthreadとは
+### 9.1 pthread とは
 
-pthread（POSIX Threads）とは、LinuxなどのOSでマルチスレッド処理を実現するためのライブラリである。
+pthread（POSIX Threads）とは、Linux などの OS でマルチスレッド処理を実現するためのライブラリである。
 
 #### 9.1.1 プロセスとスレッドの違い
 
@@ -2207,26 +2116,26 @@ pthread（POSIX Threads）とは、LinuxなどのOSでマルチスレッド処�
 
 ただし、複数のスレッドが同じデータに同時にアクセスすると、意図しない結果になる場合がある。共有データを扱う際は、排他制御が必要になる。
 
-#### 9.1.2 pthreadとFreeRTOSのタスクの違い
+#### 9.1.2 pthread と FreeRTOS のタスクの違い
 
 pthreadとFreeRTOSのタスクは、どちらも複数の処理を実行するために使用するが、動作環境や管理方法が異なる。
 
 | 項目 | pthread | FreeRTOSのタスク |
 | ---- | ---- | ---- |
-| 動作環境 | LinuxなどのOS上で動作する | FreeRTOS上で動作する |
+| 動作環境 | Linux などの OS 上で動作する | FreeRTOS 上で動作する |
 | 処理単位 | スレッド | タスク |
-| 管理方法 | OSによってスレッドが管理される | FreeRTOSのスケジューラによってタスクが管理される |
-| 使用例 | Linux上で複数の処理を実行する | 組み込みシステムで複数の処理を実行する |
+| 管理方法 | OS によってスレッドが管理される | FreeRTOS のスケジューラによってタスクが管理される |
+| 使用例 | Linux 上で複数の処理を実行する | 組み込みシステムで複数の処理を実行する |
 
-Raspberry Pi Zero WではLinuxが動作しているため、本手順書ではpthreadを使用する。
+Raspberry Pi Zero W では Linux が動作しているため、本手順書では pthread を使用する。
 
-本手順書ではFreeRTOSのタスクは作成せず、pthreadで複数の処理を実行して、両者の違いを確認する。
+本手順書では FreeRTOS のタスクは作成せず、pthread で複数の処理を実行して、両者の違いを確認する。
 
-### 9.2 pthreadを使用するプログラムの作成
+### 9.2 pthread を使用するプログラムの作成
 
-pthreadを使用すると、1つのプログラム内に複数のスレッドを作成し、それぞれで処理を実行できる。
+pthread を使用すると、1つのプログラム内に複数のスレッドを作成し、それぞれで処理を実行できる。
 
-ここでは、pthreadの基本的な関数とプログラムのコンパイル方法を説明する。
+本節では、pthread の基本的な関数とプログラムのコンパイル方法を説明する。
 
 #### 9.2.1 pthreadの基本的な関数
 
@@ -2236,12 +2145,12 @@ pthreadでは、主に次の関数を使用する。
 | ---- | ---- |
 | `pthread_create()` | 新しいスレッドを作成し、処理を開始する |
 | `pthread_join()` | 指定したスレッドの終了を待つ |
-| `pthread_mutex_lock()` | mutexをロックし、共有データへの同時アクセスを防ぐ |
-| `pthread_mutex_unlock()` | mutexのロックを解除する |
+| `pthread_mutex_lock()` | mutex をロックし、共有データへの同時アクセスを防ぐ |
+| `pthread_mutex_unlock()` | mutex のロックを解除する |
 
-#### 9.2.2 pthreadとFreeRTOSで使用する関数の違い
+#### 9.2.2 pthread と FreeRTOS で使用する関数の違い
 
-FreeRTOSにもpthreadと似た目的で使用する関数がある。ただし、機能が完全に一致するわけではない。
+FreeRTOS にも pthread と似た目的で使用する関数がある。ただし、機能が完全に一致するわけではない。
 
 | 処理 | pthread | FreeRTOS |
 | ---- | ---- | ---- |
@@ -2251,13 +2160,13 @@ FreeRTOSにもpthreadと似た目的で使用する関数がある。ただし�
 
 `pthread_join()`は、指定したスレッドが終了するまで待つ関数である。
 
-一方、FreeRTOSの`vTaskDelete()`はタスクを削除する関数であり、`pthread_join()`と同じ機能ではない。
+一方、FreeRTOS の`vTaskDelete()`はタスクを削除する関数であり、`pthread_join()`と同じ機能ではない。
 
-FreeRTOSでは、mutexをセマフォの仕組みを利用して扱う。関数名や使用方法は異なるが、共有データへの同時アクセスを防ぐという目的は共通している。
+FreeRTOS では、mutex をセマフォの仕組みを利用して扱う。関数名や使用方法は異なるが、共有データへの同時アクセスを防ぐという目的は共通している。
 
-#### 9.2.3pthreadを使用したプログラムの作成
+#### 9.2.3 pthread を使用したプログラムの作成
 
-pthreadを使用するには、`pthread.h`をインクルードする。
+pthread を使用するには、`pthread.h`をインクルードする。
 
 ```c
 #include <stdio.h>
@@ -2300,9 +2209,9 @@ int main(void)
 
 スレッドの作成や終了待ちに失敗した場合は、各関数の戻り値を確認してエラー処理を行う。
 
-#### 9.2.4コンパイル方法
+#### 9.2.4 コンパイル方法
 
-pthreadを使用するプログラムは、コンパイル時に`-pthread`オプションを指定する。
+pthread を使用するプログラムは、コンパイル時に`-pthread`オプションを指定する。
 
 ```bash
 gcc -g -pthread -o 実行ファイル名 ファイル名.c -lgpiod
@@ -2311,7 +2220,7 @@ gcc -g -pthread -o 実行ファイル名 ファイル名.c -lgpiod
 | オプション | 役割 |
 | ---- | ---- |
 | `-g` | デバッグ情報を生成する |
-| `-pthread` | pthreadを使用するためのコンパイル・リンク設定を行う |
+| `-pthread` | pthread を使用するためのコンパイル・リンク設定を行う |
 | `-o 実行ファイル名` | 出力する実行ファイル名を指定する |
 
 コンパイル後、次のコマンドでプログラムを実行する。
@@ -2320,17 +2229,31 @@ gcc -g -pthread -o 実行ファイル名 ファイル名.c -lgpiod
 ./実行ファイル名
 ```
 
-### 9.3 題材5：複数タスク
+### 9.3 題材5 : 複数タスク
 
-#### 9.3.1 プログラムの説明
+#### ① 作るもの
+Raspberry Pi Zero W でプログラムを実行すると、IoT 学習 HAT の赤 LED が 1 秒ずつ点灯と消灯を繰り返す。
 
-ここでは、pthreadを使用し、LED制御とスイッチ入力を別々のスレッドで実行する。
+IoT 学習 HAT の白スイッチの入力状態を監視し、スイッチ押下を検知するとターミナルにテキストを出力する。
 
-各スレッドの処理は次のとおりである。
+#### ② 配線
+IoT 学習 HAT に搭載されている赤 LED、白スイッチを使用する。
+| 部品       | GPIO(ピン番号)    |
+| ---------- | ----------------- |
+| 赤LED      | GPIO17 (11番ピン) |
+| 白スイッチ | GPIO24 (18番ピン) |
+
+![題材:5の接続図](images/z2_button_photo.png)
+
+#### ③ プログラム
+
+##### プログラムの説明
+
+各スレッドの処理は次の通りである。
 
 | スレッド | 処理内容 |
 | ---- | ---- |
-| スレッド1 | LEDを一定間隔で点灯・消灯する |
+| スレッド1 | LED を一定間隔で点灯・消灯する |
 | スレッド2 | スイッチの入力状態を監視する |
 
 メインスレッドで2つのスレッドを作成し、各処理を並行して実行する。
@@ -2356,6 +2279,23 @@ typedef struct {
     int stop_flag;          /* スレッドの終了を通知するフラグ */
 } thread_data_t;
 
+/*
+ * 関数名：sleep_ms
+ * 概要  ：指定された時間だけ処理を待機させる。
+ * 引数  ：milliseconds - 待機時間（ミリ秒）
+ * 戻り値：なし
+ */
+static void sleep_ms(unsigned int milliseconds)
+{
+    struct timespec ts;
+
+    /* ミリ秒を秒とナノ秒に変換する */
+    ts.tv_sec = milliseconds / 1000;
+    ts.tv_nsec = (long)(milliseconds % 1000) * 1000000L;
+
+    /* 指定した時間だけ処理を待機させる */
+    nanosleep(&ts, NULL);
+}
 
 /*
  * 関数名：request_gpio
@@ -2540,7 +2480,7 @@ static void* switch_thread(void* arg)
         }
 
         /* 100ミリ秒待機してから次の入力確認を行う */
-        usleep(100000);
+        sleep_ms(100);
     }
 
     /* スイッチ用GPIOの使用を終了する */
@@ -2568,11 +2508,27 @@ int main(void)
         .stop_flag = 0
     };
 
+    int ret;
+
     /* LED制御用スレッドを作成する */
-    pthread_create(&led_id, NULL, led_thread, &data);
+    ret = pthread_create(&led_id, NULL, led_thread, &data);
+    if (ret != 0) {
+        fprintf(stderr, "led_thread の作成に失敗しました: %s\n", strerror(ret));
+        pthread_mutex_destroy(&data.mutex);
+        return 1;
+    }
 
     /* スイッチ入力用スレッドを作成する */
-    pthread_create(&switch_id, NULL, switch_thread, &data);
+    ret = pthread_create(&switch_id, NULL, switch_thread, &data);
+    if (ret != 0) {
+        fprintf(stderr, "switch_thread の作成に失敗しました: %s\n", strerror(ret));
+        pthread_mutex_lock(&data.mutex);
+        data.stop_flag = 1;
+        pthread_mutex_unlock(&data.mutex);
+        pthread_join(led_id, NULL);
+        pthread_mutex_destroy(&data.mutex);
+        return 1;
+    }
 
     /* 2つのスレッドによる並行処理を30秒間実行する */
     printf("30秒間、並行処理を実行します。\n");
@@ -2611,9 +2567,7 @@ int main(void)
 
     return 0;
 }
-
 ```
-
 </details>
 
 <details>
@@ -2691,60 +2645,77 @@ sequenceDiagram
 
 </details>
 
-#### 9.3.2 処理の流れ
+##### 処理の流れ
 
 プログラム全体の処理の流れを以下に示す。
 
-1. メインスレッドでLED制御用のスレッドを作成する。
+1. メインスレッドで LED 制御用のスレッドを作成する。
 2. メインスレッドでスイッチ入力用のスレッドを作成する。
-3. LED制御用のスレッドでLEDの点灯・消灯を繰り返す。
+3. LED 制御用のスレッドで LED の点灯・消灯を繰り返す。
 4. スイッチ入力用のスレッドでスイッチの状態を繰り返し確認する。
 5. メインスレッドから終了を通知し、`pthread_join()`で各スレッドの終了を待つ。
 
-#### 9.3.3 プログラムの作成
+##### プログラムの作成
 
-`pthread_create()`を使用して、LED制御用とスイッチ入力用のスレッドを作成する。
+`pthread_create()`を使用して、LED 制御用とスイッチ入力用のスレッドを作成する。
 
 それぞれのスレッドでは、専用の関数を実行する。
 
 また、`pthread_join()`を使用して、作成したスレッドの終了を待つ。
 
-#### 9.3.4 コンパイル・実行
+#### ④ ビルドと書込み
 
-pthreadを使用するため、コンパイル時に`-pthread`オプションを指定する。
+pthread を使用するため、コンパイル時に`-pthread`オプションを指定する。
 
 ```bash
 gcc -g -pthread -o no5 no5.c -lgpiod
 ```
 
-コンパイル後、以下のコマンドでプログラムを実行する。
+コンパイル後、次のコマンドでプログラムを実行する。
 
 ```bash
 ./no5
 ```
 
-#### 9.3.5 動作確認
+#### ⑤ 動作確認
 
 以下の動作を確認する。
 
-- LEDが一定間隔で点灯・消灯すること。
-- LEDの点灯・消灯中もスイッチの入力を受け付けること。
+- LED が一定間隔で点灯・消灯すること。
+- LED の点灯・消灯中もスイッチの入力を受け付けること。
 - プログラムを終了した際に、各スレッドが終了すること。
 
-### 9.4 題材6：タスク間通信
+### 9.4 題材6 : タスク間通信
 
-#### 9.4.1 プログラムの説明
+#### ① 作るもの
 
-ここでは、pthreadを使用し、スイッチの操作に応じてLEDの点滅速度を切り替える。
+Raspberry Pi Zero W でプログラムを実行すると、IoT 学習 HAT の赤 LED が 1 秒ずつ点灯と消灯を繰り返す。
 
-各スレッドの処理は次のとおりである。
+IoT 学習 HAT の白スイッチの入力状態を監視し、スイッチ押下を検知すると LED の点滅間隔を変更する。
+
+#### ② 配線
+
+IoT 学習 HAT に搭載されている赤 LED、白スイッチを使用する。
+
+| 部品       | GPIO(ピン番号)    |
+| ---------- | ----------------- |
+| 赤 LED      | GPIO17 (11番ピン) |
+| 白スイッチ | GPIO24 (18番ピン) |
+
+![題材:6の接続図](images/z2_button_photo.png)
+
+#### ③ プログラム
+
+##### プログラムの説明
+
+各スレッドの処理は下記の通りである。
 
 | スレッド | 処理内容 |
 | ---- | ---- |
-| スレッド1 | LEDを点灯・消灯する |
-| スレッド2 | スイッチの入力を監視し、LEDの点滅間隔を変更する |
+| スレッド1 | LED を点灯・消灯する |
+| スレッド2 | スイッチの入力を監視し、LED の点滅間隔を変更する |
 
-スイッチ入力用スレッドが変更した点滅間隔をLED制御用スレッドが参照し、スレッド間でデータを共有する。
+スイッチ入力用スレッドが変更した点滅間隔を LED 制御用スレッドが参照し、スレッド間でデータを共有する。
 
 <details>
 <summary>題材6のテストコード</summary>
@@ -3033,9 +3004,23 @@ int main(void)
 
     /* LED制御用スレッドを作成する */
     ret = pthread_create(&led_id, NULL, led_thread, &data);
+    if (ret != 0) {
+        fprintf(stderr, "led_thread の作成に失敗しました: %s\n", strerror(ret));
+        pthread_mutex_destroy(&data.mutex);
+        return 1;
+    }
 
     /* スイッチ入力用スレッドを作成する */
     ret = pthread_create(&switch_id, NULL, switch_thread, &data);
+    if (ret != 0) {
+        fprintf(stderr, "switch_thread の作成に失敗しました: %s\n", strerror(ret));
+        pthread_mutex_lock(&data.mutex);
+        data.stop_flag = 1;
+        pthread_mutex_unlock(&data.mutex);
+        pthread_join(led_id, NULL);
+        pthread_mutex_destroy(&data.mutex);
+        return 1;
+    }
 
     /* 並行処理の実行開始を表示する */
     printf("30秒間、並行処理を実行します。\n");
@@ -3060,9 +3045,7 @@ int main(void)
 
     return 0;
 }
-
 ```
-
 </details>
 
 <details>
@@ -3173,11 +3156,11 @@ sequenceDiagram
 
 同じプロセス内のスレッドはメモリを共有するため、複数のスレッドから同じ変数にアクセスできる。
 
-本プログラムでは、LEDの点滅間隔を共有変数として管理する。
+本プログラムでは、LED の点滅間隔を共有変数として管理する。
 
 | 共有変数 | 役割 |
 | ---- | ---- |
-| LEDの点滅間隔 | LED制御用スレッドが点滅間隔を参照し、スイッチ入力用スレッドが値を変更する |
+| LED の点滅間隔 | LED 制御用スレッドが点滅間隔を参照し、スイッチ入力用スレッドが値を変更する |
 
 複数のスレッドから同じ変数にアクセスすると、読み書きが競合する可能性がある。
 
@@ -3187,68 +3170,69 @@ sequenceDiagram
 
 排他制御とは、複数のスレッドが共有データに同時にアクセスしないようにする仕組みである。
 
-pthreadでは、mutexを使用して排他制御を行う。
+pthread では、mutex を使用して排他制御を行う。
 
 | 関数 | 役割 |
 | ---- | ---- |
-| `pthread_mutex_lock()` | mutexをロックし、共有データへのアクセスを開始する |
-| `pthread_mutex_unlock()` | mutexのロックを解除する |
+| `pthread_mutex_lock()` | mutex をロックし、共有データへのアクセスを開始する |
+| `pthread_mutex_unlock()` | mutex のロックを解除する |
 
-共有変数を読み書きする際は、次の順番で処理する。
+共有変数を読み書きする際は、下記の順番で処理する。
 
-1. `pthread_mutex_lock()`でmutexをロックする。
+1. `pthread_mutex_lock()`で mutex をロックする。
 2. 共有変数の値を読み取る、または変更する。
-3. `pthread_mutex_unlock()`でmutexのロックを解除する。
+3. `pthread_mutex_unlock()`で mutex のロックを解除する。
 
 これにより、共有変数への同時アクセスを防ぐことができる。
 
-#### 9.4.2 処理の流れ
+##### 処理の流れ
 
 プログラム全体の処理の流れを以下に示す。
 
-1. メインスレッドで共有変数とmutexを初期化する。
-2. LED制御用のスレッドを作成する。
+1. メインスレッドで共有変数と mutex を初期化する。
+2. LED 制御用のスレッドを作成する。
 3. スイッチ入力用のスレッドを作成する。
-4. LED制御用のスレッドで共有変数から点滅間隔を取得する。
+4. LED 制御用のスレッドで共有変数から点滅間隔を取得する。
 5. スイッチ入力用のスレッドでスイッチの状態を確認する。
-6. スイッチが操作された場合、mutexで排他制御を行い、共有変数の点滅間隔を変更する。
+6. スイッチが操作された場合、mutex で排他制御を行い、共有変数の点滅間隔を変更する。
 7. メインスレッドから終了を通知し、`pthread_join()`で各スレッドの終了を待つ。
 
-#### 9.4.3 プログラムの作成
+##### プログラムの作成
 
-LED制御用のスレッドとスイッチ入力用のスレッドを作成する。
+LED 制御用のスレッドとスイッチ入力用のスレッドを作成する。
 
-共有変数へのアクセスにはmutexを使用する。
+共有変数へのアクセスには mutex を使用する。
 
-LED制御用スレッドでは、点滅間隔を取得した後にmutexのロックを解除し、LEDの点灯・消灯や待機処理を行う。
+LED 制御用スレッドでは、点滅間隔を取得した後に mutex のロックを解除し、LED の点灯・消灯や待機処理を行う。
 
-#### 9.4.4 コンパイル・実行
+#### ④ ビルドと書込み
 
-pthreadを使用するため、コンパイル時に`-pthread`オプションを指定する。
+pthread を使用するため、コンパイル時に`-pthread`オプションを指定する。
 
 ```bash
 gcc -g -pthread -o no6 no6.c -lgpiod
 ```
 
-コンパイル後、以下のコマンドでプログラムを実行する。
+コンパイル後、次のコマンドでプログラムを実行する。
 
 ```bash
 ./no6
 ```
 
-#### 9.4.5 動作確認
+#### ⑤ 動作確認
 
 以下の動作を確認する。
 
-- LEDが点滅すること。
-- 白スイッチを操作するとLEDの点滅速度が切り替わること。
+- LED が点滅すること。
+- 白スイッチを操作すると LED の点滅速度が切り替わること。
 - スイッチの操作を繰り返しても正常に動作すること。
+
 <!--
 ### 9.5 GDBを使用したマルチスレッドのデバッグ
 
 #### デバッグの説明
 
-第6章で学習したGDBの操作を、pthreadを使用したプログラムにも適用する。
+第6章で学習したGDBの操作を、pthread を使用したプログラムにも適用する。
 
 マルチスレッドのプログラムでは、複数のスレッドがそれぞれ処理を実行するため、GDBを使用して各スレッドの状態や実行位置を確認する。
 
