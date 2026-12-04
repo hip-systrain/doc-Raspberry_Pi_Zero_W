@@ -928,28 +928,25 @@ flowchart TD
 2. ログイン画面で[新しいサイト]を選択する。<br>
 ![](../pi_zero_w/images/z2_winscp_login.png)<br>
 
-3. セッションの[転送プロトコル]で `SCP` を選択する。<br>
+3. [転送プロトコル]で `SCP` を選択する。<br>
 ![](../pi_zero_w/images/z2_winscp_session.png)<br>
 
-4. [ホスト名]に、**1.1.1 Raspberry Pi Imager のインストール**で設定した `hostname` を設定する。<br>
+4. [ホスト名]に、[1.1.1 Raspberry Pi Imager](#111-raspberry_pi-imager) で設定した `hostname` を設定する。<br>
 ![](../pi_zero_w/images/z2_winscp_hostname.png)<br>
 
 5. [ポート番号]に、標準のSSHポートである `22` を設定する。<br>
 ![](../pi_zero_w/images/z2_winscp_port.png)<br>
 
-6. [ユーザー名]に、**1.1.1 Raspberry Pi Imager のインストール**で設定した `username` を設定する。<br>
-![](../pi_zero_w/images/z2_winscp_username.png)<br>
+6. [ユーザー名]に、[1.1.1 Raspberry Pi Imager](#111-raspberry_pi-imager) で設定した `username` を設定する。<br>※例として、 `pi` で設定する。<br>
+![WinSCPのユーザー名](../pi_zero_w/images/z2_winscp_username.png)<br>
 
-7. [ログイン]をクリックする。<br>
-![](../pi_zero_w/images/z2_winscp_login_click.png)
-
-8. パスワードの入力を求められた場合は、**1.1.1 Raspberry Pi Imager のインストール**で設定したログインユーザーのパスワードを入力する。<br>
+8. [パスワード]に、[1.1.1 Raspberry Pi Imager](#111-raspberry_pi-imager) で設定したログインユーザーのパスワードを入力する。<br>
 ![WinSCPのログイン時パスワード](../pi_zero_w/images/z2_winscp_login_passward.png)
 
-9. [OK]をクリックする。
-
-      >　確認：  WinSCP のリモート側(右側)に Raspberry Pi Zero W のファイル一覧が表示されれば接続成功。<br>
-      ![](../pi_zero_w/images/z2_check_winscp.png)<br>
+7. [ログイン]をクリックする。<br>
+![WinSCPのログイン](../pi_zero_w/images/z2_winscp_login_click.png)
+    >　確認：  WinSCP のリモート側(右側)に Raspberry Pi Zero W のファイル一覧が表示されれば接続成功。<br>
+    ![](../pi_zero_w/images/z2_check_winscp.png)<br>
 
 10. 開発 PC 側の作業フォルダを、Raspberry Pi Zero W 側のフォルダ・ファイル一覧の空いている場所にドラッグ & ドロップする。<br>
 ※題材のRaspberry Pi Zero W 側のパスは、`/home/pi` とする。( `pi` はユーザーフォルダを示す。)
@@ -961,7 +958,8 @@ flowchart TD
 
 
 #### Tera Term で SSH 接続する
-- Tera Term で SSH 接続する方法については、[1.1.8 SSH 接続の準備・接続](#118-ssh-接続の準備接続)の**SSH 接続**を参照する。
+1. Tera Term を起動する。
+2. Tera Term で SSH 接続する方法については、[1.1.8 SSH 接続の準備・接続](#118-ssh-接続の準備接続)の**SSH 接続**を参照する。
 
 #### libgpiod のバージョンを確認する
 - Tera Term の **SSH 画面**で、IoT 学習 HAT の GPIO 操作に使うライブラリ `libgpiod` のバージョンを次のコマンドで確認する。
@@ -970,10 +968,10 @@ flowchart TD
    pkg-config --modversion libgpiod
    ```
 
-   > 確認: `2.2.1` など、`2.` で始まるバージョンが表示されれば成功。この章のコードは `libgpiod` 2 系を使用する。<br>
+   > 確認: `2.2.1` など、`2.` で始まるバージョンが表示されれば成功。題材では `libgpiod` 2 系を使用する。<br>
    ![Tera Term の SSH 画面に表示された libgpiod のバージョン](images/z2_teratrem_ver.png)
 
-   > 注意: `1.` で始まる場合やパッケージが見つからない場合は、○○で開発パッケージの設定を確認する。
+   > 注意: `1.` で始まる場合やパッケージが見つからない場合は、[1.1.9 Raspberry Pi 側の開発ツールの準備](#119-rapderry-pi-側の開発ツールの準備)で開発パッケージの設定を確認する。
 
 <br><br>
 
@@ -985,7 +983,7 @@ Raspberry Pi Zero W でプログラムを実行すると、IoT 学習 HAT の赤
 
 #### ② 配線
 
-IoT 学習 HAT に搭載されている赤 LED を使用する。赤 LED は GPIO17 に接続されている。HAT が取り付け済みの場合、この題材での追加配線は不要である。<br>
+IoT 学習 HAT に搭載されている赤 LED を使用する。赤 LED は GPIO17 に接続されている。 IoT 学習 HAT  が取り付け済みの場合、この題材での追加配線は不要である。<br>
 
 ![alt text](images/z2_led_blink.png)
 
@@ -998,6 +996,7 @@ IoT 学習 HAT に搭載されている赤 LED を使用する。赤 LED は GPI
 
 <details>
 <summary>no1.c</summary>
+
     ```c
     #define _POSIX_C_SOURCE 200809L
 
@@ -1114,19 +1113,21 @@ IoT 学習 HAT に搭載されている赤 LED を使用する。赤 LED は GPI
 
    <!-- 画像を追加。WinSCP の Raspberry Pi Zero W 側で、作業フォルダと転送後の no1.c が見える画面。 -->
 
-6. Raspberry Pi Zero W に SSH 接続した Tera Term の画面で、作業フォルダに移動する。
+4. Tera Term を起動する。
+
+5. Raspberry Pi Zero W に SSH 接続した Tera Term の画面で、作業フォルダに移動する。
 
    ```bash
    cd ~/pi_zero_w
    ```
 
-7. 同じ SSH 画面で、`no1.c` をビルドする。
+6. 同じ SSH 画面で、`no1.c` をビルドする。
 
    ```bash
    make
    ```
 
-8. 実行ファイル `no1` があることを確認する。
+7. 実行ファイル `no1` があることを確認する。
 
    ```bash
    ls 
@@ -1135,7 +1136,7 @@ IoT 学習 HAT に搭載されている赤 LED を使用する。赤 LED は GPI
    > 確認: ビルド時にエラーが表示されず、`ls ` の結果に実行ファイル `no1` が表示されれば成功。<br>
     ![alt text](images/z2_teratrem_no1.png)
 
-9. 実行ファイル `no1` を起動する。
+8. 実行ファイル `no1` を起動する。
 
    ```bash
    ./no1
@@ -1159,7 +1160,7 @@ IoT 学習 HAT の白スイッチを押している間だけ赤 LED が点灯し
 
 #### ② 配線
 
-白スイッチは GPIO24 の入力、赤 LED は GPIO17 の出力を使う。どちらも HAT の内部で接続されているため、取り付け済みの HAT をそのまま使用する。
+白スイッチは GPIO24 の入力、赤 LED は GPIO17 の出力を使う。どちらも IoT 学習 HAT の内部で接続されているため、取り付け済みの IoT 学習 HAT をそのまま使用する。
 
 ![白スイッチから GPIO24 へ入力し、GPIO17 から赤 LED へ出力する接続図](images/z2_button_photo.png)
 
@@ -1291,7 +1292,7 @@ IoT 学習 HAT の白スイッチを押している間だけ赤 LED が点灯し
 
    <!-- 画像を追加。WinSCP の左右で pi_zero_w を開き、転送した no2.c が見える画面。 -->
 
-4. Tera Term の **SSH 画面**で、作業フォルダに移動する。
+4. Tera Term の **SSH 画面**で、次のコマンドを実行して作業フォルダに移動する。
 
    ```bash
    cd ~/pi_zero_w
@@ -1303,7 +1304,7 @@ IoT 学習 HAT の白スイッチを押している間だけ赤 LED が点灯し
    make
    ```
 
-6. 作業フォルダのファイル一覧を表示する。
+6. 作業フォルダのファイル一覧を次のコマンドを実行して表示する。
 
    ```bash
    ls 
@@ -1314,7 +1315,7 @@ IoT 学習 HAT の白スイッチを押している間だけ赤 LED が点灯し
 
    <!-- 画像を追加。Tera Term の SSH 画面で、make の結果と ls で表示した no2 が見える画面。 -->
 
-7. SSH 画面で、実行ファイル `no2` を起動する。
+7. SSH 画面で、次のコマンドを実行して実行ファイル `no2` を起動する。
 
    ```bash
    ./no2
@@ -1322,7 +1323,7 @@ IoT 学習 HAT の白スイッチを押している間だけ赤 LED が点灯し
 
 #### ⑤ 動作確認
 
-1. HAT の白スイッチ（SW1）を押したままにする。
+1. IoT 学習 HAT の白スイッチを押したままにする。
 
    > 確認: 押している間は赤 LED が点灯し、SSH 画面に `LED点灯` と 1 回表示されれば成功。
 
@@ -1347,7 +1348,7 @@ IoT 学習 HAT の白スイッチを 1 回押すごとに、Raspberry Pi Zero W 
 > 注意:
 > ジャンパワイヤを取り付けたり外したりする前に、必ず Raspberry Pi Zero W をシャットダウンする。シャットダウンが完了したら、Raspberry Pi Zero W の電源ケーブルと、CH340E を開発 PC につなぐ USB ケーブルを外してから作業する。
 
-メス－メスのジャンパワイヤ 2 本を使い、Raspberry Pi Zero W と USB シリアル変換モジュール (`CH340E`) を下図のとおり接続する。白スイッチ は、HAT 上で GPIO24 に接続済みである。
+メス－メスのジャンパワイヤ 2 本を使い、Raspberry Pi Zero W と USB シリアル変換モジュール (`CH340E`) を下図のとおり接続する。白スイッチ は、IoT 学習 HAT 上で GPIO24 に接続済みである。
 
 ![物理ピン 8 の TXD から CH340E の RXD へ、物理ピン 6 の GND から CH340E の GND へ接続する配線図](images/z2_uart_photo.png)
 
@@ -1519,7 +1520,7 @@ IoT 学習 HAT の白スイッチを 1 回押すごとに、Raspberry Pi Zero W 
 
    <!-- 画像を追加。WinSCP の左右で pi_zero_w を開き、転送した no3.c が見える画面。 -->
 
-4. Tera Term の **SSH 画面**で、作業フォルダに移動する。
+4. Tera Term の **SSH 画面**で、次のコマンドを実行して作業フォルダに移動する。
 
    ```bash
    cd ~/pi_zero_w
@@ -1531,7 +1532,7 @@ IoT 学習 HAT の白スイッチを 1 回押すごとに、Raspberry Pi Zero W 
    make
    ```
 
-6. 作業フォルダのファイル一覧を表示する。
+6. 作業フォルダのファイル一覧を次のコマンドを実行して表示する。
 
    ```bash
    ls
@@ -1553,33 +1554,26 @@ IoT 学習 HAT の白スイッチを 1 回押すごとに、Raspberry Pi Zero W 
    > 注意: 上記が確認できない場合は、第 2 章の Raspberry Pi Zero W 側の UART 設定を確認する。<br>
    ![alt text](images/z2_teratrem_no3_no_such.png)
 
-8. SSH 画面で、実行ファイル `no3` を起動する。
+8. SSH 画面で、次のコマンドを実行して実行ファイル `no3` を起動する。
 
    ```bash
    ./no3
    ```
 
 #### ⑤ 動作確認
+　CH340E を USB ケーブルで開発 PC に接続していることを前提とする。
 
-1. CH340E を USB ケーブルで開発 PC に接続する。Tera Term の別ウィンドウを開き、第 2 章に従って CH340E の COM ポートを選び、シリアル通信を設定する。以下、このウィンドウを **シリアル受信画面**と呼ぶ。
+1. Tera Term の SSH 画面と別のウィンドウを1つ開き、[2. シリアルターミナルの使い方](#2-シリアルターミナルの使い方)に従って CH340E の COM ポートを選び、シリアル通信を設定する。<br>以下、このウィンドウを **シリアル受信画面**と呼ぶ。
 
-2. HAT の白スイッチ（SW1）を押したままにする。
+2. IoT 学習 HAT の白スイッチを数回押す。
 
-   > 確認: SSH 画面に `ボタン押下検知`、シリアル受信画面に `Count:1` と表示され、押し続けても回数が増えなければ成功。
+   > 確認: SSH 画面、シリアル受信画面に次のような表示がされていれば成功。<br>
+   
+   | SSH 画面 | シリアル受信画面 |
+   |:-:|:-:|
+   | ![SSH画面](images/z2_no3_teraterm.png) | ![シリアル受信](images/z2_no3_teraterm_serial.png) |
 
-3. 白スイッチを離す。
-4. もう一度、白スイッチを押す。
-
-   > 確認: シリアル受信画面に次の 2 行が順に表示されれば成功。
-
-   ```text
-   Count:1
-   Count:2
-   ```
-
-   <!-- 画像を追加。SSH 画面の「ボタン押下検知」と、別のシリアル受信画面の Count:1、Count:2 が見える画面。 -->
-
-5. **SSH 画面**で `Ctrl+C` を押してプログラムを終了する。
+3. **SSH 画面**で `Ctrl+C` を押してプログラムを終了する。
 
    > 確認: SSH 画面に `終了` と表示され、コマンド入力待ちに戻れば成功。
 
@@ -1593,7 +1587,7 @@ Raspberry Pi Zero W が Linux の周期タイマ（`timerfd`）から 0.5 秒ご
 
 #### ② 配線
 
-4.1 と同じ赤 LED を使用する。GPIO17 は HAT の内部で赤 LED に接続されているため、追加の配線は不要である。<br>
+IoT 学習 HAT に搭載されている赤 LED を使用する。赤 LED は GPIO17 に接続されている。IoT 学習 HAT が取り付け済みの場合、この題材での追加配線は不要である。<br>
    ![IoT 学習 HAT の赤 LED と GPIO17（物理ピン 11）](images/z2_led_blink.png)
 
 #### ③ プログラム
@@ -1735,7 +1729,7 @@ Raspberry Pi Zero W が Linux の周期タイマ（`timerfd`）から 0.5 秒ご
 
    <!-- 画像を追加。WinSCP の左右で pi_zero_w を開き、転送した no4.c が見える画面。 -->
 
-4. Tera Term の **SSH 画面**で、作業フォルダに移動する。
+4. Tera Term の **SSH 画面**で、次のコマンドを実行して作業フォルダに移動する。
 
    ```bash
    cd ~/pi_zero_w
@@ -1747,7 +1741,7 @@ Raspberry Pi Zero W が Linux の周期タイマ（`timerfd`）から 0.5 秒ご
    make
    ```
 
-6. 作業フォルダのファイル一覧を表示する。
+6. 作業フォルダのファイル一覧を次のコマンドを実行して表示する。
 
    ```bash
    ls
@@ -1764,7 +1758,7 @@ Raspberry Pi Zero W が Linux の周期タイマ（`timerfd`）から 0.5 秒ご
 
 #### ⑤ 動作確認
 
-1. HAT の赤 LED を数秒間観察する。
+1. IoT 学習 HAT の赤 LED を数秒間観察する。
 
    > 確認: 約 0.5 秒の点灯と約 0.5 秒の消灯を繰り返し、点灯してから次に点灯するまでが約 1 秒であれば成功。
 
