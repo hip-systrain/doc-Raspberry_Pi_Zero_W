@@ -38,20 +38,9 @@
 Raspberry Pi Zero W では、 Linux ベースの Raspberry Pi OS 上でプログラムを実行する。PC から SSH やシリアル通信を利用して操作し、 GPIO などの機能を使用した開発を行う。
 
 ### 0.1 この手順書でできること
-
-本手順書は、Raspberry Pi Zero W を使用した基本的なプログラム開発を習得することを目的とする。
-
-具体的には、次の内容を学習する。
-
-- Raspberry Pi OS の導入と開発環境の構築
-- PC から Raspberry Pi Zero W への SSH 接続
-- シリアルターミナルを使用した通信と出力の確認
-- プロジェクトの作成
-- C 言語・ Python によるプログラムの作成、ビルド、実行
-- GPIO を使用した LED やスイッチの制御
-- UART を使用したシリアル通信
-- GDB を使用したプログラムのデバッグ
-- pthread を使用したマルチスレッド処理
+本手順書は、 Raspberry Pi Zero W を用いた開発を行う研修生向けに作成しており、次ができることを目的としている。<br>
+- Raspberry Pi Zero W の接続方法とプロジェクト作成
+- Raspberry Pi Zero W を用いたプログラムの動作の確認
 
 ### 0.2 必要な機材
 
