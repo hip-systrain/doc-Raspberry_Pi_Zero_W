@@ -336,6 +336,54 @@ ping ホスト名.local
 
 > 注意 : SSH 接続には、Raspberry Pi Imager の初期設定で SSH を有効にしておく必要がある。
 
+##### I2C の設定
+
+I2C は、センサーなどの周辺機器と通信するためのインターフェースである。
+
+Raspberry Pi Zero W で I2C 通信を行うために、I2C を有効化する。
+
+###### 事前準備
+
+- Raspberry Pi OS の書き込み・初期設定が完了していること。
+- Tera Term がインストールされていること。
+- Raspberry Pi Zero W に SSH 接続できること。
+
+###### 実施手順
+
+**I2C の有効化**
+
+1. Tera Term を起動する。
+
+2. Raspberry Pi Zero W に SSH 接続する。
+
+3. 次のコマンドを実行する。
+
+```bash
+sudo raspi-config
+```
+
+4. 設定画面から「Interface Options」を選択する。
+
+![tera_termログイン画面](images/z1_TeraTermInterfaceOptions.png)
+
+5. 「I2C」を選択する。
+
+![tera_termログイン画面](images/z1_TeraTermSelectI2C.png)
+
+6. I2C を有効にする。
+
+![tera_termログイン画面](images/z1_TeraTermI2C_Enable.png)
+
+7. 設定を終了する。
+
+![tera_term設定画面](images/z1_TeraTermFinSetting.png)
+
+8. 次のコマンドを実行して、Raspberry Pi Zero W を再起動する。
+
+```bash
+sudo reboot
+```
+
 ### 1.1 ツールのインストール
 
 本手順書におけるツールとは、Raspberry Pi Zero W でプログラムの開発を行うために使用するソフトウェアを指す。
@@ -369,7 +417,7 @@ Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をイン
 > 確認 : Raspberry Pi Imager のメイン画面が表示されればインストール成功。
 
 
-#### 1.1.3 TeraTerm のインストール
+#### 1.1.2 TeraTerm のインストール
 本節では、PC とマイコンをシリアル通信で接続し、データの送受信や確認をするために使用する TeraTerm のインストール手順を記載する。<br>
 なお、Tera TermがPCにインストールされていない場合のみ、本節の手順を実施すること。  
 1. 下記のリンクより、 TeraTerm 公式 GitHub にアクセスする。  
@@ -401,13 +449,13 @@ Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をイン
     >確認 : TeraTerm セットアップウィザードの完了が表示されればインストール成功。  
     ![インストール完了画面](images/S1_TeraTermInstallOK.png)  
 
-#### 1.1.4 Windows OpenSSH のインストール
+#### 1.1.3 Windows OpenSSH のインストール
 
 Windows OpenSSH は、開発 PC から Raspberry Pi Zero W に SSH 接続したり、ファイルを転送したりするために使用する。
 
 Windows 11 環境では Windows OpenSSH がインストール済みのため、本節ではインストール作業を行わない。
 
-#### 1.1.5 WinSCP のインストール
+#### 1.1.4 WinSCP のインストール
 
 本節では、PC とマイコンを SCP 通信で接続し、ファイルの送受信や確認をするために使用する WinSCP のインストール手順を記載する。
 
@@ -443,7 +491,7 @@ Windows 11 環境では Windows OpenSSH がインストール済みのため、�
 
 > 確認 : WinSCP で Raspberry Pi Zero W に接続する際は、SSH 接続に使用するホスト名、IP アドレス、ユーザー名、パスワードを使用すること。
 
-#### 1.1.6 Visual Studio Code のインストール
+#### 1.1.5 Visual Studio Code のインストール
 
 Visual Studio Code（以下、VS Code）は、プログラムの作成や編集を行うために使用する。
 
@@ -490,7 +538,7 @@ Visual Studio Code（以下、VS Code）は、プログラムの作成や編集�
 
 
 
-#### 1.1.9 Raspberry Pi 側の開発ツールの準備
+#### 1.1.6 Raspberry Pi 側の開発ツールのインストール
 
 Raspberry Pi 上で C 言語のプログラムをビルド・デバッグするため、下記のツールを使用する。
 
@@ -523,77 +571,10 @@ sudo apt install -y libgpiod-dev
 
 > 確認 : インストールが完了し、エラーが表示されなければ成功。
 
-#### 1.1.10 I2C の設定
-
-I2C は、センサーなどの周辺機器と通信するためのインターフェースである。
-
-**I2C の有効化**
-
-1. Tera Term を起動する。
-
-2. Raspberry Pi Zero W に SSH 接続する。
-
-3. 次のコマンドを実行する。
-
-```bash
-sudo raspi-config
-```
-
-4. 設定画面から「Interface Options」を選択する。
-
-![tera_termログイン画面](images/z1_TeraTermInterfaceOptions.png) 
-
-5. 「I2C」を選択する。
-
-![tera_termログイン画面](images/z1_TeraTermSelectI2C.png) 
-
-6. I2C を有効にする。
-
-![tera_termログイン画面](images/z1_TeraTermI2C_Enable.png) 
-
-7. 設定を終了する。
-
-![tera_term設定画面](images/z1_TeraTermFinSetting.png) 
-
-8. 次のコマンドを実行して、Raspberry Pi Zero W を再起動する。
-
-```bash
-sudo reboot
-```
-
-**I2C の動作確認**
-
-1. Raspberry Pi Zero W に SSH 接続する。
-
-2. 次のコマンドを実行する。
-
-```bash
-ls /dev/i2c*
-```
-
-3. I2C デバイスファイルが表示されることを確認する。
-
-![I2C デバイス確認画面](images/z1_TeraTermCheckI2Cdiv.png) 
-
-> 確認 : `/dev/i2c-1` などのデバイスファイルが表示されれば、I2C が有効になっていることを確認できる。
-
-**I2C 接続機器の確認**
-
-I2C 対応機器を接続している場合は、次のコマンドで接続機器のアドレスを確認する。
-
-```bash
-sudo i2cdetect -y 1
-```
-
-![I2Cアドレス確認](images/z1_TeraTermCheckI2CdivAddr.png) 
-
-> 確認 : 接続した I2C 機器のアドレスが表示されれば、検出できている。
-
-> 注意 : I2C 機器を接続していない場合は、アドレスが表示されない。表示がないことだけを理由に、設定失敗と判断しない。
 
 ### 1.2 ドライバのインストール
 
-本手順では、CH340E USB シリアル変換モジュールが開発PC上で認識されているかどうか確認する。
+本節では、CH340E USB シリアル変換モジュールが開発PC上で認識されているかどうか確認する。
 
 1. CH340E USB シリアル変換モジュールを開発 PC に接続する。
 
@@ -617,7 +598,7 @@ sudo i2cdetect -y 1
 
 ### 1.3 インストールできたことの確認
 
-インストールしたツールが使用できることを確認する。
+本節では、インストールしたツールが使用できることを確認する。
 
 #### 1.3.1 開発 PC 側の確認
 
@@ -642,6 +623,8 @@ ssh -V
 ![デバイスマネージャーの確認](images/z1_check_USBport.png)
 
 #### 1.3.2 Raspberry Pi 側の確認
+
+**各種ツールの確認**
 
 1. Tera Term を起動する。
 
@@ -674,6 +657,36 @@ pkg-config --modversion libgpiod
 > 確認 : 各ツールのバージョンが表示されれば成功。
 
 ![各ツールのバージョン確認](images/z1_checkToolVer.png)
+
+**I2C デバイスの確認**
+
+1. Raspberry Pi Zero W に SSH 接続する。
+
+2. 次のコマンドを実行する。
+
+```bash
+ls /dev/i2c*
+```
+
+3. I2C デバイスファイルが表示されることを確認する。
+
+![I2C デバイス確認画面](images/z1_TeraTermCheckI2Cdiv.png) 
+
+> 確認 : `/dev/i2c-1` などのデバイスファイルが表示されれば、I2C が有効になっていることを確認できる。
+
+**I2C 接続機器の確認**
+
+I2C 対応機器を接続している場合は、次のコマンドで接続機器のアドレスを確認する。
+
+```bash
+sudo i2cdetect -y 1
+```
+
+![I2Cアドレス確認](images/z1_TeraTermCheckI2CdivAddr.png) 
+
+> 確認 : 接続した I2C 機器のアドレスが表示されれば、検出できている。
+
+> 注意 : I2C 機器を接続していない場合は、アドレスが表示されない。表示がないことだけを理由に、設定失敗と判断しない。
 
 ## 2. シリアルターミナルの使い方
 
