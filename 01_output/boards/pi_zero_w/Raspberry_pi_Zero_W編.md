@@ -123,39 +123,21 @@ IoT 学習 HAT のピン割り当ては次の通りである。
 
 ## 1. 開発環境構築
 
-本章では、Raspberry Pi Zero W で C 言語のプログラムを開発するためのツールとドライバを準備する。
+本章では、Raspberry Pi Zero W でプログラム開発を行うために必要な環境を構築する。
 
-### 1.1 ツールのインストール
+OS の書き込みや初期設定、開発に使用するツール・ドライバの準備、I2C などの各種設定を行う。
 
-開発 PC から Raspberry Pi Zero W を操作し、Raspberry Pi 上でプログラムのビルドやデバッグを行う。
+##### Raspberry Pi OS の書き込み・初期設定
 
-本節では、開発に使用するツールのインストール手順を示す。
+Raspberry Pi Zero W でプログラムを実行するために、microSD カードへ Raspberry Pi OS を書き込み、初期設定を行う。
 
-#### 1.1.1 Raspberry Pi Imager のインストール
+###### 事前準備
 
-Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をインストールする。
+- [[1.1.1 Raspberry Pi Imager のインストール]] が完了していること。
+- Raspberry Pi Zero W 用の microSD カードを用意すること。
+- 研修用 Wi-Fi の SSID とパスワードを講師から受け取っていること。
 
-1. 下記のリンクより、Raspberry Pi 公式ソフトウェアページにアクセスする。
-
-[Raspberry Pi 公式ソフトウェアページ](https://www.raspberrypi.com/software/)
-
-2. Windows 用の Raspberry Pi Imager をダウンロードする。
-
-![Raspberry Pi Imager ダウンロード画面](images/z1_RaspberryPiImagerDownload.png)
-
-3. ダウンロードしたインストーラーをダブルクリックする。
-
-4. インストール画面が表示されたら、画面の指示に従ってインストールする。
-
-![Raspberry Pi Imager インストール画面](images/z1_RaspberryPiImagerInstall.png)
-
-5. インストール完了後、スタートメニューから Raspberry Pi Imager を起動する。
-
-![Raspberry Pi Imager 起動画面](images/z1_RaspberryPiImagerStart.png)
-
-> 確認 : Raspberry Pi Imager のメイン画面が表示されればインストール成功。
-
-#### 1.1.2 Raspberry Pi OS の書き込み・初期設定
+###### 実施手順
 
 1. Raspberry Pi Zero W の microSD カードを PC に挿入する。
 
@@ -265,6 +247,127 @@ Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をイン
 ![Raspberry Pi Imager(12)](images/z1_ImagerFin.png)
 
 24. microSD カードを抜く。
+
+##### Raspberry Pi Zero W の電源操作
+
+Raspberry Pi Zero W を使用するために、電源の入れ方と安全に電源を切る方法を説明する。
+
+###### 事前準備
+
+- Raspberry Pi OS の書き込み・初期設定が完了していること。
+- [[1.1.3 TeraTerm のインストール]] の手順に沿って、TeraTerm のインストールが完了していること。
+
+###### 実施手順
+
+**電源の入れ方**
+
+1. OS を書き込んだ microSD カードを Raspberry Pi Zero W に挿入する。
+
+2. USB ケーブルを電源用 USB 端子（PWR IN）に接続する。
+
+3. Raspberry Pi Zero W 本体の緑色 LED が点灯することを確認する。
+
+> 確認 : Raspberry Pi Zero W 本体の緑色 LED が点灯していれば、電源が供給されている。起動完了後、SSH 接続できれば起動成功。
+
+**安全な電源の切り方**
+
+Raspberry Pi Zero W の電源を切る際は、OS を正常に終了してから電源を取り外す。
+
+1. Raspberry Pi Zero W に SSH 接続する。
+
+2. 次のコマンドを実行する。
+
+```bash
+sudo shutdown -h now
+```
+
+3. OS の終了処理が完了するまで待つ。
+
+4. 終了したことを確認してから、USB ケーブルを取り外す。
+
+> 確認 : SSH 接続が切断され、本体の緑色 LED が消灯していれば、OS の終了処理が完了している。
+
+> 注意 : OS の終了処理中に電源を取り外すと、microSD カード内のデータが破損するおそれがある。必ず終了処理が完了してから電源を取り外す。
+
+##### SSH 接続の準備・接続
+
+SSH 接続を使用すると、開発 PC から Raspberry Pi Zero W にコマンドを入力し、プログラムのビルドや実行を行うことができる。
+
+###### 事前準備
+
+- [[1.1.3 TeraTerm のインストール]] の手順に沿って、TeraTerm のインストールが完了していること。
+- Raspberry Pi OS の書き込み・初期設定が完了していること。
+
+###### 実施手順
+
+**起動とネットワークの確認**
+
+Raspberry Pi Zero W の電源を入れ、OS の起動が完了していることを確認する。電源操作は「Raspberry Pi Zero W の電源操作」を参照する。
+
+開発 PC のコマンドプロンプトで以下を実行し、Raspberry Pi Zero W に接続できることを確認する。
+
+```bash
+ping ホスト名.local
+```
+
+> 注意 : 開発 PC と Raspberry Pi Zero W で同じ Wi-Fi を使用する。
+
+**SSH 接続**
+
+1. 開発 PC で Tera Term を起動する。
+
+2. 「新しい接続」画面で「TCP/IP」を選択する。
+
+3. ホストに Raspberry Pi Zero W のホスト名または IP アドレスを入力する。
+
+4. サービスに「SSH」を選択する。
+
+5. TCP ポートに「22」を入力する。
+
+6. 「OK」を押下する。
+
+![tera_term設定画面](images/z1_TeraTermSetting.png)
+
+7. SSH 認証画面で、Raspberry Pi Imager で設定したユーザー名とパスワードを入力する。
+
+![tera_termログイン画面](images/z1_TeraTermLogin.png)
+
+> 確認 : Raspberry Pi Zero W のコマンド入力画面が表示されれば SSH 接続成功。
+
+> 注意 : SSH 接続には、Raspberry Pi Imager の初期設定で SSH を有効にしておく必要がある。
+
+### 1.1 ツールのインストール
+
+本手順書におけるツールとは、Raspberry Pi Zero W でプログラムの開発を行うために使用するソフトウェアを指す。
+
+開発 PC から Raspberry Pi Zero W を操作し、プログラムの編集、ビルド、デバッグなどを行うために、用途に応じたツールを使用する。
+
+本節では、開発に使用する各ツールの概要と、インストール手順を示す。
+
+#### 1.1.1 Raspberry Pi Imager のインストール
+
+Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をインストールする。
+
+1. 下記のリンクより、Raspberry Pi 公式ソフトウェアページにアクセスする。
+
+[Raspberry Pi 公式ソフトウェアページ](https://www.raspberrypi.com/software/)
+
+2. Windows 用の Raspberry Pi Imager をダウンロードする。
+
+![Raspberry Pi Imager ダウンロード画面](images/z1_RaspberryPiImagerDownload.png)
+
+3. ダウンロードしたインストーラーをダブルクリックする。
+
+4. インストール画面が表示されたら、画面の指示に従ってインストールする。
+
+![Raspberry Pi Imager インストール画面](images/z1_RaspberryPiImagerInstall.png)
+
+5. インストール完了後、スタートメニューから Raspberry Pi Imager を起動する。
+
+![Raspberry Pi Imager 起動画面](images/z1_RaspberryPiImagerStart.png)
+
+> 確認 : Raspberry Pi Imager のメイン画面が表示されればインストール成功。
+
 
 #### 1.1.3 TeraTerm のインストール
 本節では、PC とマイコンをシリアル通信で接続し、データの送受信や確認をするために使用する TeraTerm のインストール手順を記載する。<br>
@@ -385,85 +488,6 @@ Visual Studio Code（以下、VS Code）は、プログラムの作成や編集�
 
 
 
-#### 1.1.7 Raspberry Pi Zero W の電源操作
-
-Raspberry Pi Zero W の電源を入れる方法と、安全に電源を切る方法を説明する。
-
-**電源の入れ方**
-
-1. OS を書き込んだ microSD カードを Raspberry Pi Zero W に挿入する。
-
-2. 必要な周辺機器を接続する。
-
-3. 配線が正しく接続されていることを確認する。
-
-4. USB ケーブルを接続する。
-
-5. Raspberry Pi Zero W の起動が完了するまで待つ。
-
-> 確認 : OS の起動が完了し、SSH 接続できれば起動成功。
-
-> 注意 : 電源を接続する前に、ジャンパワイヤなどの配線が正しく接続されていることを確認する。
-
-**安全な電源の切り方**
-
-Raspberry Pi Zero W の電源を切る際は、OS を正常に終了してから電源を取り外す。
-
-1. Raspberry Pi Zero W に SSH 接続する。
-
-2. 次のコマンドを実行する。
-
-```bash
-sudo shutdown -h now
-```
-
-3. OS の終了処理が完了するまで待つ。
-
-4. 終了したことを確認してから、USB ケーブルを取り外す。
-
-> 確認 : SSH 接続が切断され、OS の終了処理が完了していれば電源を取り外すことができる。
-
-> 注意 : OS の終了処理中に電源を取り外すと、microSD カード内のデータが破損するおそれがある。必ず終了処理が完了してから電源を取り外す。
-
-#### 1.1.8 SSH 接続の準備・接続
-
-SSH 接続を使用すると、開発 PC から Raspberry Pi Zero W にコマンドを入力し、プログラムのビルドや実行を行える。
-
-**起動とネットワークの確認**
-
-Raspberry Pi Zero W の電源を入れ、OS の起動が完了していることを確認する。電源操作は「1.1.7 Raspberry Pi Zero W の電源操作」を参照する。
-
-開発 PC のコマンドプロンプトで以下を実行し、Raspberry Pi Zero W に接続できることを確認する。
-
-```bash
-ping ホスト名.local
-```
-
-> 注意 : 開発 PC と Raspberry Pi Zero W で同じ Wi-Fi を使用する。
-
-**SSH 接続**
-
-1. 開発 PC で Tera Term を起動する。
-
-2. 「新しい接続」画面で「TCP/IP」を選択する。
-
-3. ホストに Raspberry Pi Zero W のホスト名または IP アドレスを入力する。
-
-4. サービスに「SSH」を選択する。
-
-5. TCP ポートに「22」を入力する。
-
-6. 「OK」を押下する。
-
-![tera_term設定画面](images/z1_TeraTermSetting.png) 
-
-7. SSH 認証画面で、Raspberry Pi Imager で設定したユーザー名とパスワードを入力する。
-
-![tera_termログイン画面](images/z1_TeraTermLogin.png) 
-
-> 確認 : Raspberry Pi Zero W のコマンド入力画面が表示されれば SSH 接続成功。
-
-> 注意 : SSH 接続には、Raspberry Pi Imager の初期設定で SSH を有効にしておく必要がある。
 
 
 #### 1.1.9 Raspberry Pi 側の開発ツールの準備
