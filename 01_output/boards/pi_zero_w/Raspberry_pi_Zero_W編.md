@@ -74,7 +74,7 @@ Raspberry Pi Zero W では、 Linux ベースの Raspberry Pi OS 上でプログ
 | 項目              | 説明                                                                 |
 | ----------------- | -------------------------------------------------------------------- |
 | Windows の基本操作 | アプリケーションの起動、ファイル操作、デバイスマネージャーの確認など |
-| コマンド操作      | Linux のターミナルでコマンドを入力する基本操作                        |
+| コマンド操作      | Raspberry Pi OSのターミナル(コマンドを入力して操作する画面)上でディレクトリの移動やファイル操作、プログラムのビルド・実行といった基本操作                        |
 | C 言語の基礎       | 変数、条件分岐、繰り返し、関数などの基本的な文法                     |
 | Python の基礎      | 変数、条件分岐、繰り返し、関数などの基本的な文法                     |
 
@@ -90,9 +90,9 @@ Raspberry Pi Zero W では、 Linux ベースの Raspberry Pi OS 上でプログ
 
 #### 事前準備
 
--   開発用 PC を用意する。
-- Raspberry Pi Zero W と必要な周辺機器を用意する。
-- Raspberry Pi Zero W を接続する Wi-Fi の SSID とパスワードを確認する。
+- 開発用 PC を用意する。
+- [0.2 必要な機材](https://github.com/hip-systrain/doc-Raspberry_Pi_Zero_W/blob/develop/01_output/boards/pi_zero_w/Raspberry_pi_Zero_W%E7%B7%A8.md#02-%E5%BF%85%E8%A6%81%E3%81%AA%E6%A9%9F%E6%9D%90) に記載された機材がすべて揃っていることを確認する。
+- Raspberry Pi Zero Wに接続するWiFiが 2.4GHz に対応していることを確認する。
 - PC にソフトウェアをインストールできる環境を用意する。
 
 #### シリアル通信の通信条件
