@@ -764,27 +764,14 @@ sudo reboot
 
 ### 3.1 新規プロジェクトの作成
 
-本節では、新規プロジェクトの作成手順を記載する。<br>プロジェクトの作成とは、開発 PC に作業フォルダを作成し、その中に[`Makefile`](#32-プロジェクトの構成フォルダファイルの役割)を用意するまでのことである。<br>
+本節では、新規プロジェクトの作成手順を記載する。<br>
+プロジェクト作成の手順として、開発 PC に作業フォルダを作成し、その中に[`Makefile`](#32-プロジェクトの構成フォルダファイルの役割)を作成するまでを記載する。<br>
 
 
-#### 開発 PC に作業フォルダを作成する<br>
-1. 開発 PC のエクスプローラーを開く。<br>
 
-2. 作業フォルダを作成する任意の場所に移動する。<br>
-![任意のエクスプローラー](../pi_zero_w/images/z2_exp.png)<br>
+#### 開発 PC に作業フォルダを作成<br>
+- 開発 PC のエクスプローラーで任意の場所に作業フォルダを作成する。<br>
 
-3. エクスプローラーのファイル一覧の空いている場所を右クリックし、タブを開く。<br>
-![タブ](../pi_zero_w/images/z2_new_folder_tab.png)<br>
-
-4. 新規作成を選択する。<br>
-![新規作成](../pi_zero_w/images/z2_new_create.png)<br>
-
-5. フォルダーを選択する。<br>
-![フォルダー](../pi_zero_w/images/z2_new_folder_create.png)<br>
-
-6. フォルダの名前を入力してフォルダを作成する。<br>
-※今回の手順では、例として `pi_zero_w` とする。<br>
-![pi_zero_wフォルダ](../pi_zero_w/images/z2_new_folder_name.png)<br>
 
 #### VS Code で作業フォルダを開く<br>
 
@@ -802,11 +789,11 @@ sudo reboot
 5. [フォルダーの選択]をクリックする。<br>
 ![](../pi_zero_w/images/z2_vscode_folder_open_click.png)<br>
 　
-   >　確認： VS Code のエクスプローラーに選択したフォルダが表示されれば成功。<br><br>
+   >確認： VS Code のエクスプローラーに選択したフォルダが表示されれば成功。<br><br>
    ![](../pi_zero_w/images/z2_vscode_pi_zero_w.png)
 <br>
 
-#### Makefile を作成する
+#### Makefile を作成
 
 1. VS Code のエクスプローラーで、作業フォルダ名の横にある[新しいファイル]をクリックする。<br>
 ![](../pi_zero_w/images//z2_vscode_file_create.png)<br>
@@ -814,7 +801,7 @@ sudo reboot
 2. ファイル名を `Makefile` で作成する。<br>※ファイル名は大文字の `M` で始め、拡張子は不要とする。<br>
 ![](../pi_zero_w/images/z2_vscode_create_makefile.png)<br>
 
-   >　確認： VS Code のエクスプローラーが次のようになっていれば成功。<br>
+   >確認： VS Code のエクスプローラーが次のようになっていれば成功。<br>
    ![](../pi_zero_w/images/z2_vscode_check_project.png)<br>
 
 <br>
@@ -824,7 +811,7 @@ sudo reboot
 本節では、プロジェクトの構成についてを記載する。<br>
 本プロジェクトでは、開発 PC で作成・編集した `Makefile` と`ソースファイル(.c)`を 1 つの作業フォルダにまとめる。<br>
 作業フォルダごと、または必要なファイルだけを Raspberry Pi Zero W に転送し、転送先の作業フォルダでビルドする。<br>
-生成された実行ファイルを起動し、Raspberry Pi Zero W に取り付けた IoT 学習 HAT を使って動作を確認する。
+ビルドにより生成された実行ファイルを起動し、Raspberry Pi Zero W に取り付けた IoT 学習 HAT を使って動作を確認する。
 
 | フォルダ | 備考 |
 | --- | --- |
@@ -855,49 +842,50 @@ sudo reboot
 ```mermaid
 flowchart TD
     subgraph prep["題材を実施する前の準備"]
-        connect["Raspberry Pi Zero W に接続する"]
-        folder["作業フォルダを用意する"]
-        makefile["Makefile を作成する"]
-        winscp["WinSCP で接続する"]
-        ssh["Tera Term で SSH 接続する"]
-        version["libgpiod のバージョンを確認する"]
+        guide["開発環境の準備"]
 
-        connect --> folder --> makefile --> winscp --> ssh --> version
+        folder["作業フォルダを用意する"]
+        makefile["Makefile を編集する"]
+        winscp["WinSCP で転送する"]
+
+
+        guide --> folder --> makefile --> winscp 
     end
 
     subgraph work["各題材の作業"]
         goal["① 作るもの"]
         wiring["② 配線"]
         program["③ プログラム"]
-        build["④ ビルドと書き込み"]
+        build["④ ビルドと書込み"]
         check["⑤ 動作確認"]
 
         goal --> wiring --> program --> build --> check
     end
 
-    version --> goal
+    winscp  --> goal
 
     classDef prepStep fill:#F2F7FC,stroke:#7498B8,color:#173650
     classDef workStep fill:#F1F8F5,stroke:#75A28E,color:#1B4337
-    class connect,folder,makefile,winscp,ssh,version prepStep
+    class guide,connect,folder,makefile,winscp,ssh,version prepStep
     class goal,wiring,program,build,check workStep
 ```
 
 ### 題材を実施する前の準備
 　各題材を実施する前に、次の準備を行っていることを前提とする。
 
-#### Raspberry Pi Zero W に接続する
-- Raspberry Pi Zero W の接続方法については、[1.1.7 Raspberry Pi Zero W の電源操作](#117-Raspberry-Pi-Zero-W-の電源操作)の**電源の入れ方**を参照する。<br>
+#### 開発環境の準備
+- [1. 開発環境構築](#1-開発環境構築)の手順に従い開発環境の準備を行う。<br>
 
 #### 作業フォルダを用意する
 
-- 開発 PC のエクスプローラーで、任意の保存先に作業フォルダを作成する。<br>
-題材では、例としてフォルダ名を `pi_zero_w`とする。 <br>
+- [3.1 新規プロジェクトの作成 - 開発 PC で作業フォルダを作成](#開発-pc-作業フォルダを作成)の手順に従って、作業フォルダを用意する。<br>
+※題材では、例としてフォルダ名を `pi_zero_w`とする。 <br>
 
-   ![開発 PC に作成した作業フォルダ](images/z2_new_folder_name.png)
 
-#### Makefileを作成する
-1. [3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)の **Makefile を作成する**を参照して、 `Makefile` を作成する。
+#### Makefileを編集する
+1. [3.1 新規プロジェクトの作成 - Makefile を作成](#makefile-を作成)の手順に従って、 `Makefile` を作成する。
+
+
 
 2. `Makefile` に次の内容を記述して保存する。
 
@@ -934,24 +922,25 @@ flowchart TD
 3. [転送プロトコル]で `SCP` を選択する。<br>
 ![](../pi_zero_w/images/z2_winscp_session.png)<br>
 
-4. [ホスト名]に、[1.1.1 Raspberry Pi Imager](#111-raspberry_pi-imager) で設定した `hostname` を設定する。<br>
+
+4. [ホスト名]に、[1. 開発環境構築 - Raspberry Pi OS の書き込み・初期設定](#raspberry-pi-os-の書き込み初期設定)で設定した `hostname` を入力する。<br>
 ![](../pi_zero_w/images/z2_winscp_hostname.png)<br>
 
 5. [ポート番号]に、標準のSSHポートである `22` を設定する。<br>
 ![](../pi_zero_w/images/z2_winscp_port.png)<br>
 
-6. [ユーザー名]に、[1.1.1 Raspberry Pi Imager](#111-raspberry_pi-imager) で設定した `username` を設定する。<br>※例として、 `pi` で設定する。<br>
+6. [ユーザー名]に、[1. 開発環境構築 - Raspberry Pi OS の書き込み・初期設定](#raspberry-pi-os-の書き込み初期設定) で設定した `username` を入力する。<br>※例として、 `pi` で設定する。<br>
 ![WinSCPのユーザー名](../pi_zero_w/images/z2_winscp_username.png)<br>
 
-8. [パスワード]に、[1.1.1 Raspberry Pi Imager](#111-raspberry_pi-imager) で設定したログインユーザーのパスワードを入力する。<br>
+8. [パスワード]に、[1. 開発環境構築 - Raspberry Pi OS の書き込み・初期設定](#raspberry-pi-os-の書き込み初期設定) で設定したログインユーザーのパスワードを入力する。<br>
 ![WinSCPのログイン時パスワード](../pi_zero_w/images/z2_winscp_login_passward.png)
 
 7. [ログイン]をクリックする。<br>
 ![WinSCPのログイン](../pi_zero_w/images/z2_winscp_login_click.png)
-    >　確認：  WinSCP のリモート側(右側)に Raspberry Pi Zero W のファイル一覧が表示されれば接続成功。<br>
+    >確認：  WinSCP のリモート側(右側)に Raspberry Pi Zero W のファイル一覧が表示されれば接続成功。<br>
     ![](../pi_zero_w/images/z2_check_winscp.png)<br>
 
-10. 開発 PC 側の作業フォルダを、Raspberry Pi Zero W 側のフォルダ・ファイル一覧の空いている場所にドラッグ & ドロップする。<br>
+10. 開発 PC 側の作業フォルダを、Raspberry Pi Zero W 側のフォルダ・ファイル一覧の空いている場所にドラッグ ＆ ドロップする。<br>
 ※題材のRaspberry Pi Zero W 側のパスは、`/home/pi` とする。( `pi` はユーザーフォルダを示す。)
 ![](../pi_zero_w/images/z2_winscp_forward_folder.png)<br>
 
@@ -960,29 +949,13 @@ flowchart TD
       ![](../pi_zero_w/images/z2_winscp_folder_forward_check.png)<br>
 
 
-#### Tera Term で SSH 接続する
-1. Tera Term を起動する。
-2. Tera Term で SSH 接続する方法については、[1.1.8 SSH 接続の準備・接続](#118-ssh-接続の準備接続)の**SSH 接続**を参照する。
-
-#### libgpiod のバージョンを確認する
-- Tera Term の **SSH 画面**で、IoT 学習 HAT の GPIO 操作に使うライブラリ `libgpiod` のバージョンを次のコマンドで確認する。
-
-   ```bash
-   pkg-config --modversion libgpiod
-   ```
-
-   > 確認: `2.2.1` など、`2.` で始まるバージョンが表示されれば成功。題材では `libgpiod` 2 系を使用する。<br>
-   ![Tera Term の SSH 画面に表示された libgpiod のバージョン](images/z2_teratrem_ver.png)
-
-   > 注意: `1.` で始まる場合やパッケージが見つからない場合は、[1.1.9 Raspberry Pi 側の開発ツールの準備](#119-rapderry-pi-側の開発ツールの準備)で開発パッケージの設定を確認する。
-
 <br><br>
 
 ### 4.1 題材 1: LED 点滅
 
 #### ① 作るもの
 
-Raspberry Pi Zero W でプログラムを実行すると、IoT 学習 HAT の赤 LED が 0.5 秒ずつ点灯と消灯を繰り返す。
+IoT 学習 HAT の赤 LED を 0.5 秒ごとに点滅するもの。
 
 #### ② 配線
 
@@ -1102,7 +1075,7 @@ IoT 学習 HAT に搭載されている赤 LED を使用する。赤 LED は GPI
 2. WinSCP の開発 PC 側で、`no1.c` を保存した `pi_zero_w` を開く。<br>
 ![alt text](images/z2_winscp_pc_pi_zero_w.png)
 
-3. `no1.c` を開発 PC 側から WinSCP の Raspberry Pi Zero W 側のファイル一覧にドラッグ＆ドロップする。<br>
+3. `no1.c` を開発 PC 側から WinSCP の Raspberry Pi Zero W 側のファイル一覧にドラッグ ＆ ドロップする。<br>
   ![alt text](images/z2_winscp_no1_drag_and_drop.png)
 
    > 確認: 次のように転送が完了していれば成功。
@@ -1157,11 +1130,11 @@ IoT 学習 HAT に搭載されている赤 LED を使用する。赤 LED は GPI
 
 #### ① 作るもの
 
-IoT 学習 HAT の白スイッチを押している間だけ赤 LED が点灯し、スイッチを離すと消灯する。
+IoT 学習 HAT の白スイッチを押している間だけ赤 LED を点灯するもの。
 
 #### ② 配線
 
-白スイッチは GPIO24 の入力、赤 LED は GPIO17 の出力を使う。どちらも IoT 学習 HAT の内部で接続されているため、取り付け済みの IoT 学習 HAT をそのまま使用する。
+白スイッチは GPIO24 の入力、赤 LED は GPIO17 の出力を使う。IoT 学習 HAT が取り付け済みの場合、この題材での追加配線は不要である。
 
 ![白スイッチから GPIO24 へ入力し、GPIO17 から赤 LED へ出力する接続図](images/z2_button_photo.png)
 
@@ -1280,7 +1253,7 @@ IoT 学習 HAT の白スイッチを押している間だけ赤 LED が点灯し
 
    ![開発 PC 側の作業フォルダの表示例](images/z2_winscp_pc_pi_zero_w.png)
 
-3. 開発 PC 側の `no2.c` を、Raspberry Pi Zero W 側のファイル一覧にドラッグ＆ドロップする。<br>
+3. 開発 PC 側の `no2.c` を、Raspberry Pi Zero W 側のファイル一覧にドラッグ ＆ ドロップする。<br>
 ![alt text](images/z2_winscp_no2_drag_and_drop.png)
 
    > 確認: 次のように転送が完了していれば成功。
@@ -1340,19 +1313,20 @@ IoT 学習 HAT の白スイッチを押している間だけ赤 LED が点灯し
 
 #### ① 作るもの
 
-IoT 学習 HAT の白スイッチを 1 回押すごとに、Raspberry Pi Zero W が押した回数を UART で送信する。開発 PC のシリアル受信画面には `Count:1`、`Count:2` の順に表示される。
+IoT 学習 HAT の白スイッチを押した回数を開発 PC に表示。
 
 #### ② 配線
 
-> 注意:
-> ジャンパワイヤを取り付けたり外したりする前に、必ず Raspberry Pi Zero W をシャットダウンする。シャットダウンが完了したら、Raspberry Pi Zero W の電源ケーブルと、CH340E を開発 PC につなぐ USB ケーブルを外してから作業する。
+- 白スイッチは GPIO24 の入力を使う。IoT 学習 HAT が取り付け済みの場合、この題材での追加配線は不要である。<br>
+    ![IoT 学習 HAT 題材3](images/z2_uart_photo.png)
 
-メス－メスのジャンパワイヤ 2 本を使い、Raspberry Pi Zero W と USB シリアル変換モジュール (`CH340E`) を下図のとおり接続する。白スイッチ は、IoT 学習 HAT 上で GPIO24 に接続済みである。
+- メス－メスのジャンパワイヤ 2 本を使い、Raspberry Pi Zero W と USB シリアル変換モジュールを [2.1.2 Raspberry Pi と CH340E の接続](#212-raspberry-pi-と-ch340e-の接続) に従って接続する。<br>
 
-![物理ピン 8 の TXD から CH340E の RXD へ、物理ピン 6 の GND から CH340E の GND へ接続する配線図](images/z2_uart_photo.png)
+    ![物理ピン 8 の TXD から CH340E の RXD へ、物理ピン 6 の GND から CH340E の GND へ接続する配線図](images/z2_no3_uart_photo.png)
 
-> **注意**  
-> 本研修で使用する CH340E の TXD は 5 V の信号を出力する。Raspberry Pi Zero W の GPIO は 3.3 V のため、CH340E の TXD と VCC は未接続にする。
+    > 注意:
+    > ジャンパワイヤを取り付けたり外したりする前に、必ず Raspberry Pi Zero W をシャットダウンする。<br>シャットダウンが完了したら、Raspberry Pi Zero W の電源ケーブルと、CH340E を開発 PC につなぐ USB ケーブルを外してから作業する。
+
 
 #### ③ プログラム
 
@@ -1505,7 +1479,7 @@ IoT 学習 HAT の白スイッチを 1 回押すごとに、Raspberry Pi Zero W 
 
    ![開発 PC 側の作業フォルダの表示例](images/z2_winscp_pc_pi_zero_w.png)
 
-3. 開発 PC 側の `no3.c` を、Raspberry Pi Zero W 側のファイル一覧にドラッグ＆ドロップする。<br>
+3. 開発 PC 側の `no3.c` を、Raspberry Pi Zero W 側のファイル一覧にドラッグ ＆ ドロップする。<br>
   ![alt text](images/z2_winscp_no3_drag_and_drop.png)
 
    > 確認: 次のように転送が完了していれば成功。
@@ -1579,7 +1553,7 @@ IoT 学習 HAT の白スイッチを 1 回押すごとに、Raspberry Pi Zero W 
 
 #### ① 作るもの
 
-Raspberry Pi Zero W が Linux の周期タイマ（`timerfd`）から 0.5 秒ごとに通知を受け取り、IoT 学習 HAT の赤 LED の点灯と消灯を切り替える。
+IoT 学習 HAT の赤 LED が一定の周期で点滅するもの。
 
 #### ② 配線
 
@@ -1587,8 +1561,6 @@ IoT 学習 HAT に搭載されている赤 LED を使用する。赤 LED は GPI
    ![IoT 学習 HAT の赤 LED と GPIO17（物理ピン 11）](images/z2_led_blink.png)
 
 #### ③ プログラム
-
-周期タイマを起動し、`read` でタイマの満了を待つ。通常は 0.5 秒ごとに満了が 1 回届き、そのたびに赤 LED が切り替わる。
 
 1. 開発 PC の VS Code で、作業フォルダ `pi_zero_w` を開く。
 2. VS Code の［新しいファイル］で、`pi_zero_w` の直下に `no4.c` を作成する。<br>
@@ -1712,7 +1684,7 @@ IoT 学習 HAT に搭載されている赤 LED を使用する。赤 LED は GPI
 
    ![開発 PC 側の作業フォルダの表示例](images/z2_winscp_pc_pi_zero_w.png)
 
-3. 開発 PC 側の `no4.c` を、Raspberry Pi Zero W 側のファイル一覧にドラッグ＆ドロップする。<br>
+3. 開発 PC 側の `no4.c` を、Raspberry Pi Zero W 側のファイル一覧にドラッグ ＆ ドロップする。<br>
 ![alt text](images/z2_winscp_no4_drag_and_drop.png)
 
    > 確認: 次のように転送が完了していれば成功。
