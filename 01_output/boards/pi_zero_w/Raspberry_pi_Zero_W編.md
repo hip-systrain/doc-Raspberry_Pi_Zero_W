@@ -134,8 +134,6 @@ Raspberry Pi Zero W でプログラムを実行するために、microSD カー�
 #### 事前準備
 
 - [1.1.1 Raspberry Pi Imager のインストール](#111-Raspberry-Pi-Imager-のインストール)が完了していること。
-- Raspberry Pi Zero W 用の microSD カードを用意すること。
-- 研修用 Wi-Fi の SSID とパスワードを講師から受け取っていること。
 
 #### 実施手順
 
@@ -295,8 +293,8 @@ SSH 接続を使用すると、開発 PC から Raspberry Pi Zero W にコマン
 
 #### 事前準備
 
-- [1.1.2 TeraTerm のインストール](#112-TeraTerm-のインストール)  の手順に沿って、TeraTerm のインストールが完了していること。
 - Raspberry Pi OS の書き込み・初期設定が完了していること。
+- [1.1.2 TeraTerm のインストール](#112-TeraTerm-のインストール)  の手順に沿って、TeraTerm のインストールが完了していること。
 
 #### 実施手順
 
@@ -345,8 +343,8 @@ Raspberry Pi Zero W で I2C 通信を行うために、I2C を有効化する。
 #### 事前準備
 
 - Raspberry Pi OS の書き込み・初期設定が完了していること。
-- [1.1.2 TeraTerm のインストール](#112-TeraTerm-のインストール)  の手順に沿って、TeraTerm のインストールが完了していること。
 - Raspberry Pi Zero W に SSH 接続できること。
+- [1.1.2 TeraTerm のインストール](#112-TeraTerm-のインストール)  の手順に沿って、TeraTerm のインストールが完了していること。
 
 #### 実施手順
 
