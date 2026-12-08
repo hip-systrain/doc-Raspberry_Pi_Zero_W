@@ -41,16 +41,13 @@ static struct gpiod_line_request *request_gpio(
     gpiod_line_settings_set_direction(settings, direction);
 
     if (direction == GPIOD_LINE_DIRECTION_OUTPUT) {
-        gpiod_line_settings_set_output_value(
-            settings, GPIOD_LINE_VALUE_INACTIVE);
+        gpiod_line_settings_set_output_value(settings, GPIOD_LINE_VALUE_INACTIVE);
     } else {
-        gpiod_line_settings_set_bias(
-            settings, GPIOD_LINE_BIAS_PULL_DOWN);
+        gpiod_line_settings_set_bias(settings, GPIOD_LINE_BIAS_PULL_DOWN);
     }
 
     line_config = gpiod_line_config_new();
-    gpiod_line_config_add_line_settings(
-        line_config, &offset, 1, settings);
+    gpiod_line_config_add_line_settings(line_config, &offset, 1, settings);
 
     request = gpiod_chip_request_lines(chip, NULL, line_config);
 
@@ -80,17 +77,14 @@ static void *led_thread(void *arg)
             break;
         }
 
-        gpiod_line_request_set_value(
-            request, LED_GPIO, GPIOD_LINE_VALUE_ACTIVE);
-        sleep(1);
+        gpiod_line_request_set_value(request, LED_GPIO, GPIOD_LINE_VALUE_ACTIVE);
+        sleep_ms(1 * 1000);
 
-        gpiod_line_request_set_value(
-            request, LED_GPIO, GPIOD_LINE_VALUE_INACTIVE);
-        sleep(1);
+        gpiod_line_request_set_value(request, LED_GPIO, GPIOD_LINE_VALUE_INACTIVE);
+        sleep_ms(1 * 1000);
     }
 
-    gpiod_line_request_set_value(
-        request, LED_GPIO, GPIOD_LINE_VALUE_INACTIVE);
+    gpiod_line_request_set_value(request, LED_GPIO, GPIOD_LINE_VALUE_INACTIVE);
 
     gpiod_line_request_release(request);
     gpiod_chip_close(chip);
@@ -154,7 +148,7 @@ int main(void)
     pthread_create(&switch_id, NULL, switch_thread, &data);
 
     printf("30秒間、並行処理を実行します。\n");
-    sleep(30);
+    sleep_ms(30 * 1000);
 
     /* スレッドに終了を通知する */
     pthread_mutex_lock(&data.mutex);
