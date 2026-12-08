@@ -2227,13 +2227,12 @@ void* thread_func(void* arg)
 int main(void)
 {
     pthread_t thread;
-    int result;
 
     /* スレッドを作成する */
-    result = pthread_create(&thread, NULL, thread_func, NULL);
+    pthread_create(&thread, NULL, thread_func, NULL);
 
     /* スレッドの終了を待つ */
-    result = pthread_join(thread, NULL);
+    pthread_join(thread, NULL);
 
     printf("メインスレッドの処理を終了します。\n");
 

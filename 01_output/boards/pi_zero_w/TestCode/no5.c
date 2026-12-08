@@ -1,0 +1,305 @@
+#include stdio.h
+#include pthread.h
+#include unistd.h
+#include time.h
+#include string.h
+#include gpiod.h
+
+ GPIO番号の定義 
+#define LED_GPIO       17U
+#define SWITCH_GPIO    24U
+
+ スレッド間で共有する情報を管理する構造体 
+typedef struct {
+    pthread_mutex_t mutex;   共有データへの同時アクセスを防ぐmutex 
+    int stop_flag;           スレッドの終了を通知するフラグ 
+} thread_data_t;
+
+
+  関数名：sleep_ms
+  概要  ：指定された時間だけ処理を待機させる。
+  引数  ：milliseconds - 待機時間（ミリ秒）
+  戻り値：なし
+ 
+static void sleep_ms(unsigned int milliseconds)
+{
+    struct timespec ts;
+
+     ミリ秒を秒とナノ秒に変換する 
+    ts.tv_sec = milliseconds  1000;
+    ts.tv_nsec = (long)(milliseconds % 1000)  1000000L;
+
+     指定した時間だけ処理を待機させる 
+    nanosleep(&ts, NULL);
+}
+
+
+  関数名：request_gpio
+  概要  ：指定されたGPIOを入力または出力として要求する。
+  引数  ：chip      - GPIOチップ
+          offset    - GPIO番号
+          direction - 入力または出力の方向
+  戻り値：GPIO要求情報へのポインタ
+          失敗した場合はNULL
+ 
+static struct gpiod_line_request request_gpio(
+    struct gpiod_chip chip,
+    unsigned int offset,
+    enum gpiod_line_direction direction)
+{
+     GPIOの設定を管理する変数 
+    struct gpiod_line_settings settings = NULL;
+
+     GPIOの設定をまとめる変数 
+    struct gpiod_line_config line_config = NULL;
+
+     GPIOの要求結果を格納する変数 
+    struct gpiod_line_request request = NULL;
+
+     GPIOの設定を作成する 
+    settings = gpiod_line_settings_new();
+
+     GPIOの入出力方向を設定する 
+    gpiod_line_settings_set_direction(settings, direction);
+
+     GPIOを出力として使用する場合 
+    if (direction == GPIOD_LINE_DIRECTION_OUTPUT) {
+
+         初期状態をLOW（消灯）に設定する 
+        gpiod_line_settings_set_output_value(settings, GPIOD_LINE_VALUE_INACTIVE);
+    } else {
+
+         GPIOを入力として使用する場合 
+         内部プルダウン抵抗を有効にする 
+        gpiod_line_settings_set_bias(settings, GPIOD_LINE_BIAS_PULL_DOWN);
+    }
+
+     GPIOの設定をまとめるための領域を作成する 
+    line_config = gpiod_line_config_new();
+
+     指定したGPIO番号に設定を適用する 
+    gpiod_line_config_add_line_settings(line_config, &offset, 1, settings);
+
+     GPIOチップに対してGPIOの使用を要求する 
+    request = gpiod_chip_request_lines(chip, NULL, line_config);
+
+     cleanup
+     使用が終わった設定情報を解放する 
+    gpiod_line_config_free(line_config);
+    gpiod_line_settings_free(settings);
+
+     GPIOの要求結果を呼び出し元に返す 
+    return request;
+}
+
+
+  関数名：is_stopping
+  概要  ：スレッドの終了要求が出ているか確認する。
+  引数  ：data - スレッド間で共有する情報
+  戻り値：1 - 終了要求あり
+          0 - 終了要求なし
+ 
+static int is_stopping(thread_data_t data)
+{
+    int stop;
+
+     stop_flagを安全に読み取るためmutexをロックする 
+    pthread_mutex_lock(&data-mutex);
+
+     終了フラグの値を取得する 
+    stop = data-stop_flag;
+
+     読み取りが終わったためmutexを解除する 
+    pthread_mutex_unlock(&data-mutex);
+
+    return stop;
+}
+
+
+  関数名：led_thread
+  概要  ：LEDの点灯・消灯を繰り返すスレッド。
+  引数  ：arg - スレッド間で共有する情報
+  戻り値：NULL
+ 
+static void led_thread(void arg)
+{
+     メインスレッドから渡された共有情報を取得する 
+    thread_data_t data = arg;
+
+     GPIOチップとLEDの要求情報 
+    struct gpiod_chip chip = NULL;
+    struct gpiod_line_request request = NULL;
+
+     GPIOチップを開く 
+    chip = gpiod_chip_open(devgpiochip0);
+
+     LED用GPIOを出力として要求する 
+    request = request_gpio(chip, LED_GPIO, GPIOD_LINE_DIRECTION_OUTPUT);
+
+     終了要求が出るまでLEDの点灯・消灯を繰り返す 
+    while (!is_stopping(data)) {
+
+         LEDを点灯する（HIGH） 
+        gpiod_line_request_set_value(request, LED_GPIO, GPIOD_LINE_VALUE_ACTIVE);
+
+         1秒間待機する 
+        sleep(1);
+
+         LEDを消灯する（LOW） 
+        gpiod_line_request_set_value(request, LED_GPIO, GPIOD_LINE_VALUE_INACTIVE);
+
+         1秒間待機する 
+        sleep(1);
+    }
+
+     スレッド終了時にLEDが点灯したままにならないよう消灯する 
+    gpiod_line_request_set_value(request, LED_GPIO, GPIOD_LINE_VALUE_INACTIVE);
+
+     LED用GPIOの使用を終了する 
+    gpiod_line_request_release(request);
+
+     GPIOチップを閉じる 
+    gpiod_chip_close(chip);
+
+    return NULL;
+}
+
+
+  関数名：switch_thread
+  概要  ：スイッチの入力状態を監視するスレッド。
+  引数  ：arg - スレッド間で共有する情報
+  戻り値：NULL
+ 
+static void switch_thread(void arg)
+{
+     メインスレッドから渡された共有情報を取得する 
+    thread_data_t data = arg;
+
+     GPIOチップとスイッチの要求情報 
+    struct gpiod_chip chip = NULL;
+    struct gpiod_line_request request = NULL;
+
+     スイッチの現在の入力値 
+    enum gpiod_line_value value;
+
+     直前のスイッチ状態（0：未押下、1：押下中） 
+    int previous_pressed = 0;
+
+     GPIOチップを開く 
+    chip = gpiod_chip_open(devgpiochip0);
+
+     スイッチ用GPIOを入力として要求する 
+    request = request_gpio(chip, SWITCH_GPIO, GPIOD_LINE_DIRECTION_INPUT);
+
+     終了要求が出るまでスイッチの入力を監視する 
+    while (!is_stopping(data)) {
+
+         スイッチの現在の入力状態を取得する 
+        value = gpiod_line_request_get_value(request, SWITCH_GPIO);
+
+         スイッチが押されている場合 
+        if (value == GPIOD_LINE_VALUE_ACTIVE) {
+        
+             前回は押されていなかった場合 
+            if (!previous_pressed) {
+                printf(スイッチが押されました。n);
+                fflush(stdout);
+            
+                 押下状態を記録する 
+                previous_pressed = 1;
+            }
+        
+        } else {
+        
+             スイッチが離されたため未押下状態に戻す 
+            previous_pressed = 0;
+        }
+
+         100ミリ秒待機してから次の入力確認を行う 
+        sleep_ms(100);
+    }
+
+     スイッチ用GPIOの使用を終了する 
+    gpiod_line_request_release(request);
+
+     GPIOチップを閉じる 
+    gpiod_chip_close(chip);
+
+    return NULL;
+}
+
+
+  関数名：main
+  概要  ：スレッドを作成し、終了処理を行う。
+ 
+int main(void)
+{
+     各スレッドを識別するためのID 
+    pthread_t led_id;
+    pthread_t switch_id;
+
+     スレッド間で共有する情報を初期化する 
+    thread_data_t data = {
+        .mutex = PTHREAD_MUTEX_INITIALIZER,
+        .stop_flag = 0
+    };
+
+    int ret;
+
+     LED制御用スレッドを作成する 
+    ret = pthread_create(&led_id, NULL, led_thread, &data);
+    if (ret != 0) {
+        fprintf(stderr, led_thread の作成に失敗しました %sn, strerror(ret));
+        pthread_mutex_destroy(&data.mutex);
+        return 1;
+    }
+
+     スイッチ入力用スレッドを作成する 
+    ret = pthread_create(&switch_id, NULL, switch_thread, &data);
+    if (ret != 0) {
+        fprintf(stderr, switch_thread の作成に失敗しました %sn, strerror(ret));
+        pthread_mutex_lock(&data.mutex);
+        data.stop_flag = 1;
+        pthread_mutex_unlock(&data.mutex);
+        pthread_join(led_id, NULL);
+        pthread_mutex_destroy(&data.mutex);
+        return 1;
+    }
+
+     2つのスレッドによる並行処理を30秒間実行する 
+    printf(30秒間、並行処理を実行します。n);
+    sleep(30);
+
+    
+      30秒経過したため、各スレッドに終了を通知する。
+      stop_flagは複数スレッドから参照されるため、
+      mutexを使用して安全に変更する。
+     
+
+     終了フラグを変更するためmutexをロックする 
+    pthread_mutex_lock(&data.mutex);
+
+     各スレッドに終了を通知する 
+    data.stop_flag = 1;
+
+     終了フラグの変更が終わったためmutexを解除する 
+    pthread_mutex_unlock(&data.mutex);
+
+    
+      pthread_join()で各スレッドの終了を待つ。
+      スレッドが終了する前に共有データを破棄しないようにする。
+     
+
+     LED制御用スレッドの終了を待つ 
+    pthread_join(led_id, NULL);
+
+     スイッチ入力用スレッドの終了を待つ 
+    pthread_join(switch_id, NULL);
+
+     共有データの保護に使用したmutexを破棄する 
+    pthread_mutex_destroy(&data.mutex);
+
+    printf(プログラムを終了します。n);
+
+    return 0;
+}
