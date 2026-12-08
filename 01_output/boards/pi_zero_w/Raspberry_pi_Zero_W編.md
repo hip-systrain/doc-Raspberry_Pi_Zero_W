@@ -688,6 +688,8 @@ pkg-config --modversion libgpiod
 
 ![Raspberry Pi Zero WとCH340Eの接続図](images/RPI_Zero_W_GPIO(1).png)
 
+> 注意 : IoT 学習 HAT を取り付けても、ピン番号と配置は変わりません。図と同じ番号のピンを使用してください。
+
 3. CH340E USB シリアル変換モジュールを USB ケーブルで開発 PC に接続する。
 
 4. Raspberry Pi Zero W の電源を ON にする。
