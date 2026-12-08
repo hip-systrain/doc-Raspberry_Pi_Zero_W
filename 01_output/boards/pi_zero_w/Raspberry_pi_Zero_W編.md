@@ -1814,6 +1814,10 @@ IDE に搭載されたデバッガを使用できない環境でも利用でき�
 
 GDB を使用するために、Raspberry Pi Zero W への SSH 接続と、デバッグ対象プログラムのビルドを行う。
 
+なお、GDB によるデバッグには専用の配線は必要ない。SSH 接続にはネットワークを使用する。
+
+![デバッガの接続](images/z3_GDB接続図.png)
+
 #### SSH 接続
 
 開発 PC から SSH を使用して Raspberry Pi Zero W に接続する。
@@ -1840,6 +1844,8 @@ Tera Term で SSH 接続する方法については、[1 開発環境構築](#1-
    sudo apt update
    sudo apt install gdb
    ```
+
+   > 確認 : 再度 `gdb --version`を行い、GDB のバージョン情報が表示されれば成功。
 
 #### デバッグ対象のディレクトリへ移動
 
