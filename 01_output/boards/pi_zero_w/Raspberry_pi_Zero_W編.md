@@ -127,17 +127,17 @@ IoT 学習 HAT のピン割り当ては次の通りである。
 
 OS の書き込みや初期設定、開発に使用するツール・ドライバの準備、I2C などの各種設定を行う。
 
-##### Raspberry Pi OS の書き込み・初期設定
+### Raspberry Pi OS の書き込み・初期設定
 
 Raspberry Pi Zero W でプログラムを実行するために、microSD カードへ Raspberry Pi OS を書き込み、初期設定を行う。
 
-###### 事前準備
+#### 事前準備
 
 - [1.1.1 Raspberry Pi Imager のインストール](#111-Raspberry-Pi-Imager-のインストール)が完了していること。
 - Raspberry Pi Zero W 用の microSD カードを用意すること。
 - 研修用 Wi-Fi の SSID とパスワードを講師から受け取っていること。
 
-###### 実施手順
+#### 実施手順
 
 1. Raspberry Pi Zero W の microSD カードを PC に挿入する。
 
@@ -248,16 +248,16 @@ Raspberry Pi Zero W でプログラムを実行するために、microSD カー�
 
 24. microSD カードを抜く。
 
-##### Raspberry Pi Zero W の電源操作
+### Raspberry Pi Zero W の電源操作
 
 Raspberry Pi Zero W を使用するために、電源の入れ方と安全に電源を切る方法を説明する。
 
-###### 事前準備
+#### 事前準備
 
 - Raspberry Pi OS の書き込み・初期設定が完了していること。
 - [1.1.2 TeraTerm のインストール](#112-TeraTerm-のインストール) の手順に沿って、TeraTerm のインストールが完了していること。
 
-###### 実施手順
+#### 実施手順
 
 **電源の入れ方**
 
@@ -289,16 +289,16 @@ sudo shutdown -h now
 
 > 注意 : OS の終了処理中に電源を取り外すと、microSD カード内のデータが破損するおそれがある。必ず終了処理が完了してから電源を取り外す。
 
-##### SSH 接続の準備・接続
+### SSH 接続の準備・接続
 
 SSH 接続を使用すると、開発 PC から Raspberry Pi Zero W にコマンドを入力し、プログラムのビルドや実行を行うことができる。
 
-###### 事前準備
+#### 事前準備
 
 - [1.1.2 TeraTerm のインストール](#112-TeraTerm-のインストール)  の手順に沿って、TeraTerm のインストールが完了していること。
 - Raspberry Pi OS の書き込み・初期設定が完了していること。
 
-###### 実施手順
+#### 実施手順
 
 **起動とネットワークの確認**
 
@@ -336,19 +336,19 @@ ping ホスト名.local
 
 > 注意 : SSH 接続には、Raspberry Pi Imager の初期設定で SSH を有効にしておく必要がある。
 
-##### I2C の設定
+### I2C の設定
 
 I2C は、センサーなどの周辺機器と通信するためのインターフェースである。
 
 Raspberry Pi Zero W で I2C 通信を行うために、I2C を有効化する。
 
-###### 事前準備
+#### 事前準備
 
 - Raspberry Pi OS の書き込み・初期設定が完了していること。
 - [1.1.2 TeraTerm のインストール](#112-TeraTerm-のインストール)  の手順に沿って、TeraTerm のインストールが完了していること。
 - Raspberry Pi Zero W に SSH 接続できること。
 
-###### 実施手順
+#### 実施手順
 
 **I2C の有効化**
 
