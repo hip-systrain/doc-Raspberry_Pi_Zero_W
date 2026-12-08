@@ -674,15 +674,17 @@ pkg-config --modversion libgpiod
 
 2. CH340E USB シリアル変換モジュールと Raspberry Pi Zero W の GPIO ピンをジャンパーワイヤーで接続する。
 
-| CH340E側 | Raspberry Pi Zero W側 | 物理ピン番号 | 接続状態 |
-| -------- | --------------------- | ------------ | -------- |
-| RXD      | GPIO14（TXD）         | 8            | 接続   |
-| GND      | GND                   | 6            | 接続     |
-| TXD      | GPIO15（RXD）         | 10           | 非接続     |
+各ピンの接続状態と接続先を下記に示す。
+
+| Raspberry Pi Zero W 側     | CH340E 側 | 接続状態 |
+| ---------------------     | -------- | -------- |
+| GPIO14 TXD (8番ピン)        | RXD      | 接続   |
+| GND (6番ピン)              | GND      | 接続     |
+| GPIO15 RXD (10番ピン)      | TXD      | 非接続     |
 
 > 注意 : CH340E の信号は 5 V、Raspberry Pi Zero W は 3.3 Vである。CH340E の TXD を Raspberry Pi Zero W につなぐと、Raspberry Pi Zero W が壊れるおそれがあるため接続しない。
 
-![Raspberry Pi Zero WとCH340Eの接続図](images/z1_SerialConnection.png)
+![Raspberry Pi Zero WとCH340Eの接続図](images/RPI_Zero_W_GPIO(1).png)
 
 3. CH340E USB シリアル変換モジュールを USB ケーブルで開発 PC に接続する。
 
@@ -710,14 +712,14 @@ Raspberry Pi Zero W とシリアル通信を行うため、TeraTerm の通信設
 
 2. 下記の通信設定を行う。
 
-| 設定項目       | 設定値                             |
-| -------------- | ---------------------------------- |
-| ポート         | CH340E に割り当てられた COM ポート |
-| スピード       | 115200                             |
-| データ         | 8 bit                              |
-| パリティ       | none                               |
-| ストップビット | 1 bit                              |
-| フロー制御     | none                               |
+| 設定項目       | 設定値                             | 説明                                              |
+| -------------- | ---------------------------------- | --------------------------------------------------|
+| ポート         | CH340E に割り当てられた COM ポート | データの出入り口や機器の接続口を表す|
+| スピード       | 115200                             | 1秒間に送信するビット数を表す                     |
+| データ         | 8 bit                              | 1回のデータ送信で使用するデータビット数を表す     |
+| パリティ       | none                               | パリティビットによる誤り検出を行わない設定        |
+| ストップビット | 1 bit                              | 1回のデータ送信の終了を示すビット数を表す         |
+| フロー制御     | none                               |送受信のタイミングを制御する仕組みを使用しない設定|
 
 ![TeraTermシリアルポート設定画面](images/z1_TeraTermSerialSetting.png)
 
