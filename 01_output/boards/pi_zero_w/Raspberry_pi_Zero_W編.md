@@ -267,7 +267,7 @@ Raspberry Pi Zero W を使用するために、電源の入れ方と安全に電
 
 > 確認 : Raspberry Pi Zero W 本体の緑色 LED が点灯していれば、電源が供給されている。起動完了後、SSH 接続できれば起動成功。
 
-**安全な電源の切り方**
+**電源の切り方**
 
 Raspberry Pi Zero W の電源を切る際は、OS を正常に終了してから電源を取り外す。
 
@@ -347,8 +347,6 @@ Raspberry Pi Zero W で I2C 通信を行うために、I2C を有効化する。
 - [1.1.2 TeraTerm のインストール](#112-TeraTerm-のインストール)  の手順に沿って、TeraTerm のインストールが完了していること。
 
 #### 実施手順
-
-**I2C の有効化**
 
 1. Tera Term を起動する。
 
