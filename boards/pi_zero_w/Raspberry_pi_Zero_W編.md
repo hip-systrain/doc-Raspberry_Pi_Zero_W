@@ -775,13 +775,13 @@ sudo reboot
 この節では、新規プロジェクトの作成手順を記載する。<br>
 プロジェクト作成の手順として、開発 PC に作業フォルダを作成し、その中に[`Makefile`](#32-プロジェクトの構成フォルダファイルの役割)を作成するまでを記載する。<br>
 
+<br>
+
+**開発 PC に作業フォルダを作成**<br>
+- 開発 PC のエクスプローラーで任意の場所に作業フォルダを作成する。<br><br>
 
 
-#### 3.1.1 開発 PC に作業フォルダを作成<br>
-- 開発 PC のエクスプローラーで任意の場所に作業フォルダを作成する。<br>
-
-
-#### 3.1.2 VS Code で作業フォルダを開く<br>
+**VS Code で作業フォルダを開く**<br>
 
 1. 開発 PC で VS Code を起動する。<br>
 
@@ -799,9 +799,10 @@ sudo reboot
 　
    >確認： VS Code のエクスプローラーに選択したフォルダが表示されれば成功。<br><br>
    ![](../pi_zero_w/images/z2_vscode_pi_zero_w.png)
+
 <br>
 
-#### 3.3.3 Makefile を作成
+**Makefile を作成**
 
 1. VS Code のエクスプローラーで、作業フォルダ名の横にある[新しいファイル]をクリックする。<br>
 ![](../pi_zero_w/images//z2_vscode_file_create.png)<br>
@@ -850,11 +851,11 @@ sudo reboot
 ```mermaid
 flowchart TD
     subgraph prep["題材を実施する前の準備"]
-        guide["開発環境の準備"]
+        guide["① 開発環境の準備"]
 
-        folder["作業フォルダを用意する"]
-        makefile["Makefile を編集する"]
-        winscp["WinSCP で転送する"]
+        folder["② 作業フォルダを用意する"]
+        makefile["③ Makefile を編集する"]
+        winscp["④ WinSCP で転送する"]
 
 
         guide --> folder --> makefile --> winscp 
