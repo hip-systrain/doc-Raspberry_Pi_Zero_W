@@ -744,7 +744,7 @@ Raspberry Pi Zero W とシリアル通信を行うため、TeraTerm の通信設
 
 1. TeraTerm を起動する。
 
-2. まずは Raspberry Pi Zero W と SSH 接続する。
+2. Raspberry Pi Zero W と SSH 接続する。
 
 3. 「ファイル」->「新しい接続」画面で「シリアル」を選択する。
 
