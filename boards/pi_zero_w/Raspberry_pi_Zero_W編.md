@@ -7,7 +7,7 @@
 | IDE・ツール | TeraTerm 5.7.1 / Raspberry Pi Imager v2.0.12 / <br>OpenSSH_10 / GCC 14.2.0 / <br>GNU Make 4.4.1 / GDB 16.2 / <br>WinSCP-6.5.5 / Visual Studio Code v1.148.0 |
 | SDK・ライブラリ | libgpiod 2.2.1 |
 | 開発PCのOS | Windows 11 26H2 |
-| 最終検証日 | 2026/12/4 |
+| 最終検証日 | 2026/12/7 |
 
 ## 改版履歴
 
@@ -28,30 +28,20 @@
 | 0.13 | (2026/12/3) | 谷口 亮太郎 | 第0章/第1章/第2章/第6章/第9章記載修正 |
 | 0.14 | (2026/12/3) | 熊谷 琉希 | 第3章/第4章記載修正 |
 | 0.15 | (2026/12/3) | 長島　翔 | 第10章記載修正 |
+| 0.16 | (2026/12/7) | 谷口 亮太郎 | 第0章/第1記載修正 |
+| 0.17 | (2026/12/8) | 熊谷 琉希 | 第3章/第4章記載修正 |
+| 0.18 | (2026/12/8) | 長島 翔 | 第10章記載修正 |
 
 ---
 
 ## 0. 概要
 
-本手順書では、Raspberry Pi Zero W を使用した開発環境の構築から、プログラムの作成・ビルド・実行、デバッグまでの手順を説明する。
-
-Raspberry Pi Zero W では、 Linux ベースの Raspberry Pi OS 上でプログラムを実行する。PC から SSH やシリアル通信を利用して操作し、 GPIO などの機能を使用した開発を行う。
+本手順書では、Raspberry Pi Zero W を用いた組み込み開発の手順について記載する。
 
 ### 0.1 この手順書でできること
-
-本手順書は、Raspberry Pi Zero W を使用した基本的なプログラム開発を習得することを目的とする。
-
-具体的には、次の内容を学習する。
-
-- Raspberry Pi OS の導入と開発環境の構築
-- PC から Raspberry Pi Zero W への SSH 接続
-- シリアルターミナルを使用した通信と出力の確認
-- プロジェクトの作成
-- C 言語・ Python によるプログラムの作成、ビルド、実行
-- GPIO を使用した LED やスイッチの制御
-- UART を使用したシリアル通信
-- GDB を使用したプログラムのデバッグ
-- pthread を使用したマルチスレッド処理
+本手順書は、 Raspberry Pi Zero W を用いた開発を行う研修生向けに作成しており、次ができることを目的としている。<br>
+- Raspberry Pi Zero W の接続方法とプロジェクト作成
+- Raspberry Pi Zero W を用いたプログラムの動作の確認
 
 ### 0.2 必要な機材
 
@@ -74,9 +64,15 @@ Raspberry Pi Zero W では、 Linux ベースの Raspberry Pi OS 上でプログ
 | 項目              | 説明                                                                 |
 | ----------------- | -------------------------------------------------------------------- |
 | Windows の基本操作 | アプリケーションの起動、ファイル操作、デバイスマネージャーの確認など |
-| コマンド操作      | Linux のターミナルでコマンドを入力する基本操作                        |
+| コマンド操作      | Raspberry Pi OSのターミナル(コマンドを入力して操作する画面)上でディレクトリの移動やファイル操作、プログラムのビルド・実行といった基本操作                        |
 | C 言語の基礎       | 変数、条件分岐、繰り返し、関数などの基本的な文法                     |
 | Python の基礎      | 変数、条件分岐、繰り返し、関数などの基本的な文法                     |
+
+#### 事前準備
+
+- 開発用 PC を用意する。
+- [0.2 必要な機材](https://github.com/hip-systrain/doc-Raspberry_Pi_Zero_W/blob/develop/01_output/boards/pi_zero_w/Raspberry_pi_Zero_W%E7%B7%A8.md#02-%E5%BF%85%E8%A6%81%E3%81%AA%E6%A9%9F%E6%9D%90) に記載された機材がすべて揃っていることを確認する。
+- Raspberry Pi Zero Wに接続するWiFiが 2.4GHz に対応していることを確認する。
 
 #### 用語の説明
 
@@ -87,39 +83,6 @@ Raspberry Pi Zero W では、 Linux ベースの Raspberry Pi OS 上でプログ
 | SSH             | ネットワークを経由して、別のコンピュータに接続し、コマンド操作を行うための通信方式 |
 | GPIO            | LED やスイッチなどの外部機器と信号の入出力を行うための端子                          |
 | UART            | 送信線と受信線を使用して、データを1ビットずつ順番に送受信するシリアル通信方式      |
-
-#### 事前準備
-
--   開発用 PC を用意する。
-- Raspberry Pi Zero W と必要な周辺機器を用意する。
-- Raspberry Pi Zero W を接続する Wi-Fi の SSID とパスワードを確認する。
-- PC にソフトウェアをインストールできる環境を用意する。
-
-#### シリアル通信の通信条件
-
-本手順書の UART によるシリアル通信の通信条件は次の通りである。
-
-| 通信条件       | 設定値     | 説明                                               |
-| -------------- | ---------- | -------------------------------------------------- |
-| ボーレート     | 115200 bps | 1秒間に送信するビット数を表す                      |
-| データ長       | 8 bit      | 1回のデータ送信で使用するデータビット数を表す      |
-| パリティ       | None       | パリティビットによる誤り検出を行わない設定         |
-| ストップビット | 1 bit      | 1回のデータ送信の終了を示すビット数を表す          |
-| フロー制御     | None       | 送受信のタイミングを制御する仕組みを使用しない設定 |
-
-#### IoT 学習 HAT のピン割り当て
-
-IoT 学習 HAT のピン割り当ては次の通りである。
-
-| 部品       | GPIO(ピン番号)    |
-| ---------- | ----------------- |
-| 赤 LED      | GPIO17 (11番ピン) |
-| 黄 LED      | GPIO27 (13番ピン) |
-| 緑 LED      | GPIO22 (15番ピン) |
-| 白スイッチ | GPIO24 (18番ピン) |
-| 黒スイッチ | GPIO21 (40番ピン) |
-| ブザー     | GPIO23 (16番ピン) |
-| LCD        | GPIO26 (37番ピン) |
 
 ## 1. 開発環境構築
 
@@ -133,7 +96,7 @@ Raspberry Pi Zero W でプログラムを実行するために、microSD カー�
 
 ###### 事前準備
 
-- [[1.1.1 Raspberry Pi Imager のインストール]] が完了していること。
+- [1.1.1 Raspberry Pi Imager のインストール](#111-Raspberry-Pi-Imager-のインストール)が完了していること。
 - Raspberry Pi Zero W 用の microSD カードを用意すること。
 - 研修用 Wi-Fi の SSID とパスワードを講師から受け取っていること。
 
@@ -255,7 +218,7 @@ Raspberry Pi Zero W を使用するために、電源の入れ方と安全に電
 ###### 事前準備
 
 - Raspberry Pi OS の書き込み・初期設定が完了していること。
-- [[1.1.3 TeraTerm のインストール]] の手順に沿って、TeraTerm のインストールが完了していること。
+- [1.1.2 TeraTerm のインストール](#112-TeraTerm-のインストール) の手順に沿って、TeraTerm のインストールが完了していること。
 
 ###### 実施手順
 
@@ -295,7 +258,7 @@ SSH 接続を使用すると、開発 PC から Raspberry Pi Zero W にコマン
 
 ###### 事前準備
 
-- [[1.1.3 TeraTerm のインストール]] の手順に沿って、TeraTerm のインストールが完了していること。
+- [1.1.2 TeraTerm のインストール](#112-TeraTerm-のインストール)  の手順に沿って、TeraTerm のインストールが完了していること。
 - Raspberry Pi OS の書き込み・初期設定が完了していること。
 
 ###### 実施手順
@@ -345,7 +308,7 @@ Raspberry Pi Zero W で I2C 通信を行うために、I2C を有効化する。
 ###### 事前準備
 
 - Raspberry Pi OS の書き込み・初期設定が完了していること。
-- Tera Term がインストールされていること。
+- [1.1.2 TeraTerm のインストール](#112-TeraTerm-のインストール)  の手順に沿って、TeraTerm のインストールが完了していること。
 - Raspberry Pi Zero W に SSH 接続できること。
 
 ###### 実施手順
@@ -698,6 +661,8 @@ sudo i2cdetect -y 1
 
 #### 2.1.1 使用するツール
 
+使用するツールを下記に示す。
+
 | ツール                            | 用途                                     |
 | --------------------------------- | ---------------------------------------- |
 | TeraTerm                          | シリアル通信によるコマンド入力・出力確認 |
@@ -711,15 +676,19 @@ sudo i2cdetect -y 1
 
 2. CH340E USB シリアル変換モジュールと Raspberry Pi Zero W の GPIO ピンをジャンパーワイヤーで接続する。
 
-| CH340E側 | Raspberry Pi Zero W側 | 物理ピン番号 | 接続状態 |
-| -------- | --------------------- | ------------ | -------- |
-| RXD      | GPIO14（TXD）         | 8            | 接続   |
-| GND      | GND                   | 6            | 接続     |
-| TXD      | GPIO15（RXD）         | 10           | 非接続     |
+ピンの接続状態と接続先を下記に示す。
+
+| Raspberry Pi Zero W 側     | CH340E 側 | 接続状態 |
+| ---------------------     | -------- | -------- |
+| GPIO14 TXD (8番ピン)        | RXD      | 接続   |
+| GND (6番ピン)              | GND      | 接続     |
+| GPIO15 RXD (10番ピン)      | TXD      | 非接続     |
 
 > 注意 : CH340E の信号は 5 V、Raspberry Pi Zero W は 3.3 Vである。CH340E の TXD を Raspberry Pi Zero W につなぐと、Raspberry Pi Zero W が壊れるおそれがあるため接続しない。
 
-![Raspberry Pi Zero WとCH340Eの接続図](images/z1_SerialConnection.png)
+![Raspberry Pi Zero WとCH340Eの接続図](images/RPI_Zero_W_GPIO(1).png)
+
+> 注意 : IoT 学習 HAT を取り付けた場合も、GPIO のピン番号および配置は Raspberry Pi Zero W 本体と同じです。図と同じ番号のピンを使用してください。
 
 3. CH340E USB シリアル変換モジュールを USB ケーブルで開発 PC に接続する。
 
@@ -747,14 +716,14 @@ Raspberry Pi Zero W とシリアル通信を行うため、TeraTerm の通信設
 
 2. 下記の通信設定を行う。
 
-| 設定項目       | 設定値                             |
-| -------------- | ---------------------------------- |
-| ポート         | CH340E に割り当てられた COM ポート |
-| スピード       | 115200                             |
-| データ         | 8 bit                              |
-| パリティ       | none                               |
-| ストップビット | 1 bit                              |
-| フロー制御     | none                               |
+| 設定項目       | 設定値                             | 説明                                              |
+| -------------- | ---------------------------------- | --------------------------------------------------|
+| ポート         | CH340E に割り当てられた COM ポート | データの出入り口や機器の接続口を表す|
+| スピード       | 115200                             | 1秒間に送信するビット数を表す                     |
+| データ         | 8 bit                              | 1回のデータ送信で使用するデータビット数を表す     |
+| パリティ       | none                               | パリティビットによる誤り検出を行わない設定        |
+| ストップビット | 1 bit                              | 1回のデータ送信の終了を示すビット数を表す         |
+| フロー制御     | none                               |送受信のタイミングを制御する仕組みを使用しない設定|
 
 ![TeraTermシリアルポート設定画面](images/z1_TeraTermSerialSetting.png)
 
@@ -797,30 +766,20 @@ sudo reboot
 > 注意 : 本手順では CH340E の TXD を Raspberry Pi Zero W に接続しないため、TeraTerm からコマンドを入力することはできない。起動メッセージの表示確認のみを行う。
 
 ## 3. プロジェクト作成
-本手順書でいう**プロジェクト**とは、プログラムの開発に使うファイルを1つの作業フォルダにまとめたものである。
+この章では、プロジェクトの作成について記載する。<br>
+本手順書でいう**プロジェクト**とは、「プログラムの開発に使うファイルを1つの作業フォルダにまとめたもの」である。<br><br>
+
 
 ### 3.1 新規プロジェクトの作成
 
-本節では、新規プロジェクトの作成手順を記載する。プロジェクトの作成とは、開発 PC に作業フォルダを作成し、その中に `Makefile` を用意するまでのことである。<br>
+この節では、新規プロジェクトの作成手順を記載する。<br>
+プロジェクト作成の手順として、開発 PC に作業フォルダを作成し、その中に[`Makefile`](#32-プロジェクトの構成フォルダファイルの役割)を作成するまでを記載する。<br>
 
-#### 開発 PC に作業フォルダを作成する<br>
-1. 開発 PC のエクスプローラーを開く。<br>
 
-2. 作業フォルダを作成する任意の場所に移動する。<br>
-![任意のエクスプローラー](../pi_zero_w/images/z2_exp.png)<br>
 
-3. エクスプローラーのファイル一覧の空いている場所を右クリックし、タブを開く。<br>
-![タブ](../pi_zero_w/images/z2_new_folder_tab.png)<br>
+#### 開発 PC に作業フォルダを作成<br>
+- 開発 PC のエクスプローラーで任意の場所に作業フォルダを作成する。<br>
 
-4. 新規作成を選択する。<br>
-![新規作成](../pi_zero_w/images/z2_new_create.png)<br>
-
-5. フォルダーを選択する。<br>
-![フォルダー](../pi_zero_w/images/z2_new_folder_create.png)<br>
-
-6. フォルダの名前を入力してフォルダを作成する。<br>
-※今回の手順では、例として `pi_zero_w` とする。<br>
-![pi_zero_wフォルダ](../pi_zero_w/images/z2_new_folder_name.png)<br>
 
 #### VS Code で作業フォルダを開く<br>
 
@@ -838,11 +797,11 @@ sudo reboot
 5. [フォルダーの選択]をクリックする。<br>
 ![](../pi_zero_w/images/z2_vscode_folder_open_click.png)<br>
 　
-   >　確認： VS Code のエクスプローラーに選択したフォルダが表示されれば成功。<br><br>
+   >確認： VS Code のエクスプローラーに選択したフォルダが表示されれば成功。<br><br>
    ![](../pi_zero_w/images/z2_vscode_pi_zero_w.png)
 <br>
 
-#### Makefile を作成する
+#### Makefile を作成
 
 1. VS Code のエクスプローラーで、作業フォルダ名の横にある[新しいファイル]をクリックする。<br>
 ![](../pi_zero_w/images//z2_vscode_file_create.png)<br>
@@ -850,15 +809,17 @@ sudo reboot
 2. ファイル名を `Makefile` で作成する。<br>※ファイル名は大文字の `M` で始め、拡張子は不要とする。<br>
 ![](../pi_zero_w/images/z2_vscode_create_makefile.png)<br>
 
-   >　確認： VS Code のエクスプローラーが次のようになっていれば成功。<br>
+   >確認： VS Code のエクスプローラーが次のようになっていれば成功。<br>
    ![](../pi_zero_w/images/z2_vscode_check_project.png)<br>
 
 <br>
 
 
 ### 3.2 プロジェクトの構成（フォルダ・ファイルの役割）
-本節では、プロジェクトの構成についてを記載する。<br>
-本プロジェクトは、必要なファイルを1つの作業フォルダにまとめ、Raspberry Pi Zero W に転送して作業する。<br>
+この節では、プロジェクトの構成についてを記載する。<br>
+本プロジェクトでは、開発 PC で作成・編集した `Makefile` と`ソースファイル(.c)`を 1 つの作業フォルダにまとめる。<br>
+作業フォルダごと、または必要なファイルだけを Raspberry Pi Zero W に転送し、転送先の作業フォルダでビルドする。<br>
+ビルドにより生成された実行ファイルを起動し、Raspberry Pi Zero W に取り付けた IoT 学習 HAT を使って動作を確認する。
 
 | フォルダ | 備考 |
 | --- | --- |
@@ -867,7 +828,7 @@ sudo reboot
 
 | ファイル | 備考 |
 | --- | --- |
-| `Makefile` | ビルドの手順を記述するファイル。<br> |
+| `Makefile` | どのファイルを使い、どのコマンドでビルドするかを記述するファイル。<br> |
 | `ソースファイル(.c)` | C 言語でプログラムを記述するファイル。 |
 | `オブジェクトファイル(.o)` | Raspberry Pi Zero W でソースファイル( .c )をコンパイルすると生成される中間ファイル。 |
 | `実行ファイル` | オブジェクトファイルと、必要なライブラリを組み合わせて作るファイル。 |
@@ -875,12 +836,12 @@ sudo reboot
 
 ## 4. コーディング・ビルド・書込み(RTOSなし)
 
-本章では、IoT 学習 HAT を取り付けた Raspberry Pi Zero W で、次の 4 つの題材を実施する。
+この章では、IoT 学習 HAT を取り付けた Raspberry Pi Zero W で、次の 4 つの題材を実施する。
 
-- [題材 1: LED 点滅](#41-題材-1:-LED-点滅)
-- [題材 2: ボタン入力](#42-題材-2:-ボタン入力)
-- [題材 3: UART 出力](#43-題材-3:-UART-出力)
-- [題材 4: タイマ割込み](#44-題材-4:-タイマ割込み)
+- [題材 1: LED 点滅](#41-題材-1-led-点滅)
+- [題材 2: ボタン入力](#42-題材-2-ボタン入力)
+- [題材 3: UART 出力](#43-題材-3-uart-出力)
+- [題材 4: タイマ割込み](#44-題材-4-タイマ割込み)
 
 
 ### 各題材に共通する作業の流れ
@@ -889,49 +850,50 @@ sudo reboot
 ```mermaid
 flowchart TD
     subgraph prep["題材を実施する前の準備"]
-        connect["Raspberry Pi Zero W に接続する"]
-        folder["作業フォルダを用意する"]
-        makefile["Makefile を作成する"]
-        winscp["WinSCP で接続する"]
-        ssh["Tera Term で SSH 接続する"]
-        version["libgpiod のバージョンを確認する"]
+        guide["開発環境の準備"]
 
-        connect --> folder --> makefile --> winscp --> ssh --> version
+        folder["作業フォルダを用意する"]
+        makefile["Makefile を編集する"]
+        winscp["WinSCP で転送する"]
+
+
+        guide --> folder --> makefile --> winscp 
     end
 
     subgraph work["各題材の作業"]
         goal["① 作るもの"]
         wiring["② 配線"]
         program["③ プログラム"]
-        build["④ ビルドと書き込み"]
+        build["④ ビルドと書込み"]
         check["⑤ 動作確認"]
 
         goal --> wiring --> program --> build --> check
     end
 
-    version --> goal
+    winscp  --> goal
 
     classDef prepStep fill:#F2F7FC,stroke:#7498B8,color:#173650
     classDef workStep fill:#F1F8F5,stroke:#75A28E,color:#1B4337
-    class connect,folder,makefile,winscp,ssh,version prepStep
+    class guide,connect,folder,makefile,winscp,ssh,version prepStep
     class goal,wiring,program,build,check workStep
 ```
 
 ### 題材を実施する前の準備
 　各題材を実施する前に、次の準備を行っていることを前提とする。
 
-#### Raspberry Pi Zero W に接続する
-- Raspberry Pi Zero W の接続方法については、[1.1.7 Raspberry Pi Zero W の電源操作](#117-Raspberry-Pi-Zero-W-の電源操作)の**電源の入れ方**を参照する。<br>
+#### 開発環境の準備
+- [1. 開発環境構築](#1-開発環境構築)の手順に従い開発環境の準備を行う。<br>
 
 #### 作業フォルダを用意する
 
-- 開発 PC のエクスプローラーで、任意の保存先に作業フォルダを作成する。<br>
-題材では、例としてフォルダ名を `pi_zero_w`とする。 <br>
+- [3.1 新規プロジェクトの作成 - 開発 PC に作業フォルダを作成](#開発-pc-に作業フォルダを作成)の手順に従って、作業フォルダを用意する。<br>
+※題材では、例としてフォルダ名を `pi_zero_w`とする。 <br>
 
-   ![開発 PC に作成した作業フォルダ](images/z2_new_folder_name.png)
 
-#### Makefileを作成する
-1. [3.1 新規プロジェクトの作成](#31-新規プロジェクトの作成)を参照して Makefile を作成する。
+#### Makefileを編集する
+1. [3.1 新規プロジェクトの作成 - Makefile を作成](#makefile-を作成)の手順に従って、 `Makefile` を作成する。
+
+
 
 2. `Makefile` に次の内容を記述して保存する。
 
@@ -955,7 +917,7 @@ flowchart TD
    $(PROGRAMS): %: %.o ; $(CC) $(LDFLAGS) -o $@ $^ $(LDLIBS)
    ```
 
-   この `Makefile` は、4 つの題材で共用する。<br>
+   この `Makefile` は、複数の `ソースファイル (.c) ` で共用する。<br>
    Raspberry Pi Zero W の作業フォルダでを実行すると、フォルダ直下の `ソースファイル (.c) ` がビルドの対象となる。ビルドでは、ソースファイルをコンパイルして `オブジェクトファイル (.o) ` を生成し、そのオブジェクトファイルを `libgpiod` とリンクして実行ファイルを作成する。
 
 #### WinSCP で転送する
@@ -968,24 +930,25 @@ flowchart TD
 3. [転送プロトコル]で `SCP` を選択する。<br>
 ![](../pi_zero_w/images/z2_winscp_session.png)<br>
 
-4. [ホスト名]に、[1.1.1 Raspberry Pi Imager](#111-raspberry_pi-imager) で設定した `hostname` を設定する。<br>
+
+4. [ホスト名]に、[1. 開発環境構築 - Raspberry Pi OS の書き込み・初期設定](#raspberry-pi-os-の書き込み初期設定)で設定した `hostname` を入力する。<br>
 ![](../pi_zero_w/images/z2_winscp_hostname.png)<br>
 
 5. [ポート番号]に、標準のSSHポートである `22` を設定する。<br>
 ![](../pi_zero_w/images/z2_winscp_port.png)<br>
 
-6. [ユーザー名]に、[1.1.1 Raspberry Pi Imager](#111-raspberry_pi-imager) で設定した `username` を設定する。<br>※例として、 `pi` で設定する。<br>
+6. [ユーザー名]に、[1. 開発環境構築 - Raspberry Pi OS の書き込み・初期設定](#raspberry-pi-os-の書き込み初期設定) で設定した `username` を入力する。<br>※例として、 `pi` で設定する。<br>
 ![WinSCPのユーザー名](../pi_zero_w/images/z2_winscp_username.png)<br>
 
-8. [パスワード]に、[1.1.1 Raspberry Pi Imager](#111-raspberry_pi-imager) で設定したログインユーザーのパスワードを入力する。<br>
+8. [パスワード]に、[1. 開発環境構築 - Raspberry Pi OS の書き込み・初期設定](#raspberry-pi-os-の書き込み初期設定) で設定したログインユーザーのパスワードを入力する。<br>
 ![WinSCPのログイン時パスワード](../pi_zero_w/images/z2_winscp_login_passward.png)
 
 7. [ログイン]をクリックする。<br>
 ![WinSCPのログイン](../pi_zero_w/images/z2_winscp_login_click.png)
-    >　確認：  WinSCP のリモート側(右側)に Raspberry Pi Zero W のファイル一覧が表示されれば接続成功。<br>
+    >確認：  WinSCP のリモート側(右側)に Raspberry Pi Zero W のファイル一覧が表示されれば接続成功。<br>
     ![](../pi_zero_w/images/z2_check_winscp.png)<br>
 
-10. 開発 PC 側の作業フォルダを、Raspberry Pi Zero W 側のフォルダ・ファイル一覧の空いている場所にドラッグ & ドロップする。<br>
+10. 開発 PC 側の作業フォルダを、Raspberry Pi Zero W 側のフォルダ・ファイル一覧の空いている場所にドラッグ ＆ ドロップする。<br>
 ※題材のRaspberry Pi Zero W 側のパスは、`/home/pi` とする。( `pi` はユーザーフォルダを示す。)
 ![](../pi_zero_w/images/z2_winscp_forward_folder.png)<br>
 
@@ -994,29 +957,13 @@ flowchart TD
       ![](../pi_zero_w/images/z2_winscp_folder_forward_check.png)<br>
 
 
-#### Tera Term で SSH 接続する
-1. Tera Term を起動する。
-2. Tera Term で SSH 接続する方法については、[1.1.8 SSH 接続の準備・接続](#118-ssh-接続の準備接続)の**SSH 接続**を参照する。
-
-#### libgpiod のバージョンを確認する
-- Tera Term の **SSH 画面**で、IoT 学習 HAT の GPIO 操作に使うライブラリ `libgpiod` のバージョンを次のコマンドで確認する。
-
-   ```bash
-   pkg-config --modversion libgpiod
-   ```
-
-   > 確認: `2.2.1` など、`2.` で始まるバージョンが表示されれば成功。題材では `libgpiod` 2 系を使用する。<br>
-   ![Tera Term の SSH 画面に表示された libgpiod のバージョン](images/z2_teratrem_ver.png)
-
-   > 注意: `1.` で始まる場合やパッケージが見つからない場合は、[1.1.9 Raspberry Pi 側の開発ツールの準備](#119-rapderry-pi-側の開発ツールの準備)で開発パッケージの設定を確認する。
-
 <br><br>
 
 ### 4.1 題材 1: LED 点滅
 
 #### ① 作るもの
 
-Raspberry Pi Zero W でプログラムを実行すると、IoT 学習 HAT の赤 LED が 0.5 秒ずつ点灯と消灯を繰り返す。
+IoT 学習 HAT の赤 LED を 0.5 秒ごとに点滅するもの。
 
 #### ② 配線
 
@@ -1031,8 +978,6 @@ IoT 学習 HAT に搭載されている赤 LED を使用する。赤 LED は GPI
 ![alt text](images/z2_vscode_create_no1_c.png)
 2. `no1.c` に次のコードを記述して保存する。
 
-<details>
-<summary>no1.c</summary>
 
     ```c
     #define _POSIX_C_SOURCE 200809L
@@ -1127,7 +1072,7 @@ IoT 学習 HAT に搭載されている赤 LED を使用する。赤 LED は GPI
         return result;
     }
     ```
-</details>
+
 
 #### ④ ビルドと書込み
 
@@ -1138,7 +1083,7 @@ IoT 学習 HAT に搭載されている赤 LED を使用する。赤 LED は GPI
 2. WinSCP の開発 PC 側で、`no1.c` を保存した `pi_zero_w` を開く。<br>
 ![alt text](images/z2_winscp_pc_pi_zero_w.png)
 
-3. `no1.c` を開発 PC 側から WinSCP の Raspberry Pi Zero W 側のファイル一覧にドラッグ＆ドロップする。<br>
+3. `no1.c` を開発 PC 側から WinSCP の Raspberry Pi Zero W 側のファイル一覧にドラッグ ＆ ドロップする。<br>
   ![alt text](images/z2_winscp_no1_drag_and_drop.png)
 
    > 確認: 次のように転送が完了していれば成功。
@@ -1193,11 +1138,11 @@ IoT 学習 HAT に搭載されている赤 LED を使用する。赤 LED は GPI
 
 #### ① 作るもの
 
-IoT 学習 HAT の白スイッチを押している間だけ赤 LED が点灯し、スイッチを離すと消灯する。
+IoT 学習 HAT の白スイッチを押している間だけ赤 LED を点灯するもの。
 
 #### ② 配線
 
-白スイッチは GPIO24 の入力、赤 LED は GPIO17 の出力を使う。どちらも IoT 学習 HAT の内部で接続されているため、取り付け済みの IoT 学習 HAT をそのまま使用する。
+白スイッチは GPIO24 の入力、赤 LED は GPIO17 の出力を使う。IoT 学習 HAT が取り付け済みの場合、この題材での追加配線は不要である。
 
 ![白スイッチから GPIO24 へ入力し、GPIO17 から赤 LED へ出力する接続図](images/z2_button_photo.png)
 
@@ -1207,8 +1152,7 @@ IoT 学習 HAT の白スイッチを押している間だけ赤 LED が点灯し
 ![alt text](images/z2_vscode_create_no2_c.png)
 3. `no2.c` に次のコードを記述し保存する。
 
-<details>
-<summary>no2.c</summary>
+
 
    ```c
    #define _POSIX_C_SOURCE 200809L
@@ -1304,7 +1248,6 @@ IoT 学習 HAT の白スイッチを押している間だけ赤 LED が点灯し
        return 0;
    }
    ```
-</details>
 
 
 
@@ -1318,7 +1261,7 @@ IoT 学習 HAT の白スイッチを押している間だけ赤 LED が点灯し
 
    ![開発 PC 側の作業フォルダの表示例](images/z2_winscp_pc_pi_zero_w.png)
 
-3. 開発 PC 側の `no2.c` を、Raspberry Pi Zero W 側のファイル一覧にドラッグ＆ドロップする。<br>
+3. 開発 PC 側の `no2.c` を、Raspberry Pi Zero W 側のファイル一覧にドラッグ ＆ ドロップする。<br>
 ![alt text](images/z2_winscp_no2_drag_and_drop.png)
 
    > 確認: 次のように転送が完了していれば成功。
@@ -1378,19 +1321,20 @@ IoT 学習 HAT の白スイッチを押している間だけ赤 LED が点灯し
 
 #### ① 作るもの
 
-IoT 学習 HAT の白スイッチを 1 回押すごとに、Raspberry Pi Zero W が押した回数を UART で送信する。開発 PC のシリアル受信画面には `Count:1`、`Count:2` の順に表示される。
+IoT 学習 HAT の白スイッチを押した回数を開発 PC に表示。
 
 #### ② 配線
 
-> 注意:
-> ジャンパワイヤを取り付けたり外したりする前に、必ず Raspberry Pi Zero W をシャットダウンする。シャットダウンが完了したら、Raspberry Pi Zero W の電源ケーブルと、CH340E を開発 PC につなぐ USB ケーブルを外してから作業する。
+- 白スイッチは GPIO24 の入力を使う。IoT 学習 HAT が取り付け済みの場合、この題材での追加配線は不要である。<br>
+    ![IoT 学習 HAT 題材3](images/z2_uart_photo.png)
 
-メス－メスのジャンパワイヤ 2 本を使い、Raspberry Pi Zero W と USB シリアル変換モジュール (`CH340E`) を下図のとおり接続する。白スイッチ は、IoT 学習 HAT 上で GPIO24 に接続済みである。
+- メス－メスのジャンパワイヤ 2 本を使い、Raspberry Pi Zero W と USB シリアル変換モジュールを [2.1.2 Raspberry Pi と CH340E の接続](#212-raspberry-pi-と-ch340e-の接続) に従って接続する。<br>
 
-![物理ピン 8 の TXD から CH340E の RXD へ、物理ピン 6 の GND から CH340E の GND へ接続する配線図](images/z2_uart_photo.png)
+    ![物理ピン 8 の TXD から CH340E の RXD へ、物理ピン 6 の GND から CH340E の GND へ接続する配線図](images/z2_no3_uart_photo.png)
 
-> **注意**  
-> 本研修で使用する CH340E の TXD は 5 V の信号を出力する。Raspberry Pi Zero W の GPIO は 3.3 V のため、CH340E の TXD と VCC は未接続にする。
+    > 注意:
+    > ジャンパワイヤを取り付けたり外したりする前に、必ず Raspberry Pi Zero W をシャットダウンする。<br>シャットダウンが完了したら、Raspberry Pi Zero W の電源ケーブルと、CH340E を開発 PC につなぐ USB ケーブルを外してから作業する。
+
 
 #### ③ プログラム
 
@@ -1400,8 +1344,6 @@ IoT 学習 HAT の白スイッチを 1 回押すごとに、Raspberry Pi Zero W 
 
 3. `no3.c` に次のコードを記述し保存する。
 
-<details>
-<summary>no3.c</summary>
 
    ```c
    #define _POSIX_C_SOURCE 200809L
@@ -1531,7 +1473,6 @@ IoT 学習 HAT の白スイッチを 1 回押すごとに、Raspberry Pi Zero W 
        return 0;
    }
    ```
-</details>
 
 
 #### ④ ビルドと書込み
@@ -1546,7 +1487,7 @@ IoT 学習 HAT の白スイッチを 1 回押すごとに、Raspberry Pi Zero W 
 
    ![開発 PC 側の作業フォルダの表示例](images/z2_winscp_pc_pi_zero_w.png)
 
-3. 開発 PC 側の `no3.c` を、Raspberry Pi Zero W 側のファイル一覧にドラッグ＆ドロップする。<br>
+3. 開発 PC 側の `no3.c` を、Raspberry Pi Zero W 側のファイル一覧にドラッグ ＆ ドロップする。<br>
   ![alt text](images/z2_winscp_no3_drag_and_drop.png)
 
    > 確認: 次のように転送が完了していれば成功。
@@ -1620,7 +1561,7 @@ IoT 学習 HAT の白スイッチを 1 回押すごとに、Raspberry Pi Zero W 
 
 #### ① 作るもの
 
-Raspberry Pi Zero W が Linux の周期タイマ（`timerfd`）から 0.5 秒ごとに通知を受け取り、IoT 学習 HAT の赤 LED の点灯と消灯を切り替える。
+IoT 学習 HAT の赤 LED が一定の周期で点滅するもの。
 
 #### ② 配線
 
@@ -1629,15 +1570,12 @@ IoT 学習 HAT に搭載されている赤 LED を使用する。赤 LED は GPI
 
 #### ③ プログラム
 
-周期タイマを起動し、`read` でタイマの満了を待つ。通常は 0.5 秒ごとに満了が 1 回届き、そのたびに赤 LED が切り替わる。
-
 1. 開発 PC の VS Code で、作業フォルダ `pi_zero_w` を開く。
 2. VS Code の［新しいファイル］で、`pi_zero_w` の直下に `no4.c` を作成する。<br>
 ![alt text](images/z2_vscode_create_no4_c.png)
 3. `no4.c` に次のコードを記述し保存する。
 
-<details>
-<summary>no4.c</summary>
+
 
    ```c
    #define _POSIX_C_SOURCE 200809L
@@ -1743,7 +1681,6 @@ IoT 学習 HAT に搭載されている赤 LED を使用する。赤 LED は GPI
    }
    ```
 
-</details>
 
 #### ④ ビルドと書込み
 
@@ -1755,7 +1692,7 @@ IoT 学習 HAT に搭載されている赤 LED を使用する。赤 LED は GPI
 
    ![開発 PC 側の作業フォルダの表示例](images/z2_winscp_pc_pi_zero_w.png)
 
-3. 開発 PC 側の `no4.c` を、Raspberry Pi Zero W 側のファイル一覧にドラッグ＆ドロップする。<br>
+3. 開発 PC 側の `no4.c` を、Raspberry Pi Zero W 側のファイル一覧にドラッグ ＆ ドロップする。<br>
 ![alt text](images/z2_winscp_no4_drag_and_drop.png)
 
    > 確認: 次のように転送が完了していれば成功。
@@ -1803,6 +1740,8 @@ IoT 学習 HAT に搭載されている赤 LED を使用する。赤 LED は GPI
 
    > 確認: 赤 LED が消灯し、SSH 画面がコマンド入力待ちに戻れば成功。
 
+<br><br>
+
 ## 5. コーディング・ビルド・書込み（FreeRTOS）
 
 本手順書で使用する Raspberry Pi Zero W は、Linux が動作するボードである。
@@ -1835,27 +1774,27 @@ pthread を使用したスレッド間のデータ共有と排他制御につい
 
 プログラムの実行中に処理の流れや変数の値を確認することで、想定どおりに動作していない箇所を特定する。
 
-本研修では、デバッガとして GDB を使用する。
+本手順書では、デバッガとして GDB を使用する。
 
-##### GDB とは
-
-GDB（GNU Debugger）は、プログラムの実行状態を確認しながらデバッグを行うためのツールである。
+GDB （GNU Debugger）は、プログラムの実行状態を確認しながらデバッグを行うためのツールである。
 
 ブレークポイントの設定、ステップ実行、変数やメモリの値の確認などを、コマンドで操作できる。
-
-GCC と同様に Linux 環境で利用でき、コマンドラインから操作する。
-
-IDE に搭載されたデバッガを使用できない環境でも利用できるため、本研修では GDB を使用する。
 
 ### 6.1 デバッガの接続（配線図・写真）
 
 GDB を使用するために、Raspberry Pi Zero W への SSH 接続と、デバッグ対象プログラムのビルドを行う。
 
-##### SSH 接続
+なお、GDB によるデバッグには専用の配線は必要ない。SSH 接続にはネットワークを使用する。
 
-パソコンから SSH を使用して Raspberry Pi Zero W に接続する。
+![デバッガの接続](images/z3_GDB接続図.png)
 
-##### GDB のインストール確認
+#### SSH 接続
+
+開発 PC から SSH を使用して Raspberry Pi Zero W に接続する。
+
+Tera Term で SSH 接続する方法については、[1 開発環境構築](#1-開発環境構築)の**SSH 接続**を参照する。
+
+#### GDB のインストール確認
 
 1. 次のコマンドを実行する。
 
@@ -1876,7 +1815,9 @@ GDB を使用するために、Raspberry Pi Zero W への SSH 接続と、デバ
    sudo apt install gdb
    ```
 
-##### デバッグ対象のディレクトリへ移動
+   > 確認 : 再度 `gdb --version`を行い、GDB のバージョン情報が表示されれば成功。
+
+#### デバッグ対象のディレクトリへ移動
 
 デバッグ対象のソースコードが保存されているディレクトリに移動する。
 
@@ -1884,7 +1825,7 @@ GDB を使用するために、Raspberry Pi Zero W への SSH 接続と、デバ
 cd ディレクトリ名
 ```
 
-##### デバッグ用ビルド
+#### デバッグ用ビルド
 
 1. コンパイル時にデバッグ情報を付加するため、`-g` オプションを指定してビルドする。
 
@@ -1898,7 +1839,7 @@ cd ディレクトリ名
    gcc -g -pthread -o 実行ファイル名 ソースファイル名 -lgpiod
    ```
 
-   ※ `-g` は、GDB でソースコードや変数の情報を確認するためのデバッグ情報を実行ファイルに付加するオプションである。
+   > 注意 : `-g` は、GDB でソースコードや変数の情報を確認するためのデバッグ情報を実行ファイルに付加するオプションである。デバッグ用ビルド時は必ず付ける。
 
 2. ビルド結果を確認する。
 
@@ -1910,7 +1851,7 @@ cd ディレクトリ名
 
 GDB を起動し、デバッグ対象のプログラムを実行する。
 
-##### GDB の起動
+#### GDB の起動
 
 1. 次のコマンドを実行してGDB を起動する。
 
@@ -1924,7 +1865,7 @@ GDB を起動し、デバッグ対象のプログラムを実行する。
 
    ![デバッグ開始](images/z3_GdbStart.png)
 
-##### プログラムの実行
+#### プログラムの実行
 
 1. 次のコマンドを実行してプログラムを開始する。
 
@@ -1950,7 +1891,22 @@ quit
 
 ブレークポイントを設定してプログラムの実行を一時停止し、ステップ実行によって処理の流れを確認する。
 
-##### ブレークポイントの設定
+#### GDB の起動
+
+1. 次のコマンドを実行してGDB を起動する。
+
+   ```bash
+   gdb ./実行ファイル名
+   ```
+
+2. GDB のコマンド入力画面が表示されることを確認する。
+
+   > 確認 : `(gdb)` と表示されれば成功。
+
+   ![デバッグ開始](images/z3_GdbStart.png)
+
+
+#### ブレークポイントの設定
 
 ブレークポイントは、プログラムの実行を一時停止させる位置を指定する機能である。
 
@@ -1996,7 +1952,7 @@ break ファイル名:行番号
 break main.c:20
 ```
 
-##### プログラムの実行・停止
+#### プログラムの実行・停止
 
 1. ブレークポイントを設定後、次のコマンドを実行してプログラムを開始する。
 
@@ -2010,11 +1966,11 @@ break main.c:20
 
    ![ブレークポイントでの停止](images/z3_DebugRunToBreakpoints.png)
 
-##### ステップ実行
+#### ソースコードの確認・ステップ実行
 
 プログラムがブレークポイントで停止した状態から、ソースコードを確認し、ステップ実行によって処理の流れを確認する。
 
-###### ソースコードの確認
+##### ソースコードの確認
 
 `list` コマンドを使用すると、デバッグ対象のソースコードを表示できる。
 
@@ -2034,7 +1990,7 @@ list 行番号
 list 20
 ```
 
-###### ステップ実行
+##### ステップ実行
 
 次のコマンドを使用して、プログラムを1行ずつ実行する。
 
@@ -2044,7 +2000,7 @@ list 20
 | `step`（`s`）     | 次の行へ進む。関数呼び出しがある場合は関数の中に入る。     |
 | `continue`（`c`） | 次のブレークポイントまで実行を再開する。                   |
 
-##### ブレークポイントの削除
+#### ブレークポイントの削除
 
 設定されているブレークポイントは、次のコマンドで確認できる。
 
@@ -2072,7 +2028,7 @@ delete 1
 
 プログラムの実行を一時停止した状態で、変数やメモリ、CPU のレジスタに格納されている値を確認する。
 
-##### 変数の確認
+#### 変数の確認
 
 `print` コマンドを使用すると、指定した変数の値を確認できる。
 
@@ -2094,7 +2050,7 @@ info locals
 display 変数名
 ```
 
-##### メモリの確認
+#### メモリの確認
 
 `x` コマンドを使用すると、指定したメモリアドレスに格納されているデータを確認できる。
 
@@ -2121,9 +2077,9 @@ x/4xb &変数名
 | `b`       | 1バイト単位で表示    |
 | `&変数名` | 変数のメモリアドレス |
 
-※ 変数名だけを指定すると、変数の値が表示される。変数自体が格納されているメモリを確認する場合は、`&` を付けてアドレスを指定する。
+> 注意 : 変数名だけを指定すると、変数の値が表示される。変数自体が格納されているメモリを確認する場合は、`&` を付けてアドレスを指定する。
 
-##### レジスタの確認
+#### レジスタの確認
 
 レジスタとは、CPU 内部にある高速な記憶領域であり、演算やデータの受け渡しなどに使用される。
 
@@ -2133,11 +2089,11 @@ x/4xb &変数名
 info registers
 ```
 
-> 確認 : レジスタ名と格納されている値が表示されれば成功。
-
 ![レジスタ情報](images/z3_DebugInfoReg.png)
 
-※ 表示されるレジスタの種類はCPUのアーキテクチャによって異なる。
+> 確認 : レジスタ名と格納されている値が表示されれば成功。
+
+> 注意 : 表示されるレジスタの種類はCPUのアーキテクチャによって異なる。
 
 ## 7. トラブルシューティング
 
@@ -2264,13 +2220,12 @@ void* thread_func(void* arg)
 int main(void)
 {
     pthread_t thread;
-    int result;
 
     /* スレッドを作成する */
-    result = pthread_create(&thread, NULL, thread_func, NULL);
+    pthread_create(&thread, NULL, thread_func, NULL);
 
     /* スレッドの終了を待つ */
-    result = pthread_join(thread, NULL);
+    pthread_join(thread, NULL);
 
     printf("メインスレッドの処理を終了します。\n");
 
@@ -2339,305 +2294,165 @@ IoT 学習 HAT に搭載されている赤 LED、白スイッチを使用する�
 <summary>題材5のテストコード</summary> 
 
 ```C
+#define _POSIX_C_SOURCE 200809L
+
 #include <stdio.h>
 #include <pthread.h>
 #include <unistd.h>
 #include <time.h>
-#include <string.h>
 #include <gpiod.h>
 
-/* GPIO番号の定義 */
 #define LED_GPIO       17U
 #define SWITCH_GPIO    24U
 
-/* スレッド間で共有する情報を管理する構造体 */
+/* スレッド間で共有する情報 */
 typedef struct {
-    pthread_mutex_t mutex;  /* 共有データへの同時アクセスを防ぐmutex */
-    int stop_flag;          /* スレッドの終了を通知するフラグ */
+    pthread_mutex_t mutex;
+    int stop_flag;
 } thread_data_t;
 
-/*
- * 関数名：sleep_ms
- * 概要  ：指定された時間だけ処理を待機させる。
- * 引数  ：milliseconds - 待機時間（ミリ秒）
- * 戻り値：なし
- */
+/* 指定時間待機する */
 static void sleep_ms(unsigned int milliseconds)
 {
     struct timespec ts;
 
-    /* ミリ秒を秒とナノ秒に変換する */
     ts.tv_sec = milliseconds / 1000;
     ts.tv_nsec = (long)(milliseconds % 1000) * 1000000L;
 
-    /* 指定した時間だけ処理を待機させる */
     nanosleep(&ts, NULL);
 }
 
-/*
- * 関数名：request_gpio
- * 概要  ：指定されたGPIOを入力または出力として要求する。
- * 引数  ：chip      - GPIOチップ
- *         offset    - GPIO番号
- *         direction - 入力または出力の方向
- * 戻り値：GPIO要求情報へのポインタ
- *         失敗した場合はNULL
- */
-static struct gpiod_line_request* request_gpio(
-    struct gpiod_chip* chip,
+/* GPIOを入力または出力として要求する */
+static struct gpiod_line_request *request_gpio(
+    struct gpiod_chip *chip,
     unsigned int offset,
     enum gpiod_line_direction direction)
 {
-    /* GPIOの設定を管理する変数 */
-    struct gpiod_line_settings* settings = NULL;
+    struct gpiod_line_settings *settings;
+    struct gpiod_line_config *line_config;
+    struct gpiod_line_request *request;
 
-    /* GPIOの設定をまとめる変数 */
-    struct gpiod_line_config* line_config = NULL;
-
-    /* GPIOの要求結果を格納する変数 */
-    struct gpiod_line_request* request = NULL;
-
-    /* GPIOの設定を作成する */
     settings = gpiod_line_settings_new();
-
-    /* GPIOの入出力方向を設定する */
     gpiod_line_settings_set_direction(settings, direction);
 
-    /* GPIOを出力として使用する場合 */
     if (direction == GPIOD_LINE_DIRECTION_OUTPUT) {
-
-        /* 初期状態をLOW（消灯）に設定する */
         gpiod_line_settings_set_output_value(settings, GPIOD_LINE_VALUE_INACTIVE);
     } else {
-
-        /* GPIOを入力として使用する場合 */
-        /* 内部プルダウン抵抗を有効にする */
         gpiod_line_settings_set_bias(settings, GPIOD_LINE_BIAS_PULL_DOWN);
     }
 
-    /* GPIOの設定をまとめるための領域を作成する */
     line_config = gpiod_line_config_new();
-
-    /* 指定したGPIO番号に設定を適用する */
     gpiod_line_config_add_line_settings(line_config, &offset, 1, settings);
 
-    /* GPIOチップに対してGPIOの使用を要求する */
     request = gpiod_chip_request_lines(chip, NULL, line_config);
 
-    // cleanup
-    /* 使用が終わった設定情報を解放する */
     gpiod_line_config_free(line_config);
     gpiod_line_settings_free(settings);
 
-    /* GPIOの要求結果を呼び出し元に返す */
     return request;
 }
 
-/*
- * 関数名：is_stopping
- * 概要  ：スレッドの終了要求が出ているか確認する。
- * 引数  ：data - スレッド間で共有する情報
- * 戻り値：1 - 終了要求あり
- *         0 - 終了要求なし
- */
-static int is_stopping(thread_data_t* data)
+/* LED制御スレッド */
+static void *led_thread(void *arg)
 {
+    thread_data_t *data = arg;
+    struct gpiod_chip *chip;
+    struct gpiod_line_request *request;
     int stop;
 
-    /* stop_flagを安全に読み取るためmutexをロックする */
-    pthread_mutex_lock(&data->mutex);
-
-    /* 終了フラグの値を取得する */
-    stop = data->stop_flag;
-
-    /* 読み取りが終わったためmutexを解除する */
-    pthread_mutex_unlock(&data->mutex);
-
-    return stop;
-}
-
-/*
- * 関数名：led_thread
- * 概要  ：LEDの点灯・消灯を繰り返すスレッド。
- * 引数  ：arg - スレッド間で共有する情報
- * 戻り値：NULL
- */
-static void* led_thread(void* arg)
-{
-    /* メインスレッドから渡された共有情報を取得する */
-    thread_data_t* data = arg;
-
-    /* GPIOチップとLEDの要求情報 */
-    struct gpiod_chip* chip = NULL;
-    struct gpiod_line_request* request = NULL;
-
-    /* GPIOチップを開く */
     chip = gpiod_chip_open("/dev/gpiochip0");
-
-    /* LED用GPIOを出力として要求する */
     request = request_gpio(chip, LED_GPIO, GPIOD_LINE_DIRECTION_OUTPUT);
 
-    /* 終了要求が出るまでLEDの点灯・消灯を繰り返す */
-    while (!is_stopping(data)) {
+    while (1) {
+        pthread_mutex_lock(&data->mutex);
+        stop = data->stop_flag;
+        pthread_mutex_unlock(&data->mutex);
 
-        /* LEDを点灯する（HIGH） */
+        if (stop) {
+            break;
+        }
+
         gpiod_line_request_set_value(request, LED_GPIO, GPIOD_LINE_VALUE_ACTIVE);
+        sleep_ms(1 * 1000);
 
-        /* 1秒間待機する */
-        sleep(1);
-
-        /* LEDを消灯する（LOW） */
         gpiod_line_request_set_value(request, LED_GPIO, GPIOD_LINE_VALUE_INACTIVE);
-
-        /* 1秒間待機する */
-        sleep(1);
+        sleep_ms(1 * 1000);
     }
 
-    /* スレッド終了時にLEDが点灯したままにならないよう消灯する */
     gpiod_line_request_set_value(request, LED_GPIO, GPIOD_LINE_VALUE_INACTIVE);
 
-    /* LED用GPIOの使用を終了する */
     gpiod_line_request_release(request);
-
-    /* GPIOチップを閉じる */
     gpiod_chip_close(chip);
 
     return NULL;
 }
 
-/*
- * 関数名：switch_thread
- * 概要  ：スイッチの入力状態を監視するスレッド。
- * 引数  ：arg - スレッド間で共有する情報
- * 戻り値：NULL
- */
-static void* switch_thread(void* arg)
+/* スイッチ入力スレッド */
+static void *switch_thread(void *arg)
 {
-    /* メインスレッドから渡された共有情報を取得する */
-    thread_data_t* data = arg;
-
-    /* GPIOチップとスイッチの要求情報 */
-    struct gpiod_chip* chip = NULL;
-    struct gpiod_line_request* request = NULL;
-
-    /* スイッチの現在の入力値 */
+    thread_data_t *data = arg;
+    struct gpiod_chip *chip;
+    struct gpiod_line_request *request;
     enum gpiod_line_value value;
-
-    /* 直前のスイッチ状態（0：未押下、1：押下中） */
     int previous_pressed = 0;
+    int stop;
 
-    /* GPIOチップを開く */
     chip = gpiod_chip_open("/dev/gpiochip0");
-
-    /* スイッチ用GPIOを入力として要求する */
     request = request_gpio(chip, SWITCH_GPIO, GPIOD_LINE_DIRECTION_INPUT);
 
-    /* 終了要求が出るまでスイッチの入力を監視する */
-    while (!is_stopping(data)) {
+    while (1) {
+        pthread_mutex_lock(&data->mutex);
+        stop = data->stop_flag;
+        pthread_mutex_unlock(&data->mutex);
 
-        /* スイッチの現在の入力状態を取得する */
+        if (stop) {
+            break;
+        }
+
         value = gpiod_line_request_get_value(request, SWITCH_GPIO);
 
-        /* スイッチが押されている場合 */
         if (value == GPIOD_LINE_VALUE_ACTIVE) {
-        
-            /* 前回は押されていなかった場合 */
             if (!previous_pressed) {
                 printf("スイッチが押されました。\n");
-                fflush(stdout);
-            
-                /* 押下状態を記録する */
                 previous_pressed = 1;
             }
-        
         } else {
-        
-            /* スイッチが離されたため未押下状態に戻す */
             previous_pressed = 0;
         }
 
-        /* 100ミリ秒待機してから次の入力確認を行う */
         sleep_ms(100);
     }
 
-    /* スイッチ用GPIOの使用を終了する */
     gpiod_line_request_release(request);
-
-    /* GPIOチップを閉じる */
     gpiod_chip_close(chip);
 
     return NULL;
 }
 
-/*
- * 関数名：main
- * 概要  ：スレッドを作成し、終了処理を行う。
- */
 int main(void)
 {
-    /* 各スレッドを識別するためのID */
     pthread_t led_id;
     pthread_t switch_id;
 
-    /* スレッド間で共有する情報を初期化する */
     thread_data_t data = {
         .mutex = PTHREAD_MUTEX_INITIALIZER,
         .stop_flag = 0
     };
 
-    int ret;
+    pthread_create(&led_id, NULL, led_thread, &data);
+    pthread_create(&switch_id, NULL, switch_thread, &data);
 
-    /* LED制御用スレッドを作成する */
-    ret = pthread_create(&led_id, NULL, led_thread, &data);
-    if (ret != 0) {
-        fprintf(stderr, "led_thread の作成に失敗しました: %s\n", strerror(ret));
-        pthread_mutex_destroy(&data.mutex);
-        return 1;
-    }
-
-    /* スイッチ入力用スレッドを作成する */
-    ret = pthread_create(&switch_id, NULL, switch_thread, &data);
-    if (ret != 0) {
-        fprintf(stderr, "switch_thread の作成に失敗しました: %s\n", strerror(ret));
-        pthread_mutex_lock(&data.mutex);
-        data.stop_flag = 1;
-        pthread_mutex_unlock(&data.mutex);
-        pthread_join(led_id, NULL);
-        pthread_mutex_destroy(&data.mutex);
-        return 1;
-    }
-
-    /* 2つのスレッドによる並行処理を30秒間実行する */
     printf("30秒間、並行処理を実行します。\n");
-    sleep(30);
+    sleep_ms(30 * 1000);
 
-    /*
-     * 30秒経過したため、各スレッドに終了を通知する。
-     * stop_flagは複数スレッドから参照されるため、
-     * mutexを使用して安全に変更する。
-     */
-
-    /* 終了フラグを変更するためmutexをロックする */
+    /* スレッドに終了を通知する */
     pthread_mutex_lock(&data.mutex);
-
-    /* 各スレッドに終了を通知する */
     data.stop_flag = 1;
-
-    /* 終了フラグの変更が終わったためmutexを解除する */
     pthread_mutex_unlock(&data.mutex);
 
-    /*
-     * pthread_join()で各スレッドの終了を待つ。
-     * スレッドが終了する前に共有データを破棄しないようにする。
-     */
-
-    /* LED制御用スレッドの終了を待つ */
     pthread_join(led_id, NULL);
-
-    /* スイッチ入力用スレッドの終了を待つ */
     pthread_join(switch_id, NULL);
 
-    /* 共有データの保護に使用したmutexを破棄する */
     pthread_mutex_destroy(&data.mutex);
 
     printf("プログラムを終了します。\n");
@@ -2645,6 +2460,7 @@ int main(void)
     return 0;
 }
 ```
+
 </details>
 
 <details>
@@ -2732,27 +2548,9 @@ sequenceDiagram
 4. スイッチ入力用のスレッドでスイッチの状態を繰り返し確認する。
 5. メインスレッドから終了を通知し、`pthread_join()`で各スレッドの終了を待つ。
 
-##### プログラムの作成
-
-`pthread_create()`を使用して、LED 制御用とスイッチ入力用のスレッドを作成する。
-
-それぞれのスレッドでは、専用の関数を実行する。
-
-また、`pthread_join()`を使用して、作成したスレッドの終了を待つ。
-
 #### ④ ビルドと書込み
 
-pthread を使用するため、コンパイル時に`-pthread`オプションを指定する。
-
-```bash
-gcc -g -pthread -o no5 no5.c -lgpiod
-```
-
-コンパイル後、次のコマンドでプログラムを実行する。
-
-```bash
-./no5
-```
+[題材1](#1021-題材1--led-点滅)と同様の手順で題材:5のソースコードのビルドと書込みを行う。
 
 #### ⑤ 動作確認
 
@@ -2798,16 +2596,18 @@ IoT 学習 HAT に搭載されている赤 LED、白スイッチを使用する�
 <summary>題材6のテストコード</summary>
 
 ```C
+
+#define _POSIX_C_SOURCE 200809L
+
 #include <stdio.h>
 #include <pthread.h>
 #include <unistd.h>
 #include <time.h>
-#include <string.h>
 #include <gpiod.h>
 
 /* GPIO設定 */
-#define LED_GPIO       17
-#define SWITCH_GPIO    24
+#define LED_GPIO       17U
+#define SWITCH_GPIO    24U
 
 /* LEDの点滅間隔 */
 #define SLOW_INTERVAL  1.0
@@ -2815,76 +2615,46 @@ IoT 学習 HAT に搭載されている赤 LED、白スイッチを使用する�
 
 /* スレッド間で共有する情報 */
 typedef struct {
-    pthread_mutex_t mutex;  /* 共有変数への同時アクセスを防ぐ */
-    int stop_flag;          /* スレッドの終了要求：0=継続、1=終了 */
-    double blink_interval;  /* LEDの点滅間隔（秒） */
+    pthread_mutex_t mutex;
+    int stop_flag;
+    double blink_interval;
 } thread_data_t;
 
-
-/* 関数プロトタイプ宣言 */
-static int is_stopping(thread_data_t* data);
-
-/*
- * 関数名：sleep_ms
- * 概要  ：指定された時間だけ処理を待機させる。
- * 引数  ：milliseconds - 待機時間（ミリ秒）
- * 戻り値：なし
- */
+/* 指定時間待機する */
 static void sleep_ms(unsigned int milliseconds)
 {
     struct timespec ts;
 
-    /* ミリ秒を秒とナノ秒に変換する */
     ts.tv_sec = milliseconds / 1000;
     ts.tv_nsec = (long)(milliseconds % 1000) * 1000000L;
 
-    /* 指定した時間だけ処理を待機させる */
     nanosleep(&ts, NULL);
 }
 
-/*
- * 関数名：request_gpio
- * 概要  ：指定されたGPIOを入力または出力として要求する。
- * 引数  ：chip      - GPIOチップ
- *         offset    - GPIO番号
- *         direction - 入力または出力の方向
- * 戻り値：GPIO要求情報へのポインタ
- *         失敗した場合はNULL
- */
-static struct gpiod_line_request* request_gpio(
-    struct gpiod_chip* chip,
+/* GPIOを入力または出力として要求する */
+static struct gpiod_line_request *request_gpio(
+    struct gpiod_chip *chip,
     unsigned int offset,
     enum gpiod_line_direction direction)
 {
-    struct gpiod_line_settings* settings = NULL;
-    struct gpiod_line_config* line_config = NULL;
-    struct gpiod_line_request* request = NULL;
+    struct gpiod_line_settings *settings;
+    struct gpiod_line_config *line_config;
+    struct gpiod_line_request *request;
 
-    /* GPIOの設定を作成する */
     settings = gpiod_line_settings_new();
-
-    /* GPIOの入出力方向を設定する */
     gpiod_line_settings_set_direction(settings, direction);
 
     if (direction == GPIOD_LINE_DIRECTION_OUTPUT) {
-        /* 出力の場合は初期状態をLOWにする */
         gpiod_line_settings_set_output_value(settings, GPIOD_LINE_VALUE_INACTIVE);
     } else {
-        /* 入力の場合はプルダウンを設定する */
         gpiod_line_settings_set_bias(settings, GPIOD_LINE_BIAS_PULL_DOWN);
     }
 
-    /* GPIOの設定をまとめるための設定オブジェクトを作成する */
     line_config = gpiod_line_config_new();
-
-    /* 指定したGPIO番号に設定を適用する */
     gpiod_line_config_add_line_settings(line_config, &offset, 1, settings);
 
-    /* GPIOの使用を要求する */
     request = gpiod_chip_request_lines(chip, NULL, line_config);
 
-    // cleanup
-    /* 設定オブジェクトを解放する */
     gpiod_line_config_free(line_config);
     gpiod_line_settings_free(settings);
 
@@ -2893,236 +2663,139 @@ static struct gpiod_line_request* request_gpio(
 
 /*
  * 関数名：led_thread
- * 概要  ：LEDを指定された間隔で点滅させる。
- *         終了要求を受け取ると、LEDを消灯して終了する。
- * 引数  ：arg - スレッド間で共有する情報へのポインタ
- * 戻り値：なし
+ * 概要  ：指定された間隔でLEDを点滅させる。
  */
 static void* led_thread(void* arg)
 {
     thread_data_t* data = arg;
-    struct gpiod_chip* chip = NULL;
-    struct gpiod_line_request* request = NULL;
+    struct gpiod_chip* chip;
+    struct gpiod_line_request* request;
     double interval;
     int stop;
 
-    /* GPIOチップを開く */
     chip = gpiod_chip_open("/dev/gpiochip0");
-
-    /* LED用GPIOを出力として要求する */
     request = request_gpio(chip, LED_GPIO, GPIOD_LINE_DIRECTION_OUTPUT);
 
     while (1) {
-        /* 共有変数を取得するため、ミューテックスをロックする */
         pthread_mutex_lock(&data->mutex);
-
         stop = data->stop_flag;
         interval = data->blink_interval;
-
-        /* 共有変数の取得が終わったため、ロックを解除する */
         pthread_mutex_unlock(&data->mutex);
 
-        /* 終了要求があれば、点滅処理を終了する */
         if (stop) {
             break;
         }
 
-        /* LEDを点灯する */
         gpiod_line_request_set_value(request, LED_GPIO, GPIOD_LINE_VALUE_ACTIVE);
-
-        /* 点灯状態を指定時間維持する */
         sleep_ms((unsigned int)(interval * 1000));
 
-        /* LEDを消灯する */
         gpiod_line_request_set_value(request, LED_GPIO, GPIOD_LINE_VALUE_INACTIVE);
-
-        /* 消灯状態を指定時間維持する */
         sleep_ms((unsigned int)(interval * 1000));
     }
 
-    /* スレッド終了時にLEDを消灯する */
     gpiod_line_request_set_value(request, LED_GPIO, GPIOD_LINE_VALUE_INACTIVE);
 
-    /* GPIOの要求を解除する */
     gpiod_line_request_release(request);
-
-    /* GPIOチップを閉じる */
     gpiod_chip_close(chip);
 
     return NULL;
 }
 
-/*
- * 関数名：switch_thread
- * 概要  ：スイッチの入力状態を監視する。
- *         スイッチが押されると、LEDの点滅間隔を切り替える。
- * 引数  ：arg - スレッド間で共有する情報へのポインタ
- * 戻り値：なし
- */
-static void* switch_thread(void* arg)
+/* スイッチ入力スレッド */
+static void *switch_thread(void *arg)
 {
     thread_data_t* data = arg;
-    struct gpiod_chip* chip = NULL;
-    struct gpiod_line_request* request = NULL;
+    struct gpiod_chip* chip;
+    struct gpiod_line_request* request;
     enum gpiod_line_value value;
     double interval;
     int previous_pressed = 0;
+    int stop;
 
-    /* GPIOチップを開く */
     chip = gpiod_chip_open("/dev/gpiochip0");
-
-    /* スイッチ用GPIOを入力として要求する */
     request = request_gpio(chip, SWITCH_GPIO, GPIOD_LINE_DIRECTION_INPUT);
 
     while (1) {
-        /* 終了要求があれば、入力監視を終了する */
-        if (is_stopping(data)) {
+        pthread_mutex_lock(&data->mutex);
+        stop = data->stop_flag;
+        pthread_mutex_unlock(&data->mutex);
+
+        if (stop) {
             break;
         }
 
-        /* スイッチの現在の入力値を取得する */
         value = gpiod_line_request_get_value(request, SWITCH_GPIO);
 
-        /*
-         * Active High：
-         * GPIOがHIGHになったときにスイッチ押下と判断する。
-         */
         if (value == GPIOD_LINE_VALUE_ACTIVE) {
-            /* 前回押されていなかった場合のみ、押下処理を行う */
             if (!previous_pressed) {
-                /* チャタリング対策として少し待機する */
+                /* チャタリング対策 */
                 sleep_ms(30);
-
-                /* 待機後にスイッチの状態を再確認する */
                 value = gpiod_line_request_get_value(request, SWITCH_GPIO);
 
-                /* 待機後もHIGHであれば、押下を確定する */
                 if (value == GPIOD_LINE_VALUE_ACTIVE) {
-                    /* 共有変数を変更するため、ミューテックスをロックする */
+                    /* 点滅間隔を切り替える */
                     pthread_mutex_lock(&data->mutex);
 
-                    /* 点滅間隔を遅い状態と速い状態で切り替える */
                     if (data->blink_interval == SLOW_INTERVAL) {
                         data->blink_interval = FAST_INTERVAL;
                     } else {
                         data->blink_interval = SLOW_INTERVAL;
                     }
 
-                    /* 切り替え後の点滅間隔を取得する */
                     interval = data->blink_interval;
-
-                    /* 共有変数の変更が終わったため、ロックを解除する */
                     pthread_mutex_unlock(&data->mutex);
 
-                    /* 切り替え後の点滅間隔を表示する */
                     printf("LED点滅間隔：%.1f秒\n", interval);
 
-                    /* 押下済みとして記録し、連続検出を防ぐ */
                     previous_pressed = 1;
                 }
             }
         } else {
-            /* スイッチが離されたら、次の押下を検出できるようにする */
             previous_pressed = 0;
         }
 
-        /* 次の入力確認まで少し待機する */
         sleep_ms(50);
     }
 
-    /* GPIOの要求を解除する */
     gpiod_line_request_release(request);
-
-    /* GPIOチップを閉じる */
     gpiod_chip_close(chip);
 
     return NULL;
 }
 
-/*
- * 関数名：is_stopping
- * 概要  ：スレッドの終了要求状態を確認する。
- *         共有変数を安全に読み取るため、ミューテックスを使用する。
- * 引数  ：data - スレッド間で共有する情報へのポインタ
- * 戻り値：終了要求がある場合は1、ない場合は0
- */
-static int is_stopping(thread_data_t* data)
-{
-    int stop;
-
-    /* 共有変数を読み取るため、ミューテックスをロックする */
-    pthread_mutex_lock(&data->mutex);
-
-    stop = data->stop_flag;
-
-    /* 読み取りが終わったため、ロックを解除する */
-    pthread_mutex_unlock(&data->mutex);
-
-    return stop;
-}
-
-/*
- * 関数名：main
- * 概要  ：スレッドを作成し、終了処理を行う。
- */
 int main(void)
 {
     pthread_t led_id;
     pthread_t switch_id;
 
-    /* スレッド間で共有する情報を初期化する */
     thread_data_t data = {
         .mutex = PTHREAD_MUTEX_INITIALIZER,
         .stop_flag = 0,
         .blink_interval = SLOW_INTERVAL
     };
 
-    int ret;
+    pthread_create(&led_id, NULL, led_thread, &data);
+    pthread_create(&switch_id, NULL, switch_thread, &data);
 
-    /* LED制御用スレッドを作成する */
-    ret = pthread_create(&led_id, NULL, led_thread, &data);
-    if (ret != 0) {
-        fprintf(stderr, "led_thread の作成に失敗しました: %s\n", strerror(ret));
-        pthread_mutex_destroy(&data.mutex);
-        return 1;
-    }
-
-    /* スイッチ入力用スレッドを作成する */
-    ret = pthread_create(&switch_id, NULL, switch_thread, &data);
-    if (ret != 0) {
-        fprintf(stderr, "switch_thread の作成に失敗しました: %s\n", strerror(ret));
-        pthread_mutex_lock(&data.mutex);
-        data.stop_flag = 1;
-        pthread_mutex_unlock(&data.mutex);
-        pthread_join(led_id, NULL);
-        pthread_mutex_destroy(&data.mutex);
-        return 1;
-    }
-
-    /* 並行処理の実行開始を表示する */
     printf("30秒間、並行処理を実行します。\n");
+    sleep_ms(30 * 1000);
 
-    /* 30秒間、メインスレッドを待機させる */
-    sleep(30);
-
-    /* 各スレッドに終了を通知する */
+    /* スレッドに終了を通知する */
     pthread_mutex_lock(&data.mutex);
     data.stop_flag = 1;
     pthread_mutex_unlock(&data.mutex);
 
-    /* 各スレッドの終了を待つ */
     pthread_join(led_id, NULL);
     pthread_join(switch_id, NULL);
 
-    /* ミューテックスを破棄する */
     pthread_mutex_destroy(&data.mutex);
 
-    /* プログラムの終了を表示する */
     printf("プログラムを終了します。\n");
 
     return 0;
 }
 ```
+
 </details>
 
 <details>
@@ -3229,7 +2902,7 @@ sequenceDiagram
 
 </details>
 
-##### スレッド間のデータ共有
+###### スレッド間のデータ共有
 
 同じプロセス内のスレッドはメモリを共有するため、複数のスレッドから同じ変数にアクセスできる。
 
@@ -3243,7 +2916,7 @@ sequenceDiagram
 
 そのため、共有変数にアクセスする際には排他制御を行う。
 
-##### 排他制御
+###### 排他制御
 
 排他制御とは、複数のスレッドが共有データに同時にアクセスしないようにする仕組みである。
 
@@ -3274,27 +2947,9 @@ pthread では、mutex を使用して排他制御を行う。
 6. スイッチが操作された場合、mutex で排他制御を行い、共有変数の点滅間隔を変更する。
 7. メインスレッドから終了を通知し、`pthread_join()`で各スレッドの終了を待つ。
 
-##### プログラムの作成
-
-LED 制御用のスレッドとスイッチ入力用のスレッドを作成する。
-
-共有変数へのアクセスには mutex を使用する。
-
-LED 制御用スレッドでは、点滅間隔を取得した後に mutex のロックを解除し、LED の点灯・消灯や待機処理を行う。
-
 #### ④ ビルドと書込み
 
-pthread を使用するため、コンパイル時に`-pthread`オプションを指定する。
-
-```bash
-gcc -g -pthread -o no6 no6.c -lgpiod
-```
-
-コンパイル後、次のコマンドでプログラムを実行する。
-
-```bash
-./no6
-```
+[題材1](#1021-題材1--led-点滅)と同様の手順で題材:6のソースコードのビルドと書込みを行う。
 
 #### ⑤ 動作確認
 
@@ -3341,16 +2996,18 @@ gcc -g -pthread -o no6 no6.c -lgpiod
 
 ## 10. Python編
 
-この章では、Python を使用してこれまでの課題で与えられたことを再度実装することで、C 言語と Python の違いを確認する。
-Raspberry Pi にはあらかじめ Python がインストールされており、コンパイル(ビルド)を行わずに実行できるため、ハードウェア制御の動作検証を素早く実施できる。
+この章では、第4, 9章で C 言語により実装した各題材を Python で実装する。
 
 ### 10.1 準備
 
-ここでは、本課題を達成するのに必要な Python の環境確認と外部ライブラリの導入、プロジェクト作成を行う。
+ここでは、本課題を達成するのに必要な Python の環境確認と外部ライブラリの導入、プロジェクト作成、プログラムの実行とデバッグを行う。
 
 ### 10.1.1 Python と外部ライブラリの確認・インストール
 
-前提条件として次のコマンドを実行し、想定しているバージョン`Python 3.13.x`が出力されていることを確認する。
+前提条件として本研修で使用するPythonのバージョンは次の通りとなる。
+`Python 3.13.x`
+
+TeraTerm 経由で SSH 接続した Raspberry Pi Zero W 上で次のコマンドを実行する。
 
 ```bash
 python --version
@@ -4262,10 +3919,12 @@ python no6.py
 
 本章で実装した題材を通して確認できる、C言語 と Python の主な違いは次のとおりである。
 
-| **C言語** | **Python** | **Pythonの特徴** |
-| --- | --- | --- |
-| GCC や GDB などの開発ツールを導入し、ソースコードをコンパイルしてから実行する必要がある | Python は Raspberry Pi OS にインタプリタと標準デバッガ（`pdb`）が最初から含まれており、コンパイルを行わずにスクリプトをそのまま実行できる（ GPIO やシリアル通信を行う場合のみ、必要なライブラリを追加する）| **ビルド不要で実行・デバッグを開始できる** |
-| GDB では変数に加えてメモリアドレスや CPUレジスタ の値まで確認できる | `pdb`ではメモリやレジスタを直接参照することはできず、主に処理の流れや変数の値を確認するために使用する。 | **デバッガで確認できる範囲が異なる** |
-| 初期化やリソース解放・排他制御などの前処理・後処理を明示的に記述する必要があり、コード量が増えやすい。 | `gpiozero` や標準ライブラリ（`threading`、`queue` など）を利用することで、GPIO の初期化・解放やスレッド間の排他制御を簡潔に記述でき、C言語に比べてコードの行数を抑えて実装できる。 | **少ないコード量で実装できる** |
+| **C言語** | **Python** |
+| --- | --- |
+| GCC や GDB などの開発ツールを導入し、ソースコードをコンパイルしてから実行する必要がある | Python は Raspberry Pi OS にインタプリタと標準デバッガ（`pdb`）が最初から含まれており、コンパイルを行わずにスクリプトをそのまま実行できる（ GPIO やシリアル通信を行う場合のみ、必要なライブラリを追加する）|
+| GDB では変数に加えてメモリアドレスや CPUレジスタ の値まで確認できる | `pdb`ではメモリやレジスタを直接参照することはできず、主に処理の流れや変数の値を確認するために使用する。 |
+| 初期化やリソース解放・排他制御などの前処理・後処理を明示的に記述する必要があり、コード量が増えやすい。 | `gpiozero` や標準ライブラリ（`threading`、`queue` など）を利用することで、GPIO の初期化・解放やスレッド間の排他制御を簡潔に記述でき、C言語に比べてコードの行数を抑えて実装できる。 |
 
 ---
+
+Pythonの特徴として、**ビルド不要で実行・デバッグを開始できる** **デバッガで確認できる範囲が異なる** **少ないコード量で実装できる** が挙げられる。
