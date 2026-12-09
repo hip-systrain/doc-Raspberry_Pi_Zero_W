@@ -790,11 +790,7 @@ sudo reboot
 3. [フォルダーを開く]を選択する。<br>
 ![フォルダーを開く](../pi_zero_w/images/z2_vscode_folder.png)<br>
 
-4. フォルダー選択画面でフォルダを選択する。<br>
-![作業フォルダを選択](../pi_zero_w/images/z2_vscode_folder_open.png)<br>
-
-5. [フォルダーの選択]をクリックする。<br>
-![](../pi_zero_w/images/z2_vscode_folder_open_click.png)<br>
+4. 開発 PC 作成した作業フォルダを選択する。
 　
    >確認： VS Code のエクスプローラーに選択したフォルダが表示されれば成功。<br><br>
    ![](../pi_zero_w/images/z2_vscode_pi_zero_w.png)
@@ -1349,7 +1345,6 @@ IoT 学習 HAT の白スイッチを押した回数を開発 PC に表示。
 
    ```c
    #define _POSIX_C_SOURCE 200809L
-   #define _DEFAULT_SOURCE
 
    #include <gpiod.h>
    #include <stdio.h>
