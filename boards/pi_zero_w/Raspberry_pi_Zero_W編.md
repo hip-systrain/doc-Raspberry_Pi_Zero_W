@@ -778,8 +778,7 @@ sudo reboot
 <br>
 
 **開発 PC に作業フォルダを作成**<br>
-- 開発 PC のエクスプローラーで任意の場所に作業フォルダを作成する。<br><br>
-
+- 開発 PC のエクスプローラーで、任意の場所に作業フォルダ(例：C:\Users\<username>\Desktop\pi_zero_w)を作成する。
 
 **VS Code で作業フォルダを開く**<br>
 
