@@ -1,13 +1,20 @@
 # 【Raspberry Pi Zero W】開発手順書
 
-| 項目 | 内容 |
-| ---- | ---- |
-| 対象ボード | Raspberry Pi Zero W |
-| 開発言語 | C / Python |
-| IDE・ツール | TeraTerm 5.7.1 / Raspberry Pi Imager v2.0.12 / <br>OpenSSH_10 / GCC 14.2.0 / <br>GNU Make 4.4.1 / GDB 16.2 / <br>WinSCP-6.5.5 / Visual Studio Code v1.148.0 |
-| SDK・ライブラリ | libgpiod 2.2.1 |
-| 開発 PCのOS | Windows 11 26H2 |
-| 最終検証日 | 2026/12/7 |
+| 項目            | 内容                        |
+| --------------- | --------------------------- |
+| 対象ボード      | Raspberry Pi Zero W         |
+| 開発言語        | C / Python                  |
+| IDE・ツール     | TeraTerm 5.7.1              |
+|                 | Raspberry Pi Imager v2.0.12 |
+|                 | OpenSSH_10                  |
+|                 | GCC 14.2.0                  |
+|                 | GNU Make 4.4.1              |
+|                 | GDB 16.2                    |
+|                 | WinSCP-6.5.5                |
+|                 | Visual Studio Code v1.148.0 |
+| SDK・ライブラリ | libgpiod 2.2.1              |
+| 開発 PCのOS     | Windows 11 26H2             |
+| 最終検証日      | 2026/12/7                   |
 
 ## 改版履歴
 
@@ -36,6 +43,7 @@
 | 0.21 | (2026/12/9) | 熊谷 琉希 | 第3,4章記載修正 |
 | 0.22 | (2026/12/9) | 谷口 亮太郎 | 項番号の記載統一 |
 | 0.23 | (2026/12/10) | 熊谷 琉希 | 第3,4章記載修正 |
+| 0.24 | (2026/12/9) | 谷口 亮太郎 | IDE・ツールの記載修正 |
 ---
 
 ## 0. 概要
