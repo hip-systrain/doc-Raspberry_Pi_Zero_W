@@ -114,8 +114,6 @@
 - 電源入れ方
 - 電源切り方
 - I2C の設定
-- Raspberry Pi OS の書き込み・初期設定(1.3章のどこかにリンクいれる)
-- ssh 接続(1.3章のどこかにリンクいれる)
 
 ツールのインストール手順と確認を行う章を下記に示す。
 
@@ -123,9 +121,9 @@
 | -- | -- | -- | 
 | Raspberry Pi Imager                    | [1.1.1 Raspberry Pi Imager のインストール](#111-Raspberry-Pi-Imager-の確認) | [1.3.1 Raspberry Pi Imager の確認](#111-Raspberry-Pi-Imager-のインストール) |   
 | TeraTerm                               | [1.1.2 TeraTerm のインストール](#112-TeraTerm-のインストール)                       | [1.3.2 TeraTerm の確認](#132-TeraTerm-の確認)                       |  
-| WinSCP                                 | [1.1.4 WinSCP のインストール](#114-WinSCP-のインストール)                           | [1.3.4 WinSCP のインストール](#114-WinSCP-のインストール)                           |  
-| Visual Studio Code                     | [1.1.5 Visual Studio Code のインストール](#115-Visual-Studio-Code-のインストール)   | [1.1.5 Visual Studio Code のインストール](#115-Visual-Studio-Code-のインストール)   |  
-| Windows OpenSSH                        | [1.1.3 Windows OpenSSH のインストール](#113-Windows-OpenSSH-のインストール)<br>※実施しない                                                                          | [1.3.1 開発 PC 側の確認](#131-開発-PC-側の確認)                                     |  
+| WinSCP                                 | [1.1.4 WinSCP のインストール](#114-WinSCP-のインストール)                           | [1.3.4 WinSCP の確認](#134-WinSCP-の確認)                           |  
+| Visual Studio Code                     | [1.1.5 Visual Studio Code のインストール](#115-Visual-Studio-Code-のインストール)   | [1.3.5 Visual Studio Code のインストール](#135-Visual-Studio-Code-の確認)   |  
+| Windows OpenSSH                        | [1.1.3 Windows OpenSSH のインストール](#113-Windows-OpenSSH-のインストール)<br>※実施しない                                                                          | [1.3.6 開発 PC 側の確認](#136-開発-PC-側の確認)                                     |  
 | GCC<br>GNU Make<br>GDB<br>libgpiod<br> | [1.1.6 Raspberry Pi 側のインストール](#116-Raspberry-Pi-側のインストール) | [1.3.2 Raspberry Pi 側の確認](#132-Raspberry-Pi-側の確認) |
 
 ドライバのインストール手順と確認を行う章を下記に示す。
@@ -177,8 +175,8 @@ Raspberry Pi Zero W で I2C 通信を行うために、I2C を有効化する。
 
 **事前準備**
 
-- Raspberry Pi OS の書き込み・初期設定が完了していること。
-- [1.1.2 TeraTerm のインストール](#112-TeraTerm-のインストール)  の手順に沿って、TeraTerm のインストールが完了していること。
+- [1.3.1 Raspberry Pi Imager の確認](#131-Raspberry-Pi-Imager-の確認)が完了していること。
+- [1.3.2 TeraTerm の確認](#132-TeraTerm-の確認)が完了していること。
 
 **実施手順**
 
@@ -234,18 +232,43 @@ Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をイン
 
 ![Raspberry Pi Imager ダウンロード画面](images/z1_RaspberryPiImagerDownload.png)
 
-3. ダウンロードしたインストーラーをダブルクリックする。
+3. ダウンロードした`imager_2.0.12.exe`をダブルクリックする。
 
-4. インストール画面が表示されたら、画面の指示に従ってインストールする。
+![Raspberry Pi Imager ダブルクリック](images/z1_RaspberryPiImagerClc.png)
 
-![Raspberry Pi Imager インストール画面](images/z1_RaspberryPiImagerInstall.png)
+4. 「Select Setup Language」画面が開かれ、インストール中に使用する言語として、 English を選択する。
 
-5. インストール完了後、スタートメニューから Raspberry Pi Imager を起動する。
+![z1_RaspberryPiImagerLanguageEnglish](images/z1_RaspberryPiImagerLanguageEnglish.png)
 
-![Raspberry Pi Imager 起動画面](images/z1_RaspberryPiImagerStart.png)
+5. OK を押下する。
 
-> 確認 : Raspberry Pi Imager のメイン画面が表示されればインストール成功。
+![z1_RaspberryPiImagerLanguageEnglish](images/z1_RaspberryPiImagerLanguageEnglishOk.png)
 
+6. 「Welcome to the Raspberry Pi Lmager Setup Wizard」画面が開かれ、 Next を押下する。
+
+![z1_WelcomeToTheRaspberryPiLmagerSetupWizard](images/z1_WelcomeToTheRaspberryPiLmagerSetupWizard.png)
+
+7. 「License Agreement」画面が開かれ、 I accept the agreement を選択する。
+
+![z1_WelcomeToTheRaspberryPiLmagerSetupWizard](images/z1_LicenseAgreement.png)
+
+8. Next を押下する。
+
+![z1_WelcomeToTheRaspberryPiLmagerSetupWizard](images/z1_LicenseAgreementNext.png)
+
+9. 「Select Destination Location」画面が開かれ、 Next を押下する。
+
+![z1_Select_Destination_Location](images/z1_Select_Destination_Location.png)
+
+10. 「Select Additional Tasks」画面が開かれ、 Next を押下する。
+
+![z1_Select_Destination_Location](images/z1_Select_Additional_Tasks.png)
+
+11. 「このデバイス ソフトウェアをインストールしますか?」画面が開かれ、インストール(I) を押下する。
+
+![z1_ImagerSoftInstall](images/z1_ImagerSoftInstall.png)
+
+> 確認 : 「Completing the Rasberry Pi Imager Setup Wizard」画面が表示されればインストール成功。
 
 #### 1.1.2 TeraTerm のインストール
 本節では、PC とマイコンをシリアル通信で接続し、データの送受信や確認をするために使用する TeraTerm のインストール手順を記載する。<br>
@@ -574,6 +597,8 @@ Raspberry Pi Imager を用いて、 Raspberry Pi Zero W でプログラムを実
 
 #### 1.3.3 Windows OpenSSH の確認
 
+Windows OpenSSH がインストールされ、使用できることを確認する。
+
 1. コマンドプロンプトを起動する。
 
 2. 次のコマンドを実行する。
@@ -594,27 +619,65 @@ ssh -V
 
 ![デバイスマネージャーの確認](images/z1_check_USBport.png)
 
-#### 1.3.4 WinSCPの確認
-ファイル転送に使うツール。
-ソースファイルなどの転送に使う
 
-下記手順を実施して、ファイル転送できることを確認する。
+#### 1.3.4 WinSCP の確認
 
-1. 
-2. 
-3. 
+WinSCP を使用して、開発 PC と Raspberry Pi Zero W 間でファイル転送ができることを確認する。
+
+1. WinSCP を起動する。
+
+2. ログイン画面で、次の接続情報を入力する。
+
+   | 項目 | 設定値 |
+   | --- | --- |
+   | 転送プロトコル | SFTP |
+   | ホスト名 | Raspberry Pi Zero W のホスト名または IP アドレス |
+   | ポート番号 | 22 |
+   | ユーザー名 | Raspberry Pi Imager で設定したユーザー名 |
+   | パスワード | Raspberry Pi Imager で設定したパスワード |
+
+3. 「ログイン」を押下する。
+
+4. 接続後、Raspberry Pi Zero W 側のファイル一覧が表示されることを確認する。
+
+5. 開発 PC 側で任意のテキストファイルを作成する。
+
+6. 作成したファイルを Raspberry Pi Zero W 側へ転送する。
+
+7. 転送先にファイルが表示されることを確認する。
+
+> 確認：Raspberry Pi Zero W に接続でき、ファイルを転送できれば成功。
+
 
 #### 1.3.5 Visual Studio Code の確認
-ソース作成などに使う。
-エディタ。
 
-下記手順実施して、ソースファイル作れること確認する。
+Visual Studio Code を使用して、ソースファイルの作成・編集ができることを確認する。
 
-1. 
-2. 
-3. 
+1. 開発 PC で Visual Studio Code を起動する。
 
-#### 1.3.2 Raspberry Pi 側の確認
+2. メニューバーの「ファイル」から「新しいテキストファイル」を選択する。
+
+3. 次の内容を入力する。
+
+   ```c
+   #include <stdio.h>
+
+   int main(void)
+   {
+       printf("Hello World!\n");
+       return 0;
+   }
+   ```
+
+4. 「ファイル」から「名前を付けて保存」を選択する。
+
+5. ファイル名を `test.c` にして保存する。
+
+6. 保存したファイルを開き、入力した内容が表示されることを確認する。
+
+> 確認：ソースファイルを作成・保存でき、保存した内容を表示できれば成功。
+
+#### 1.3.6 Raspberry Pi 側の確認
 
 ビルドなどに使う。
 下記手順実施して、問題なくインストールされてること確認する。
