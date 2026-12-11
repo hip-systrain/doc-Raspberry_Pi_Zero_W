@@ -111,19 +111,19 @@
 本章では、Raspberry Pi Zero W でプログラム開発を行うために必要な環境を構築する。
 
 環境構築のために下記の実施手順を示す。
-- Raspberry Pi OS の書き込み・初期設定
 - 電源入れ方
 - 電源切り方
 - I2C の設定
-- ssh 接続
+- Raspberry Pi OS の書き込み・初期設定(1.3章のどこかにリンクいれる)
+- ssh 接続(1.3章のどこかにリンクいれる)
 
 ツールのインストール手順と確認を行う章を下記に示す。
 
-| ツール                                 | インストール手順                                                               | 確認                                                             |  
-| -------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | 
-| Raspberry Pi Imager                    | [1.1.1 Raspberry Pi Imager のインストール](#111-Raspberry-Pi-Imager-のインストール) | [1.1.1 Raspberry Pi Imager のインストール](#111-Raspberry-Pi-Imager-のインストール) |   
-| TeraTerm                               | [1.1.2 TeraTerm のインストール](#112-TeraTerm-のインストール)                       | [1.1.2 TeraTerm のインストール](#112-TeraTerm-のインストール)                       |  
-| WinSCP                                 | [1.1.4 WinSCP のインストール](#114-WinSCP-のインストール)                           | [1.1.4 WinSCP のインストール](#114-WinSCP-のインストール)                           |  
+| ツール| インストール手順| 確認|  
+| -- | -- | -- | 
+| Raspberry Pi Imager                    | [1.1.1 Raspberry Pi Imager のインストール](#111-Raspberry-Pi-Imager-の確認) | [1.3.1 Raspberry Pi Imager の確認](#111-Raspberry-Pi-Imager-のインストール) |   
+| TeraTerm                               | [1.1.2 TeraTerm のインストール](#112-TeraTerm-のインストール)                       | [1.3.2 TeraTerm の確認](#132-TeraTerm-の確認)                       |  
+| WinSCP                                 | [1.1.4 WinSCP のインストール](#114-WinSCP-のインストール)                           | [1.3.4 WinSCP のインストール](#114-WinSCP-のインストール)                           |  
 | Visual Studio Code                     | [1.1.5 Visual Studio Code のインストール](#115-Visual-Studio-Code-のインストール)   | [1.1.5 Visual Studio Code のインストール](#115-Visual-Studio-Code-のインストール)   |  
 | Windows OpenSSH                        | [1.1.3 Windows OpenSSH のインストール](#113-Windows-OpenSSH-のインストール)<br>※実施しない                                                                          | [1.3.1 開発 PC 側の確認](#131-開発-PC-側の確認)                                     |  
 | GCC<br>GNU Make<br>GDB<br>libgpiod<br> | [1.1.6 Raspberry Pi 側のインストール](#116-Raspberry-Pi-側のインストール) | [1.3.2 Raspberry Pi 側の確認](#132-Raspberry-Pi-側の確認) |
@@ -133,131 +133,6 @@
 | ドライバ                          | インストール手順 | 確認                                            |
 | --------------------------------- | ------------ | ----------------------------------------------- |
 | CH340E USB シリアル変換モジュール | [1.2 ドライバのインストール](#12-ドライバのインストール)<br>※実施しない   | [1.3.1 開発 PC 側の確認](#131-開発-PC-側の確認) |
-
-**【Raspberry Pi OS の書き込み・初期設定】**
-
-Raspberry Pi Zero W でプログラムを実行するために、microSD カードへ Raspberry Pi OS を書き込み、初期設定を行う。
-
-**事前準備**
-
-- [1.1.1 Raspberry Pi Imager のインストール](#111-Raspberry-Pi-Imager-のインストール)が完了していること。
-
-**実施手順**
-
-1. Raspberry Pi Zero W の microSD カードを PC に挿入する。
-
-2. Raspberry Pi Imager を起動する。
-
-3. 「Device」 画面が開かれ、Raspberry Pi Zero を選択する。
-
-![Raspberry Pi Imager(1)](images/z1_ImagerDeviceSelect.png)
-
-4. 次へを押下する。
-
-![Raspberry Pi Imager(1)](images/z1_ImagerDeviceSelectNext.png)
-
-5. 「OS」画面が開かれ、Raspberry Pi OS (32-bit) を選択する。
-
-![Raspberry Pi Imager(2)](images/z1_ImagerOsSelect.png)
-
-6. 次へを押下する。
-
-![Raspberry Pi Imager(2)](images/z1_ImagerOsSelectNext.png)
-
-7. 「ストレージ」画面が開かれ、表示されているストレージデバイスを選択する。
-
-![Raspberry Pi Imager(3)](images/z1_ImagerStorage.png)
-
-> 注意 : Exclude system drives のチェックはつける。
-
-8. 次へを押下する。
-
-![Raspberry Pi Imager(3)](images/z1_ImagerStorageNext.png)
-
-9. hostname を設定する。
-
-![Raspberry Pi Imager(4)](images/動確_1.1_RasPiOS(4).png)
-
-> 確認 : hostname は文字、数字、ハイフンのみで入力する。
-
-> 注意 : ホスト名は SSH 接続するときに使用するため、控えておく。
-
-10. 次へを押下する。
-
-![Raspberry Pi Imager(4)](images/z1_ImagerHostnameNext.png)
-
-11. 「Localisation」画面が開かれ、下記のロケーションを設定する。
-
-| Capital city         | Tokyo (Japan) |
-| -------------------- | ------------- |
-| Time Zone            | Asia/Tokyo    |
-| キーボードレイアウト | jp            |
-
-![Raspberry Pi Imager(5)](images/動確_1.1_RasPiOS(5).png)
-
-12. 次へを押下する。
-
-![Raspberry Pi Imager(5)](images/z1_ImagerLocationNext.png)
-
-13. 「User」画面が開かれ、ユーザー名とパスワードを設定する。
-
-![Raspberry Pi Imager(6)](images/動確_1.1_RasPiOS(6).png)
-
-> 確認 : ユーザー名、パスワードは半角英数のみで入力し、空白は含めない。
-
-> 注意 : ユーザー名・パスワードは SSH 接続するときに使用するため、控えておく。
-
-14. 次へを押下する。
-
-![Raspberry Pi Imager(6)](images/z1_ImagerUsernameNext.png)
-
-15. 「Wi-Fi」画面が開かれ、SSIDとパスワードを入力する。
-
-![Raspberry Pi Imager(7)](images/動確_1.1_RasPiOS(7).png)
-
-> 確認 : 研修用 Wi-Fi の SSID とパスワードを講師から受け取る。
-
-16. 次へを押下する。
-
-![Raspberry Pi Imager(7)](images/z1_ImagerWi-FiNext.png)
-
-17. 「SSH authentication」画面が開かれ、SSHを有効化する。
-
-![Raspberry Pi Imager(8)](images/動確_1.1_RasPiOS(08).png)
-
-18. 次へを押下する。
-
-![Raspberry Pi Imager(8)](images/z1_ImagerSshNext.png)
-
-19. 「Raspberry Pi Connect」画面が開かれ、Raspberry Pi Connect を無効化する。
-
-![Raspberry Pi Imager(09)](images/動確_1.1_RasPiOS(09).png)
-
-20. 次へを押下する。
-
-![Raspberry Pi Imager(09)](images/z1_ImagerConnectNext.png)
-
-21. Write を押下し、書き込みを始める。
-
-![Raspberry Pi Imager(10)](images/z1_ImagerWrite.png)
-
-22. I UNDERSTAND, ERASE AND WRITE を押下する。
-
-![Raspberry Pi Imager(11)](images/z1_ImagerUnderstandAndWrite.png)
-
-> 確認 : 書き込み時に、現在 microSD カードに書かれている内容を削除してから書き込むことを確認されているため、理解していることを伝える。
-
-23. 書き込みが終了したら FINISH を押下する。
-
-![Raspberry Pi Imager(12)](images/z1_ImagerFin.png)
-
-24. microSD カードを抜く。
-
-**Raspberry Pi Zero W の電源操作**
-
-Raspberry Pi Zero W を使用するために、電源の入れ方と安全に電源を切る方法を示す。
-
-
 
 
 **【電源の入れ方】**
@@ -292,56 +167,7 @@ sudo shutdown -h now
 
 4. 終了したことを確認してから、USB ケーブルを取り外す。
 
-> 確認 : SSH 接続が切断され、本体の緑色 LED が消灯していれば、OS の終了処理が完了している。
-
 > 注意 : OS の終了処理中に電源を取り外すと、microSD カード内のデータが破損するおそれがある。必ず終了処理が完了してから電源を取り外す。
-
-**SSH 接続の準備・接続**
-
-SSH 接続を使用すると、開発 PC から Raspberry Pi Zero W にコマンドを入力し、プログラムのビルドや実行を行うことができる。
-
-**事前準備**
-
-- Raspberry Pi OS の書き込み・初期設定が完了していること。
-- [1.1.2 TeraTerm のインストール](#112-TeraTerm-のインストール)  の手順に沿って、TeraTerm のインストールが完了していること。
-
-**実施手順**
-
-**起動とネットワークの確認**
-
-Raspberry Pi Zero W の電源を入れ、OS の起動が完了していることを確認する。電源操作は「Raspberry Pi Zero W の電源操作」を参照する。
-
-開発 PC のコマンドプロンプトで以下を実行し、Raspberry Pi Zero W に接続できることを確認する。
-
-```bash
-ping ホスト名.local
-```
-
-> 注意 : 開発 PC と Raspberry Pi Zero W で同じ Wi-Fi を使用する。
-
-**SSH 接続**
-
-1. 開発 PC で Tera Term を起動する。
-
-2. 「新しい接続」画面で「TCP/IP」を選択する。
-
-3. ホストに Raspberry Pi Zero W のホスト名または IP アドレスを入力する。
-
-4. サービスに「SSH」を選択する。
-
-5. TCP ポートに「22」を入力する。
-
-6. 「OK」を押下する。
-
-![tera_term設定画面](images/z1_TeraTermSetting.png)
-
-7. SSH 認証画面で、Raspberry Pi Imager で設定したユーザー名とパスワードを入力する。
-
-![tera_termログイン画面](images/z1_TeraTermLogin.png)
-
-> 確認 : Raspberry Pi Zero W のコマンド入力画面が表示されれば SSH 接続成功。
-
-> 注意 : SSH 接続には、Raspberry Pi Imager の初期設定で SSH を有効にしておく必要がある。
 
 **I2C の設定**
 
@@ -352,7 +178,6 @@ Raspberry Pi Zero W で I2C 通信を行うために、I2C を有効化する。
 **事前準備**
 
 - Raspberry Pi OS の書き込み・初期設定が完了していること。
-- Raspberry Pi Zero W に SSH 接続できること。
 - [1.1.2 TeraTerm のインストール](#112-TeraTerm-のインストール)  の手順に沿って、TeraTerm のインストールが完了していること。
 
 **実施手順**
@@ -607,7 +432,147 @@ sudo apt install -y libgpiod-dev
 
 本節では、インストールしたツールが使用できることを確認する。
 
-#### 1.3.1 開発 PC 側の確認
+#### 1.3.1 Raspberry Pi Imager の確認
+
+Raspberry Pi Imager がインストールできたことの確認を行う。
+
+Raspberry Pi Imager を用いて、 Raspberry Pi Zero W でプログラムを実行するために、microSD カードへ Raspberry Pi OS を書き込みと初期設定を行う。
+
+1. Raspberry Pi Zero W の microSD カードを PC に挿入する。
+
+2. Raspberry Pi Imager を起動する。
+
+![Raspberry Pi Imager(1)](images/z1_RaspberryPiImagerStart(1).png)
+
+3. 「Device」 画面が開かれ、Raspberry Pi Zero を選択する。
+
+![Raspberry Pi Imager(1)](images/z1_ImagerDeviceSelect.png)
+
+4. 次へを押下する。
+
+![Raspberry Pi Imager(1)](images/z1_ImagerDeviceSelectNext.png)
+
+5. 「OS」画面が開かれ、Raspberry Pi OS (32-bit) を選択する。
+
+![Raspberry Pi Imager(2)](images/z1_ImagerOsSelect.png)
+
+6. 次へを押下する。
+
+![Raspberry Pi Imager(2)](images/z1_ImagerOsSelectNext.png)
+
+7. 「ストレージ」画面が開かれ、表示されているストレージデバイスを選択する。
+
+![Raspberry Pi Imager(3)](images/z1_ImagerSelectSDHC.png)
+
+7.  Exclude system drives のチェックをつける。
+
+![Raspberry Pi Imager(3)](images/z1_ImagerCheckExcludeSystemDrives.png)
+
+8. 次へを押下する。
+
+![Raspberry Pi Imager(3)](images/z1_ImagerStorageNext.png)
+
+9. hostname を設定する。
+
+![Raspberry Pi Imager(4)](images/動確_1.1_RasPiOS(4).png)
+
+> 注意 : ホスト名は SSH 接続するときに使用するため、控えておく。
+
+10. 次へを押下する。
+
+![Raspberry Pi Imager(4)](images/z1_ImagerHostnameNext.png)
+
+11. 「Localisation」画面が開かれ、下記のロケーションを設定する。
+
+| 項目 |設定|
+| -------------------- | ------------- |
+| Capital city         | Tokyo (Japan) |
+| Time Zone            | Asia/Tokyo    |
+| キーボードレイアウト | jp            |
+
+![Raspberry Pi Imager(5)](images/動確_1.1_RasPiOS(5).png)
+
+12. 次へを押下する。
+
+![Raspberry Pi Imager(5)](images/z1_ImagerLocationNext.png)
+
+13. 「User」画面が開かれ、ユーザー名とパスワードを設定する。
+
+![Raspberry Pi Imager(6)](images/動確_1.1_RasPiOS(6).png)
+
+> 注意 : ユーザー名、パスワードには空白は含めない。
+
+> 注意 : ユーザー名・パスワードは SSH 接続するときに使用するため、控えておく。
+
+14. 次へを押下する。
+
+![Raspberry Pi Imager(6)](images/z1_ImagerUsernameNext.png)
+
+15. 「Wi-Fi」画面が開かれ、SSIDとパスワードを入力する。
+
+![Raspberry Pi Imager(7)](images/動確_1.1_RasPiOS(7).png)
+
+> 確認 : 研修用 Wi-Fi の SSID とパスワードを講師から受け取る。
+
+16. 次へを押下する。
+
+![Raspberry Pi Imager(7)](images/z1_ImagerWi-FiNext.png)
+
+17. 「SSH authentication」画面が開かれ、SSHを有効化する。
+
+![Raspberry Pi Imager(8)](images/動確_1.1_RasPiOS(08).png)
+
+18. 次へを押下する。
+
+![Raspberry Pi Imager(8)](images/z1_ImagerSshNext.png)
+
+19. 「Raspberry Pi Connect」画面が開かれ、Raspberry Pi Connect を無効化する。
+
+![Raspberry Pi Imager(09)](images/動確_1.1_RasPiOS(09).png)
+
+20. 次へを押下する。
+
+![Raspberry Pi Imager(09)](images/z1_ImagerConnectNext.png)
+
+21. WRITE を押下する。
+
+![Raspberry Pi Imager(10)](images/z1_ImagerWrite.png)
+
+22. I UNDERSTAND, ERASE AND WRITE を押下する。
+
+![Raspberry Pi Imager(11)](images/z1_ImagerUnderstandAndWrite.png)
+
+> 確認 : Write complete! と表示されれば os の書き込み成功。
+
+   ![Raspberry Pi Imager(12)](images/z1_ImagerFinn.png)
+
+#### 1.3.2 TeraTerm の確認
+
+開発 PC とマイコンをssh 通信で接続し、データの送受信や確認をするために使用する。
+
+**SSH 接続**
+
+1. 開発 PC で Tera Term を起動する。
+
+2. 「新しい接続」画面で「TCP/IP」を選択する。
+
+3. ホストに Raspberry Pi Zero W のホスト名または IP アドレスを入力する。
+
+4. サービスに「SSH」を選択する。
+
+5. TCP ポートに「22」を入力する。
+
+6. 「OK」を押下する。
+
+![tera_term設定画面](images/z1_TeraTermSetting.png)
+
+7. SSH 認証画面で、Raspberry Pi Imager で設定したユーザー名とパスワードを入力する。
+
+![tera_termログイン画面](images/z1_TeraTermLogin.png)
+
+> 確認 : ターミナル上部が［未接続］になっていなければ接続成功。
+
+#### 1.3.3 Windows OpenSSH の確認
 
 1. コマンドプロンプトを起動する。
 
@@ -629,9 +594,30 @@ ssh -V
 
 ![デバイスマネージャーの確認](images/z1_check_USBport.png)
 
+#### 1.3.4 WinSCPの確認
+ファイル転送に使うツール。
+ソースファイルなどの転送に使う
+
+下記手順を実施して、ファイル転送できることを確認する。
+
+1. 
+2. 
+3. 
+
+#### 1.3.5 Visual Studio Code の確認
+ソース作成などに使う。
+エディタ。
+
+下記手順実施して、ソースファイル作れること確認する。
+
+1. 
+2. 
+3. 
+
 #### 1.3.2 Raspberry Pi 側の確認
 
-**各種ツールの確認**
+ビルドなどに使う。
+下記手順実施して、問題なくインストールされてること確認する。
 
 1. Tera Term を起動する。
 
