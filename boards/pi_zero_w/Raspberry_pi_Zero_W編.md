@@ -710,19 +710,19 @@ sudo i2cdetect -y 1
 1. TeraTerm を起動する。
 
 1. Raspberry Pi Zero W と SSH 接続する。
-![alt text](z1_teratermlogin.png)
+![alt text](images/z1_teratermlogin.png)
 
 3. 「ファイル」->「新しい接続」画面を開く。
-![alt text](teraterm新しい接続.png)
+![alt text](images/teraterm新しい接続.png)
 
 4. 「シリアル」を選択する。
-![alt text](teratermシリアル接続-1.png)
+![alt text](images/teratermシリアル接続-1.png)
 
 3. 接続先として CH340E に割り当てられた COM ポートを選択する。
-![alt text](teratermシリアル接続.png)
+![alt text](images/teratermシリアル接続.png)
 
 4. 「OK」を押下する。
-![alt text](z1_シリアル.png)
+![alt text](images/z1_シリアル.png)
 
     > 確認 : TeraTerm が起動し、選択した COM ポートに接続できれば成功。
 
