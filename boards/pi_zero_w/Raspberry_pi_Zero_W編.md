@@ -2937,14 +2937,14 @@ pthread では、mutex を使用して排他制御を行う。
 
 前提条件として本研修で使用する Python のバージョンは `Python 3.13.x` である。
 
-TeraTerm 経由で SSH 接続した Raspberry Pi Zero W 上で次のコマンドを実行する。
+[開発環境構築 - SSH接続](#1-開発環境構築)を参考に、TeraTerm 経由で SSH 接続した Raspberry Pi Zero W 上で次のコマンドを実行する。
 
 ```bash
 python --version
 ```
 
-![pythonバージョン確認](images/python_version.png)
-> 確認: 上記実行結果のように Python <バージョン> と表示されていれば、問題なし。
+> 確認: 上記実行結果のように Python <バージョン> と表示されていれば成功。
+> ![pythonバージョン確認](images/python_version.png)
 
 ##### 外部ライブラリのインストール
 
@@ -2957,25 +2957,20 @@ python --version
 sudo apt install -y python3-gpiozero python3-serial
 ```
 
-![ライブラリインストール](images/library.png)
-> 確認: 実行結果のようにエラーが表示されず、実行結果が表示されていれば、問題なし。
+
+> 確認: 実行結果のようにエラーが表示されず、実行結果が表示されていれば成功。
+> ![ライブラリインストール](images/library.png)
 
 ##### プロジェクトの作成
 
-1. [3.1新規プロジェクトの作成 - 開発 PCに作業フォルダを作成する](#31-新規プロジェクトの作成)と同じ手順を実施し、開発 PCに新規プロジェクトを作成する。
-
-<br>
-
-2. ここでは、Python というフォルダをプロジェクト名とした。
-このフォルダに、Python のソースコードを置く。
-
-![プロジェクト作成_python](images/python_project.png)
+1. [3.1新規プロジェクトの作成 - 開発 PCに作業フォルダを作成する](#31-新規プロジェクトの作成)に従って開発 PC に作業フォルダを作成する。
+本章では作成するフォルダ名を python とし、[10.2](#102-python-での実装と実行) の題材にてプロジェクト作成に用いる。
 
 #### 10.1.2 サンプルプログラムの実行
 
 [IOT 教材 HAT のサンプルプログラム](https://akizukidenshi.com/goodsaffix/lhat5_20240520.zip)をダウンロードし、ZIP ファイルを解凍する。
 解凍したフォルダ```lhat5_20240520\lhat5```を
-WinSCP を使い Raspberry Pi へ転送する。
+WinSCP を使い Raspberry Pi へドラッグ・アンド・ドロップする。
 ![winscp転送](images/sample_tensou.png)
 
 >確認:次の Python ファイルが存在することを確認する
@@ -2984,8 +2979,7 @@ WinSCP を使い Raspberry Pi へ転送する。
 > - display.py ( LCD を制御するために必要な Python ライブラリ集)
 > - ledtest5.py ( LED のテスト)
 > - sw1test5.py ( SW1 ※白スイッチのテスト)
-
-![winscp転送_確認](images/sample_tensou_confirm.png)
+> ![winscp転送_確認](images/sample_tensou_confirm.png)
 
 転送が完了したら、Raspberry Pi 上で次のコマンドを実行する
 
@@ -2993,9 +2987,8 @@ WinSCP を使い Raspberry Pi へ転送する。
 python buzzer5.py
 ```
 
-![ブザーテスト](images/buzzertest.png)
-
 > 確認: LED とブザーが点灯することを確認する。
+> ![ブザーテスト](images/buzzertest.png)
 
 他のスクリプトもそれぞれ実行する
 
@@ -3003,25 +2996,22 @@ python buzzer5.py
 python lcdtest5.py
 ```
 
-![LCDテスト](images/lcdtest.png)
-
 > 確認: LCD のバックライトが点灯すること、LCD に "Welcome IoTLHAT" と表示されることを確認する。
+>![LCDテスト](images/lcdtest.png)
 
 ``` bash
 python ledtest5.py
 ```
 
-![LEDテスト](images/ledtest.png)
-
-> 確認: 赤 LED ,黄 LED ,緑 LED3 が点灯することを確認する。
+> 確認: 赤 LED, 黄 LED, 緑 LED が点灯することを確認する。
+> ![LEDテスト](images/ledtest.png)
 
 ``` bash
 python sw1test5.py
 ```
 
-![SW1テスト](images/sw1test.png)
-
 > 確認: SW1 (白スイッチ)が押されるたびに CLI 上に "Trigger SW Detected!" と表示されることを確認する。
+>![SW1テスト](images/sw1test.png)
 
 #### 10.1.3 Python プログラムのデバッグ
 
@@ -3041,8 +3031,7 @@ python -m pdb sw1test5.py
 
 2. pdb のコマンド入力画面が表示されることを確認する。
 >確認 : ```(Pdb)```と表示されれば成功。
-
-![pdb起動](images/pdb_launch.png)
+> ![pdb起動](images/pdb_launch.png)
 
 ##### プログラムの実行
 
@@ -3054,8 +3043,8 @@ r
 
 2. プログラムが最後まで実行されることを確認する。
 
-![pdb実行](images/pdb_run.png)
 >確認 : sys.exit() が表示され、プログラムが正常に停止したことを確認できれば成功。
+> ![pdb実行](images/pdb_run.png)
 
 3. デバッグの終了
 次のコマンドを実施して pdb を終了する。
@@ -3068,7 +3057,7 @@ q
 
 pdb のデバッグでは、デバッグ対象の Python ソースコードに 関数 ```breakpoint()``` を追加し、ブレークポイントを設定する。
 
-- 1 次のプログラムと同様に breakpoint() を設定する。
+1. 次のプログラムと同様に breakpoint() を設定する。
 
 <details>
     <summary>sw1test5.py</summary>
@@ -3110,25 +3099,24 @@ while True:
 
 </details>
 
-- 2 設定が完了した後、次のコマンドを実行する。
+2. 設定が完了した後、次のコマンドを実行する。
 
 ```bash
 python -m pdb sw1test5.py
 ```
 
-- 3 pdb のコマンド入力画面が表示されることを確認する
+3. pdb のコマンド入力画面が表示されることを確認する
 
-- 次のコマンドを実行してプログラムを開始する。
+    次のコマンドを実行してプログラムを開始する。
 
 ```bash
 r
-``` 
-
-![デバッグ](images/pdb_breakpoint.png)
+```
 
 > 確認:
 > ``` ->breakpoint() ```
 > と表示され、ブレークポイントで停止できていることを確認できれば成功。
+> ![デバッグ](images/pdb_breakpoint.png)
 
 pdb で使用するコマンドは次の通りとなっている。
 
@@ -3801,9 +3789,9 @@ python no6.py
 **⑤動作確認:**
 
 > 確認:
-> - LED が点滅すること。
-> - 白スイッチを操作すると LED の点滅速度が切り替わること。
-> - スイッチの操作を繰り返しても正常に動作すること。
+> - LED が点滅することを確認できれば成功。
+> - 白スイッチを操作すると LED の点滅速度が切り替わることを確認できれば成功。
+> - スイッチの操作を繰り返しても正常に動作することを確認できれば成功。
 
 ![題材6_動作結果](images/no6_result.png)
 
