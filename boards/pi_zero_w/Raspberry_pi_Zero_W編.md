@@ -67,12 +67,15 @@
 | 品名                             | 数量     | 備考                                          |
 | -------------------------------- | -------- | --------------------------------------------- |
 | Raspberry Pi Zero W <br> <img src="images/z1_RaspberryPiZeroW.jpg" alt="Raspberry Pi Zero W画像" width="150">              | 1台      | 開発対象のボード                              |
-| IoT 学習 HAT キット <br> <img src="images/z1_IoT_HAT.jpg" alt="Raspberry Pi Zero W画像" width="150">                | 1個      | LED・スイッチなどの制御に使用                 |
+| IoT 学習 HAT キット <br> <img src="images/z1_IoT_HAT.jpg" alt="Raspberry Pi Zero W画像" width="150">                | 1個      | LED、スイッチ、ブザー、LCD の制御に使用                 |
 | microSD カード（16 GB 以上）<br> <img src="images/z1_microSD.webp" alt="Raspberry Pi Zero W画像" width="150">        | 1枚      | OS とプログラムの保存に使用                    |
 | USBケーブル（micro-B） <br> <img src="images/micro-B.jpg" alt="Raspberry Pi Zero W画像" width="150">    | 1式      | Raspberry Pi Zero W への給電に使用             |
 | CH340E USB シリアル変換モジュール <br> <img src="images/z1_CH340E.jpg" alt="Raspberry Pi Zero W画像" width="150">| 1個 | PCとRaspberry Pi Zero W 間のシリアル通信に使用 |
 | ジャンパワイヤ（メス-メス）<br> <img src="images/z1_JumperWire.jpg" alt="Raspberry Pi Zero W画像" width="150">      | 2本      | Raspberry Pi Zero W と CH340E の接続に使用       |
 | USB ケーブル（Type-C）<br> <img src="images/z1_TypeC.jpg" alt="Raspberry Pi Zero W画像" width="150">            | 1本      | CH340E と PC の接続に使用                        |
+
+> 確認 : IoT 学習 HAT キットは Raspberry Pi Zero W にかぶせて使用する。<br>下記のようにつながっていることを確認する。
+   ![z1_IoT-HAT+Pi](images/z1_IoT-HAT+Pi.jpg)
 
 ### 0.3 前提知識・事前準備
 
@@ -107,9 +110,31 @@
 
 本章では、Raspberry Pi Zero W でプログラム開発を行うために必要な環境を構築する。
 
-OS の書き込みや初期設定、開発に使用するツール・ドライバの準備、I2C などの各種設定を行う。
+環境構築のために下記の実施手順を示す。
+- Raspberry Pi OS の書き込み・初期設定
+- 電源入れ方
+- 電源切り方
+- I2C の設定
+- ssh 接続
 
-**Raspberry Pi OS の書き込み・初期設定**
+ツールのインストール手順と確認を行う章を下記に示す。
+
+| ツール                                 | インストール手順                                                               | 確認                                                             |  
+| -------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | 
+| Raspberry Pi Imager                    | [1.1.1 Raspberry Pi Imager のインストール](#111-Raspberry-Pi-Imager-のインストール) | [1.1.1 Raspberry Pi Imager のインストール](#111-Raspberry-Pi-Imager-のインストール) |   
+| TeraTerm                               | [1.1.2 TeraTerm のインストール](#112-TeraTerm-のインストール)                       | [1.1.2 TeraTerm のインストール](#112-TeraTerm-のインストール)                       |  
+| WinSCP                                 | [1.1.4 WinSCP のインストール](#114-WinSCP-のインストール)                           | [1.1.4 WinSCP のインストール](#114-WinSCP-のインストール)                           |  
+| Visual Studio Code                     | [1.1.5 Visual Studio Code のインストール](#115-Visual-Studio-Code-のインストール)   | [1.1.5 Visual Studio Code のインストール](#115-Visual-Studio-Code-のインストール)   |  
+| Windows OpenSSH                        | [1.1.3 Windows OpenSSH のインストール](#113-Windows-OpenSSH-のインストール)<br>※実施しない                                                                          | [1.3.1 開発 PC 側の確認](#131-開発-PC-側の確認)                                     |  
+| GCC<br>GNU Make<br>GDB<br>libgpiod<br> | [1.1.6 Raspberry Pi 側のインストール](#116-Raspberry-Pi-側のインストール) | [1.3.2 Raspberry Pi 側の確認](#132-Raspberry-Pi-側の確認) |
+
+ドライバのインストール手順と確認を行う章を下記に示す。
+
+| ドライバ                          | インストール手順 | 確認                                            |
+| --------------------------------- | ------------ | ----------------------------------------------- |
+| CH340E USB シリアル変換モジュール | [1.2 ドライバのインストール](#12-ドライバのインストール)<br>※実施しない   | [1.3.1 開発 PC 側の確認](#131-開発-PC-側の確認) |
+
+**【Raspberry Pi OS の書き込み・初期設定】**
 
 Raspberry Pi Zero W でプログラムを実行するために、microSD カードへ Raspberry Pi OS を書き込み、初期設定を行う。
 
@@ -232,14 +257,14 @@ Raspberry Pi Zero W でプログラムを実行するために、microSD カー�
 
 Raspberry Pi Zero W を使用するために、電源の入れ方と安全に電源を切る方法を示す。
 
-**事前準備**
 
-- Raspberry Pi OS の書き込み・初期設定が完了していること。
-- [1.1.2 TeraTerm のインストール](#112-TeraTerm-のインストール) の手順に沿って、TeraTerm のインストールが完了していること。
+
+
+**【電源の入れ方】**
+
+Raspberry Pi Zero W を使用するために、電源の入れ方を示す。
 
 **実施手順**
-
-**電源の入れ方**
 
 1. OS を書き込んだ microSD カードを Raspberry Pi Zero W に挿入する。
 
@@ -247,11 +272,13 @@ Raspberry Pi Zero W を使用するために、電源の入れ方と安全に電
 
 3. Raspberry Pi Zero W 本体の緑色 LED が点灯することを確認する。
 
-> 確認 : Raspberry Pi Zero W 本体の緑色 LED が点灯していれば、電源が供給されている。起動完了後、SSH 接続できれば起動成功。
+> 確認 : Raspberry Pi Zero W 本体の緑色 LED が点灯していれば、電源が供給されている。
 
-**電源の切り方**
+**【電源の切り方】**
 
 Raspberry Pi Zero W の電源を切る際は、OS を正常に終了してから電源を取り外す。
+
+**実施手順**
 
 1. Raspberry Pi Zero W に SSH 接続する。
 
@@ -261,7 +288,7 @@ Raspberry Pi Zero W の電源を切る際は、OS を正常に終了してから
 sudo shutdown -h now
 ```
 
-3. OS の終了処理が完了するまで待つ。
+3. Raspberry Pi Zero W 本体の緑色 LED が消灯することを確認する。
 
 4. 終了したことを確認してから、USB ケーブルを取り外す。
 
@@ -518,7 +545,7 @@ Visual Studio Code（以下、VS Code）は、プログラムの作成や編集�
 
 
 
-#### 1.1.6 Raspberry Pi 側の開発ツールのインストール
+#### 1.1.6 Raspberry Pi 側のインストール
 
 Raspberry Pi 上で C 言語のプログラムをビルド・デバッグするため、下記のツールを使用する。
 
@@ -539,7 +566,7 @@ Raspberry Pi 上で C 言語のプログラムをビルド・デバッグする�
 sudo apt update
 ```
 
-4. 必要な開発ツールをインストールする。
+4. 開発ツールをインストールする。
 
 ```bash
 sudo apt install -y build-essential
