@@ -50,6 +50,7 @@
 
 ### 0.1 この手順書でできること
 本手順書は、 Raspberry Pi Zero W を用いた開発を行う研修生向けに作成しており、次ができることを目的としている。<br>
+//手順で困ったらトラブルシューティング参照的な記載を追加する。
 - Raspberry Pi Zero W の接続方法とプロジェクト作成
 - Raspberry Pi Zero W を用いたプログラムの動作の確認
 
@@ -57,13 +58,13 @@
 
 | 品名                             | 数量     | 備考                                          |
 | -------------------------------- | -------- | --------------------------------------------- |
-| Raspberry Pi Zero W              | 1台      | 開発対象のボード                              |
-| IoT 学習 HAT キット                 | 1個      | LED・スイッチなどの制御に使用                 |
-| microSD カード（16 GB 以上）        | 1枚      | OS とプログラムの保存に使用                    |
-| USBケーブル（micro-B）と電源     | 1式      | Raspberry Pi Zero W への給電に使用             |
-| CH340E USB シリアル変換モジュール | 1個 | PCとRaspberry Pi Zero W 間のシリアル通信に使用 |
-| ジャンパワイヤ（メス-メス）      | 2本      | Raspberry Pi Zero W と CH340E の接続に使用       |
-| USB ケーブル（Type-C）            | 1本      | CH340E と PC の接続に使用                        |
+| Raspberry Pi Zero W <br> <img src="images/z1_RaspberryPiZeroW.jpg" alt="Raspberry Pi Zero W画像" width="150">              | 1台      | 開発対象のボード                              |
+| IoT 学習 HAT キット <br> <img src="images/z1_IoT_HAT.jpg" alt="Raspberry Pi Zero W画像" width="150">                | 1個      | LED・スイッチなどの制御に使用                 |
+| microSD カード（16 GB 以上）<br> <img src="images/z1_microSD.webp" alt="Raspberry Pi Zero W画像" width="150">        | 1枚      | OS とプログラムの保存に使用                    |
+| USBケーブル（micro-B） <br> <img src="images/micro-B.jpg" alt="Raspberry Pi Zero W画像" width="150">    | 1式      | Raspberry Pi Zero W への給電に使用             |
+| CH340E USB シリアル変換モジュール <br> <img src="images/z1_CH340E.jpg" alt="Raspberry Pi Zero W画像" width="150">| 1個 | PCとRaspberry Pi Zero W 間のシリアル通信に使用 |
+| ジャンパワイヤ（メス-メス）<br> <img src="images/z1_JumperWire.jpg" alt="Raspberry Pi Zero W画像" width="150">      | 2本      | Raspberry Pi Zero W と CH340E の接続に使用       |
+| USB ケーブル（Type-C）<br> <img src="images/z1_TypeC.jpg" alt="Raspberry Pi Zero W画像" width="150">            | 1本      | CH340E と PC の接続に使用                        |
 
 ### 0.3 前提知識・事前準備
 
