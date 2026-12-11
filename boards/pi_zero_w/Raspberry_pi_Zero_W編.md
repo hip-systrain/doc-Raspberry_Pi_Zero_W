@@ -2962,9 +2962,11 @@ sudo apt install -y python3-gpiozero python3-serial
 
 ##### プロジェクトの作成
 
-- 1 [3.1新規プロジェクトの作成 - 開発 PCに作業フォルダを作成する](#31-新規プロジェクトの作成)と同じ手順を実施し、開発 PCに新規プロジェクトを作成する。
+1. [3.1新規プロジェクトの作成 - 開発 PCに作業フォルダを作成する](#31-新規プロジェクトの作成)と同じ手順を実施し、開発 PCに新規プロジェクトを作成する。
+
 <br>
-- 2 ここでは、Python というフォルダをプロジェクト名とした。
+
+2. ここでは、Python というフォルダをプロジェクト名とした。
 このフォルダに、Python のソースコードを置く。
 
 ![プロジェクト作成_python](images/python_project.png)
@@ -3001,17 +3003,23 @@ python buzzer5.py
 python lcdtest5.py
 ```
 
+![LCDテスト](images/lcdtest.png)
+
 > 確認: LCD のバックライトが点灯すること、LCD に "Welcome IoTLHAT" と表示されることを確認する。
 
 ``` bash
 python ledtest5.py
 ```
 
+![LEDテスト](images/ledtest.png)
+
 > 確認: 赤 LED ,黄 LED ,緑 LED3 が点灯することを確認する。
 
 ``` bash
 python sw1test5.py
 ```
+
+![SW1テスト](images/sw1test.png)
 
 > 確認: SW1 (白スイッチ)が押されるたびに CLI 上に "Trigger SW Detected!" と表示されることを確認する。
 
@@ -3141,12 +3149,12 @@ pdb で使用するコマンドは次の通りとなっている。
 ここでは、第4,9章で C 言語を使用して書かれたプログラムを Python で実装し、実行する。
 題材は次に示す。
 
-- [題材 1: LED 点滅](#1021-題材1--led-点滅)
-- [題材 2:ボタン入力](#1022-題材-2--ボタン入力)
-- **題材 3:** UART 出力
-- **題材 4:** タイマ割込み
-- **題材 5:** 複数タスク
-- **題材 6:** タスク間通信
+- [題材 1: LED 点滅](#1021-題材-1-led-点滅)
+- [題材 2: ボタン入力](#1022-題材-2-ボタン入力)
+- [題材 3: UART 出力](#1023-題材-3-uart-出力)
+- [題材 4: タイマ割込み](#1024-題材-4-タイマ割込み)
+- [題材 5: 複数タスク](#1025-題材-5-複数タスク)
+- [題材 6: タスク間通信](#1026-題材-6-タスク間通信)
 
 C 言語で作成したプログラム同様、開発 PC 上でプログラムを作成し、SCP(WinSCP) を使用して Raspberry Pi 上へ転送。 Raspberry Pi OS 上でプログラムを実行する流れとなっている。
 
@@ -3161,15 +3169,7 @@ C 言語で作成したプログラム同様、開発 PC 上でプログラム�
 
 ![デバッグ](images/no1_python.png)
 
-3. ```no1.py``` にサンプルプログラムの内容と次のヒントを基に実装する。
-
-- ```from gpiozero import LED``` LED を扱う為の機能を```gpiozero```から読み込む。
-- ```LED(17)``` 赤LED の BCM 番号を指定。
-- ```<var>.on()``` LED のオン
-- ```<var>.off()``` LED のオフ
-- ```.close()``` 使い終わった GPIO リソースを解放する。
-
-もしくは、次のコードを記述する。
+3. 先ほど作成した```no1.py``` に以下のコードを実装する。
 
 <details>
     <summary>no1.py</summary>
@@ -3236,16 +3236,7 @@ finally:
 
 - 1 開発 PC の VS Code で、作業フォルダ ```python``` を開く。
 - 2 作業フォルダ ```python``` 内に、ソースファイル ```no2.py``` を作成する。
-- 3 ```no2.py``` にサンプルプログラムの内容と次のヒントを基に実装する。
-
-    - ```from gpiozero import LED, Button``` LED とボタンを扱う為の機能を```gpiozero```から読み込む。
-    - ```LED = 17``` 赤LED の BCM 番号を指定。
-    - ```SW1 = 24``` 白スイッチの BCM 番号を指定。
-    - ```<var>.on()``` LED のオン
-    - ```<var>.off()``` LED のオフ
-    - ```.close()``` 使い終わった GPIO リソースを解放する。
-
-    もしくは、次のコードを記述して保存する。
+- 3 先ほど作成した```no2.py``` 以下のコードを実装する。
 
 <details>
     <summary>no2.py</summary>
@@ -3293,7 +3284,7 @@ finally:
 
 </details>
 
-**④実行:** [題材1](#1021-題材1--led-点滅)と同様にプログラムを Raspberry Pi 上に転送し、Raspberry Pi 上にて下記コマンドを実行する
+**④実行:** [題材1](#1021-題材-1-led-点滅)と同様にプログラムを Raspberry Pi 上に転送し、Raspberry Pi 上にて下記コマンドを実行する
 
 ```bash
 python no2.py
@@ -3320,20 +3311,12 @@ python no2.py
 #### 10.2.3 題材 3: UART 出力
 
 **①作るもの:** IoT 学習 HAT の白スイッチを 1 回押すごとに、Raspberry Pi Zero W が押した回数を UART で送信する。開発 PC のシリアル受信画面には `Count:1`、`Count:2` の順に表示される。
-**②配線:** [4.3 題材 3 : UART 出力](#43-題材-3-uart-出力)を参考にすること。
+**②配線:** [4.3 題材 3: UART 出力](#43-題材-3-uart-出力)を参考にすること。
 **③プログラム:**
 
 - 1 開発 PC の VS Code で、作業フォルダ ```python``` を開く。
 - 2 作業フォルダ ```python``` 内に、ソースファイル ```no3.py``` を作成する。
-- 3 ```no3.py``` にサンプルプログラムの内容と次のヒントを基に実装する。
-
-    - **`import serial`**：シリアル通信（UART）を行うための機能を読み込む。**`serial.Serial('/dev/ttyS0', 115200, ...)`** でシリアルポートを開き、**`.write(...)`** でデータを送信する。
-    - **`from gpiozero import Button`**：スイッチ入力を扱うための **`Button`** クラスを読み込む。
-    - **```SW1 = 24```** 白スイッチの BCM 番号を指定。
-    - **`Button(24, pull_up=False)`** : で SW1（BCM 24）を指定し、**`is_pressed`** で押下状態を判定する。
-    - **```.close()```** 使い終わった GPIO リソースを解放する。
-
-    もしくは、次のコードを記述して保存する。
+- 3 先ほど作成した```no3.py``` に以下のコードを実装する。
 
 <details>
     <summary>no3.py</summary>
@@ -3394,7 +3377,7 @@ if __name__ == '__main__':
 
 </details>
 
-**④実行:** [題材1](#1021-題材1--led-点滅)と同様にプログラムをRaspberry Pi上に転送し、Raspberry Pi 上にて下記コマンドを実行する
+**④実行:** [題材1](#1021-題材-1-led-点滅)と同様にプログラムをRaspberry Pi上に転送し、Raspberry Pi 上にて次のコマンドを実行する
 
     ```bash
     python no3.py
@@ -3433,13 +3416,7 @@ if __name__ == '__main__':
 
 - 1 開発 PC の VS Code で、作業フォルダ ```python``` を開く。
 - 2 作業フォルダ ```python``` 内に、ソースファイル ```no4.py``` を作成する。
-- 3 ```no4.py``` にサンプルプログラムの内容と次のヒントを基に実装する。
-
-    - **`from gpiozero import LED`**：LED を制御するための `LED` クラスを読み込む。<br>`led.value` に `True` / `False` を代入して点灯・消灯を切り替えることもできる。
-    - **`os.timerfd_create()` / `os.timerfd_settime()`**：一定周期のタイマを作成する<br>開始までの待ち時間（`initial`）と繰り返し周期（`interval`）を設定する。
-    - **`os.read()` / `struct.unpack()`**：タイマの通知を `os.read()` で受け取る<br>バイト列を `struct.unpack("Q", buf)[0]` で数値に変換して周期経過を判定する。
-    - **終了処理（`close()`）**：`Ctrl+C`（`KeyboardInterrupt`）で停止したときに、GPIOリソース（`led.close()`）を解放して終了する（C 言語の終了・解放処理と対応）。<br>別スレッドで動かす場合は `pthread` ではなく `threading` の利用を検討する。
-    もしくは、次のコードを記述して保存する。
+- 3 先ほど作成した```no4.py``` に次のコードを実装する。
 
 <details>
     <summary>no4.py</summary>
@@ -3490,7 +3467,7 @@ if __name__ == '__main__':
 
 </details>
 
-**④実行:** [題材1](#1021-題材1--led-点滅)と同様にプログラムを Raspberry Pi 上に転送し、Raspberry Pi 上にて下記コマンドを実行する
+**④実行:** [題材1](#1021-題材-1-led-点滅)と同様にプログラムを Raspberry Pi 上に転送し、Raspberry Pi 上にて次のコマンドを実行する
 
 ```bash
 python no4.py
@@ -3516,14 +3493,7 @@ python no4.py
 
 - 1 開発 PC の VS Code で、作業フォルダ ```python``` を開く。
 - 2 作業フォルダ ```python``` 内に、ソースファイル ```no5.py``` を作成する。
-- 3 ```no5.py``` にサンプルプログラムの内容と次のヒントを基に実装する。
-
-    - **`from gpiozero import LED, Button`**：赤LED（BCM 17）と白スイッチ（BCM 24、`pull_up=False`）を操作するためのクラスを読み込む。
-    - **`threading.Thread`**：スイッチ監視とLED点滅を別々のスレッドで動かす（C 言語の `pthread` に対応）。`.start()` で開始し、終了時は `.join()` でスレッドの終了を待つ。
-    - **`threading.Event`**：スレッドに停止を伝えるフラグ（`set()` / `is_set()` / `wait()`）として利用する。複数スレッドで共有データを更新する場合は `threading.Lock` などの排他制御も検討する。
-    - **押下瞬間の判定と後片付け**：前回の状態（`last_state`）を保持して押した瞬間を検出し、停止後は `close()` でLED・ボタンのGPIOリソースを解放する。
-
-    もしくは、次のコードを記述して保存する。
+- 3 先ほど作成した```no5.py``` 次のコードを実装する。
 
 <details>
     <summary>no5.py</summary>
@@ -3649,7 +3619,7 @@ sequenceDiagram
 
 </details>
 
-**④実行:** [題材1](#1021-題材1--led-点滅)と同様にプログラムを Raspberry Pi 上に転送し、Raspberry Pi 上にて次のコマンドを実行する
+**④実行:** [題材1](#1021-題材-1-led-点滅)と同様にプログラムを Raspberry Pi 上に転送し、Raspberry Pi 上にて次のコマンドを実行する
 
     ```bash
     python no5.py
@@ -3664,18 +3634,12 @@ sequenceDiagram
 #### 10.2.6 題材 6: タスク間通信
 
 **①作るもの:** Raspberry Pi Zero W でプログラムを実行すると、IoT 学習 HAT の赤 LED が 1 秒ずつ点灯と消灯を繰り返す。<br>IoT 学習 HAT の白スイッチの入力状態を監視し、スイッチ押下を検知すると LED の点滅間隔を変更する。
-**②配線:** [9.4 題材6 : 複数タスク](#94-題材6タスク間通信)を参考にすること。
+**②配線:** [9.4 題材6 : 複数タスク](#94-題材5--複数タスク)を参考にすること。
 **③プログラム:**
 
-- 1 開発 PC の VS Code で、作業フォルダ ```python``` を開く。
-- 2 作業フォルダ ```python``` 内に、ソースファイル ```no6.py``` を作成する。
-- 3 ```no6.py``` にサンプルプログラムの内容と次のヒントを基に実装する。
-
-    - **`queue.Queue`**：スイッチ監視スレッドからLED制御スレッドへ、新しい点滅間隔を安全に渡すためのキュー（`put()` / `get(timeout=...)`）を利用する（第9章のスレッド間連携・排他制御の考え方と対応）。
-    - **`time.monotonic()`**：前回状態を切り替えた時刻を記録し、経過時間が現在の点滅間隔に達したタイミングで点灯・消灯を切り替える。
-    - **点滅間隔の切り替えと終了処理**：点滅間隔のリストと剰余（`%`）を使って順番に切り替え、`Ctrl+C` 時は `stop_event.set()` と `join()` でスレッドを停止したあと、`finally` で `led.close()` と `button.close()` を実行する。
-
-    もしくは、次のコードを記述して保存する。
+1. 開発 PC の VS Code で、作業フォルダ ```python``` を開く。
+2. 作業フォルダ ```python``` 内に、ソースファイル ```no6.py``` を作成する。
+3.  先ほど作成した```no6.py``` に次のコードを実装する。
 
 <details>
     <summary>no6.py</summary>
@@ -3828,7 +3792,7 @@ sequenceDiagram
 
 </details>
 
-**④実行:** [題材1](#1021-題材1--led-点滅)と同様にプログラムをRaspberry Pi上に転送し、Raspberry Pi上にて下記コマンドを実行する
+**④実行:** [題材1](#1021-題材-1-led-点滅)と同様にプログラムをRaspberry Pi上に転送し、Raspberry Pi上にて下記コマンドを実行する
 
 ```bash
 python no6.py
@@ -3841,7 +3805,7 @@ python no6.py
 > - 白スイッチを操作すると LED の点滅速度が切り替わること。
 > - スイッチの操作を繰り返しても正常に動作すること。
 
-    ![題材6_動作結果](images/no6_result.png)
+![題材6_動作結果](images/no6_result.png)
 
 ### 10.3 C 言語との違い
 
