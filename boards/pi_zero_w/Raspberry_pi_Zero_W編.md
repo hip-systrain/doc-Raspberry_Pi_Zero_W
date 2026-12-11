@@ -665,11 +665,10 @@ sudo i2cdetect -y 1
 
 ## 2. シリアルターミナルの使い方
 
-本章では、CH340E USB シリアル変換モジュールを使用して、開発 PC と Raspberry Pi Zero W をシリアル通信で接続し、TeraTerm から操作する方法を示す。
+この章では、CH340E USB シリアル変換モジュールと Tera Term を使用して、 Raspberry Pi Zero W の出力を開発 PC で確認する。
 
 ### 2.1 使用するツールと接続方法
-
-本手順では、TeraTerm と CH340E USBシリアル変換モジュールを使用して、Raspberry Pi Zero W と開発 PC を接続する。
+この節では、使用するツールとツールの接続方法について記載する。<br>
 
 #### 2.1.1 使用するツール
 
@@ -677,30 +676,28 @@ sudo i2cdetect -y 1
 
 | ツール                            | 用途                                     |
 | --------------------------------- | ---------------------------------------- |
-| TeraTerm                          | シリアル通信によるコマンド入力・出力確認 |
-| CH340E USB シリアル変換モジュール | PC と Raspberry Pi 間のシリアル通信         |
-| USB ケーブル                       | CH340E と開発 PC の接続                     |
-| ジャンパーワイヤー                | CH340E と Raspberry Pi の接続               |
+| TeraTerm                          | Raspberry Pi Zero W のシリアル出力を確認する。 |
+| CH340E USB シリアル変換モジュール | PC と Raspberry Pi 間のシリアル通信を行う。   |
+
+<br>
 
 #### 2.1.2 Raspberry Pi と CH340E の接続
 
 1. Raspberry Pi Zero W の電源が OFF になっていることを確認する。
 
-2. CH340E USB シリアル変換モジュールと Raspberry Pi Zero W の GPIO ピンをジャンパーワイヤーで接続する。
+2. CH340E USB シリアル変換モジュールと Raspberry Pi Zero W の GPIO ピンをメス－メスのジャンパワイヤ で接続する。<br>
+    ピンの接続状態と接続先を下記に示す。
+    
+    | Raspberry Pi Zero W 側  | CH340E 側 | 
+    | ------------------      | --------- | 
+    | GPIO14 TXD (8番ピン)    | RXD       |
+    | GND (6番ピン)           | GND       |
 
-ピンの接続状態と接続先を下記に示す。
+    > 注意 : この手順では、Raspberry Pi Zero W から開発 PC への出力を受信する。CH340E の `TXD` と `VCC` は接続しない。CH340E の `TXD` を Raspberry Pi Zero W の `GPIO15 RXD`（10番ピン）につなぐと、電圧の違いにより Raspberry Pi Zero W が破損するおそれがある
 
-| Raspberry Pi Zero W 側     | CH340E 側 | 接続状態 |
-| ---------------------     | -------- | -------- |
-| GPIO14 TXD (8番ピン)        | RXD      | 接続   |
-| GND (6番ピン)              | GND      | 接続     |
-| GPIO15 RXD (10番ピン)      | TXD      | 非接続     |
+    ![Raspberry Pi Zero WとCH340Eの接続図](../pi_zero_w/images/z1_hat_ch340e_wiring_diagram.png)
 
-> 注意 : CH340E の信号は 5 V、Raspberry Pi Zero W は 3.3 Vである。CH340E の TXD を Raspberry Pi Zero W につなぐと、Raspberry Pi Zero W が壊れるおそれがあるため接続しない。
-
-![Raspberry Pi Zero WとCH340Eの接続図](images/RPI_Zero_W_GPIO(1).png)
-
-> 注意 : IoT 学習 HAT を取り付けた場合も、GPIO のピン番号および配置は Raspberry Pi Zero W 本体と同じです。図と同じ番号のピンを使用してください。
+    > 注意 : IoT 学習 HAT を取り付けた場合も、GPIO のピン番号および配置は Raspberry Pi Zero W 本体と同じです。図と同じ番号のピンを使用してください。
 
 3. CH340E USB シリアル変換モジュールを USB ケーブルで開発 PC に接続する。
 
