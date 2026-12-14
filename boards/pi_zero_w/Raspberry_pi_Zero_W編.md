@@ -116,7 +116,7 @@
 - 電源切り方
 - I2C の設定
 
-ツールのインストール手順と確認を行う章を下記に示す。
+本手順書で使用するツールのインストール手順と確認を行う章を下記に示す。
 
 | ツール                                 | インストール手順                                                                    | 確認                                                                |
 | -------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
@@ -145,7 +145,7 @@ Raspberry Pi Zero W を使用するために、電源の入れ方を示す。
 
 3. Raspberry Pi Zero W 本体の緑色 LED が点灯することを確認する。
 
-> 確認 : Raspberry Pi Zero W 本体の緑色 LED が点灯していれば、電源が供給されている。
+> 確認 : Raspberry Pi Zero W 本体の緑色 LED が点灯していれば成功。
 
 **【電源の切り方】**
 
@@ -200,11 +200,11 @@ sudo raspi-config
 
 ![tera_termログイン画面](images/z1_TeraTermSelectI2C.png)
 
-6. I2C を有効にする。
+6. Yes を選択して I2C を有効にする。。
 
 ![tera_termログイン画面](images/z1_TeraTermI2C_Enable.png)
 
-7. 設定を終了する。
+7. Finish を選択して設定を終了する。
 
 ![tera_term設定画面](images/z1_TeraTermFinSetting.png)
 
@@ -224,11 +224,10 @@ sudo reboot
 ls /dev/i2c*
 ```
 
-3. I2C デバイスファイルが表示されることを確認する。
+ > 確認 : `/dev/i2c-1` などのデバイスファイルが表示されれば、I2C が有効になっていることを確認できる。<br>
+ ![I2C デバイス確認画面](images/z1_TeraTermCheckI2Cdiv.png) 
 
-![I2C デバイス確認画面](images/z1_TeraTermCheckI2Cdiv.png) 
 
-> 確認 : `/dev/i2c-1` などのデバイスファイルが表示されれば、I2C が有効になっていることを確認できる。
 
 **I2C 接続機器の確認**
 
@@ -240,7 +239,7 @@ sudo i2cdetect -y 1
 
 ![I2Cアドレス確認](images/z1_TeraTermCheckI2CdivAddr.png) 
 
-> 確認 : 接続した I2C 機器のアドレスが表示されれば、検出できている。
+> 確認 : 接続した I2C 機器のアドレスが表示されれば成功。
 
 > 注意 : I2C 機器を接続していない場合は、アドレスが表示されない。表示がないことだけを理由に、設定失敗と判断しない。
 
@@ -258,7 +257,7 @@ Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をイン
 
 [Raspberry Pi 公式ソフトウェアページ](https://www.raspberrypi.com/software/)
 
-2. Windows 用の Raspberry Pi Imager をダウンロードする。
+2. `Download for Windows` を押下して Windows 用の Raspberry Pi Imager をダウンロードする。
 
 ![Raspberry Pi Imager ダウンロード画面](images/z1_RaspberryPiImagerDownload.png)
 
@@ -296,7 +295,7 @@ Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をイン
 
 11. 「このデバイス ソフトウェアをインストールしますか?」画面が開かれ、インストール(I) を押下する。
 
-![z1_ImagerSoftInstall](images/z1_ImagerSoftInstall.png)<br>
+![z1_ImagerSoftInstall](images/z1_ImagerSoftInstall.png)
     > 確認 : 「Completing the Rasberry Pi Imager Setup Wizard」画面が表示されればインストール成功。<br>
     ![z1_Completing_the_Rasberry_Pi_Imager_Setup_Wizard](images/z1_Completing_the_Rasberry_Pi_Imager_Setup_Wizard.png)
 
