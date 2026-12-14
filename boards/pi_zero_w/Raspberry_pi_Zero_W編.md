@@ -113,11 +113,11 @@
 本章では、Raspberry Pi Zero W でプログラム開発を行うために必要な環境を構築する。
 
 環境構築のために下記の実施手順を示す。
-- 電源入れ方
-- 電源切り方
+- 電源の入れ方
+- 電源の切り方
 - I2C の設定
 
-ツールのインストール手順と確認を行う章を下記に示す。
+本手順書で使用するツールのインストール手順と確認を行う章を下記に示す。
 
 | ツール                                 | インストール手順                                                                    | 確認                                                                |
 | -------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
@@ -146,7 +146,7 @@ Raspberry Pi Zero W を使用するために、電源の入れ方を示す。
 
 3. Raspberry Pi Zero W 本体の緑色 LED が点灯することを確認する。
 
-> 確認 : Raspberry Pi Zero W 本体の緑色 LED が点灯していれば、電源が供給されている。
+> 確認 : Raspberry Pi Zero W 本体の緑色 LED が点灯していれば成功。
 
 **【電源の切り方】**
 
@@ -201,11 +201,11 @@ sudo raspi-config
 
 ![tera_termログイン画面](images/z1_TeraTermSelectI2C.png)
 
-6. I2C を有効にする。
+6. Yes を選択して I2C を有効にする。
 
 ![tera_termログイン画面](images/z1_TeraTermI2C_Enable.png)
 
-7. 設定を終了する。
+7. Finish を選択して設定を終了する。
 
 ![tera_term設定画面](images/z1_TeraTermFinSetting.png)
 
@@ -225,11 +225,10 @@ sudo reboot
 ls /dev/i2c*
 ```
 
-3. I2C デバイスファイルが表示されることを確認する。
+ > 確認 : `/dev/i2c-1` などのデバイスファイルが表示されれば成功。<br>
+ ![I2C デバイス確認画面](images/z1_TeraTermCheckI2Cdiv.png) 
 
-![I2C デバイス確認画面](images/z1_TeraTermCheckI2Cdiv.png) 
 
-> 確認 : `/dev/i2c-1` などのデバイスファイルが表示されれば、I2C が有効になっていることを確認できる。
 
 **I2C 接続機器の確認**
 
@@ -241,7 +240,7 @@ sudo i2cdetect -y 1
 
 ![I2Cアドレス確認](images/z1_TeraTermCheckI2CdivAddr.png) 
 
-> 確認 : 接続した I2C 機器のアドレスが表示されれば、検出できている。
+> 確認 : 接続した I2C 機器のアドレスが表示されれば成功。
 
 > 注意 : I2C 機器を接続していない場合は、アドレスが表示されない。表示がないことだけを理由に、設定失敗と判断しない。
 
@@ -259,7 +258,7 @@ Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をイン
 
 [Raspberry Pi 公式ソフトウェアページ](https://www.raspberrypi.com/software/)
 
-2. Windows 用の Raspberry Pi Imager をダウンロードする。
+2. `Download for Windows` を押下して Windows 用の Raspberry Pi Imager をダウンロードする。
 
 ![Raspberry Pi Imager ダウンロード画面](images/z1_RaspberryPiImagerDownload.png)
 
@@ -297,23 +296,26 @@ Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をイン
 
 11. 「このデバイス ソフトウェアをインストールしますか?」画面が開かれ、インストール(I) を押下する。
 
-![z1_ImagerSoftInstall](images/z1_ImagerSoftInstall.png)<br>
-    > 確認 : 「Completing the Rasberry Pi Imager Setup Wizard」画面が表示されればインストール成功。<br>
-    ![z1_Completing_the_Rasberry_Pi_Imager_Setup_Wizard](images/z1_Completing_the_Rasberry_Pi_Imager_Setup_Wizard.png)
+![z1_ImagerSoftInstall](images/z1_ImagerSoftInstall.png)
+
+> 確認 : 「Completing the Raspberry Pi Imager SetupWizard」画面が表示されればインストール成功。<br>
+![z1_Completing_the_Raspberry_Pi_Imager_Setup_Wizard](images/z1_Completing_the_Rasberry_Pi_Imager_Setup_Wizard.png)
 
 #### 1.1.2 TeraTerm のインストール
 本節では、PC とマイコンをシリアル通信で接続し、データの送受信や確認をするために使用する TeraTerm のインストール手順を記載する。<br>
-なお、Tera TermがPCにインストールされていない場合のみ、本節の手順を実施すること。<br>
+なお、Tera Term が PC にインストールされていない場合のみ、本節の手順を実施すること。<br>
 1. 下記のリンクより、 TeraTerm 公式 GitHub にアクセスする。<br>
 [TeraTerm 公式 GitHub](https://github.com/TeraTermProject/teraterm/releases)
-1. TeraTerm 5.7.1の Assets から **teraterm-5.7.1-x64.exe** をダウンロードする。<br>
+1. TeraTerm 5.7.1 の Assets から **teraterm-5.7.1-x64.exe** をダウンロードする。<br>
 ![TeraTermダウンロード画面](images/S1_TeraTermDownLoad.png)
-1. ダウンロードした**teraterm-5.7.1-x64.exe** をダブルクリックする。<br>
+1. ダウンロードした **teraterm-5.7.1-x64.exe** をダブルクリックする。<br>
 ![TeraTermダウンロード選択画面](images/S1_TeraTermDownLoadSelect.png)  
 1. 「インストールモードの選択」画面が開かれ、**現在のユーザー用にインストール(M)(推奨)** を押下する。<br>
 ![インストールモードの選択画面](images/S1_TeraTermInstallMode.png)  
 1. 「セットアップに使用する言語の選択」画面が開かれ、インストール中に使用する言語として、**日本語**を選択する。<br>
-![セットアップ言語選択画面](images/S1_SetupLanguageSelect.png)  
+![セットアップ言語選択画面](images/S1_SetupLanguageSelect.png) 
+1. OK を押下する。<br>
+ ![セットアップ言語選択画面Ok](images/S1_SetupLanguageSelectOk.png) 
 1. 「使用許諾契約書の同意」画面が開かれ、同意する(A)を押下する。<br>
 ![使用許諾契約書画面](images/S1_TeraTermLicense.png)  
 1. 次へ(N)を押下する。<br>
@@ -349,7 +351,7 @@ Windows 11 環境では Windows OpenSSH がインストール済みのため、�
 
 [WinSCP 公式](https://winscp.net/download/WinSCP-6.5.5-Setup.exe/download)
 
-2. **WinSCP-6.5.5-Setup.exe** をダウンロードする。
+2. DOWNLOAD を押下して、**WinSCP-6.5.5-Setup.exe** をダウンロードする。
 
 ![WinSCPダウンロード画面](images/z1_WinScpDownload.png) 
 
@@ -377,8 +379,7 @@ Windows 11 環境では Windows OpenSSH がインストール済みのため、�
 
 ![インストール準備完了画面](images/z1_WinScpSetupOk.png) 
 
-> 確認 : WinSCP セットアップウィザードの完了が表示されればインストール成功。
-
+> 確認 : WinSCP セットアップウィザードの完了が表示されればインストール成功。<br>
 ![インストール完了画面](images/z1_WinScpInstallOk.png) 
 
 #### 1.1.5 Visual Studio Code のインストール
@@ -405,27 +406,28 @@ Visual Studio Code（以下、VS Code）は、プログラムの作成や編集�
 
 ![使用許諾契約書を確認next](images/z1_VsCodeLicenseNext.png) 
 
-5. 「インストール先の指定」画面が開かれ、次へ(N)を押下する。
+6. 「インストール先の指定」画面が開かれ、次へ(N)を押下する。
 
 ![インストール先を選択](images/z1_VsCodeInstallLocate.png) 
 
-6. 「スタートメニューフォルダーの指定」画面が開かれ、次へ(N)を押下する。
+7. 「スタートメニューフォルダーの指定」画面が開かれ、次へ(N)を押下する。
 
 ![スタートメニューフォルダーを選択](images/z1_VsCodeStartMenu.png) 
 
-7. 「追加タスクの選択」画面が開かれ、次へ(N)を押下する。
+8. 「追加タスクの選択」画面が開かれ、次へ(N)を押下する。
 
 ![追加タスクを選択](images/z1_VsCodeAddTask.png) 
 
-8. 「GitHub Copilot CLI 」画面が開かれ、次へ(N)を押下する。
+9. 「GitHub Copilot CLI 」画面が開かれ、次へ(N)を押下する。
 
 ![GitHubCopilot確認](images/z1_VsCodeGitHubCopilot.png)
 
-9. 「インストール準備完了」画面が開かれ、インストール(I) を押下する。
+10. 「インストール準備完了」画面が開かれ、インストール(I) を押下する。
 
-![インストール画面](images/z1_VsCodeSetupOK.png)<br>
-    > 確認 : Visual Studio Code セットアップウィザードの完了が表示されればインストール成功。<br>
-    ![インストール完了画面](images/z1_VsCodeInstallOK.png) 
+![インストール画面](images/z1_VsCodeSetupOK.png)
+
+> 確認 : Visual Studio Code セットアップウィザードの完了が表れればインストール成功。<br>
+![インストール完了画面](images/z1_VsCodeInstallOK.png) 
 
 #### 1.1.6 Raspberry Pi 側のインストール
 
@@ -471,15 +473,16 @@ sudo apt install -y libgpiod-dev
 
 ![CH340E 用のインストーラをダウンロード](images/z1_CH340EDownload.png)
 
-3. ダウンロードした**CH341SER.EXE** をダブルクリックする。
+3. ダウンロードした **CH341SER.EXE** をダブルクリックする。
 
 ![CH341SERダウンロード選択画面](images/z1_CH341SERDownLoadSelect.png)  
 
 4. 「DriverSetup(X64)」画面が開かれ、INSTALLを押下する。
 
-![z1_DriverSetupInstall.png](images/z1_CH340DriverSetupInstall.png)<br>
-    > 確認 : The driver is successfully Pre-installed in advance! と表示されればインストール成功。<br>
-    ![z1_CH340E_InstallOk.png](images/z1_CH340E_InstallOk.png)
+![z1_DriverSetupInstall.png](images/z1_CH340DriverSetupInstall.png)
+
+ > 確認 : The driver is successfully Pre-installed in advance! と表示されればインストール成功。<br>
+ ![z1_CH340E_InstallOk.png](images/z1_CH340E_InstallOk.png)
 
 
 
@@ -525,7 +528,7 @@ Raspberry Pi Zero W でプログラムを実行するために、microSD カー�
 
 ![Raspberry Pi Imager(3)](images/z1_ImagerStorageNext.png)
 
-9. hostname を設定する。
+9. 任意の hostname を設定する。
 
 ![Raspberry Pi Imager(4)](images/動確_1.1_RasPiOS(4).png)
 
@@ -549,7 +552,7 @@ Raspberry Pi Zero W でプログラムを実行するために、microSD カー�
 
 ![Raspberry Pi Imager(5)](images/z1_ImagerLocationNext.png)
 
-13. 「User」画面が開かれ、ユーザー名とパスワードを設定する。
+13. 「User」画面が開かれ、任意のユーザー名とパスワードを設定する。
 
 ![Raspberry Pi Imager(6)](images/動確_1.1_RasPiOS(6).png)
 
