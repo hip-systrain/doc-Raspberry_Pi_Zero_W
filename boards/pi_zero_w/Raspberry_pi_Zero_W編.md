@@ -117,20 +117,19 @@
 
 ツールのインストール手順と確認を行う章を下記に示す。
 
-| ツール| インストール手順| 確認|  
-| -- | -- | -- | 
-| Raspberry Pi Imager                    | [1.1.1 Raspberry Pi Imager のインストール](#111-Raspberry-Pi-Imager-の確認) | [1.3.1 Raspberry Pi Imager の確認](#111-Raspberry-Pi-Imager-のインストール) |   
-| TeraTerm                               | [1.1.2 TeraTerm のインストール](#112-TeraTerm-のインストール)                       | [1.3.2 TeraTerm の確認](#132-TeraTerm-の確認)                       |  
-| WinSCP                                 | [1.1.3 WinSCP のインストール](#113-WinSCP-のインストール)                           | [1.3.4 WinSCP の確認](#134-WinSCP-の確認)                           |  
-| Visual Studio Code                     | [1.1.4 Visual Studio Code のインストール](#114-Visual-Studio-Code-のインストール)   | [1.3.5 Visual Studio Code のインストール](#135-Visual-Studio-Code-の確認)   |  
-| GCC<br>GNU Make<br>GDB<br>libgpiod<br> | [1.1.5 Raspberry Pi 側のインストール](#115-Raspberry-Pi-側のインストール) | [1.3.6 Raspberry Pi 側の確認](#136-Raspberry-Pi-側の確認) |
+| ツール                                 | インストール手順                                                                    | 確認                                                                |
+| -------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Raspberry Pi Imager                    | [1.1.1 Raspberry Pi Imager のインストール](#111-raspberry-pi-imager-のインストール) | [1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認) |
+| TeraTerm                               | [1.1.2 TeraTerm のインストール](#112-teraterm-のインストール)                       | [1.3.2 TeraTerm の確認](#132-teraterm-の確認)                       |
+| WinSCP                                 | [1.1.3 WinSCP のインストール](#113-winscp-のインストール)                           | [1.3.4 WinSCP の確認](#134-winscp-の確認)                           |
+| Visual Studio Code                     | [1.1.4 Visual Studio Code のインストール](#114-visual-studio-code-のインストール)   | [1.3.5 Visual Studio Code の確認](#135-visual-studio-code-の確認)   |
+| GCC<br>GNU Make<br>GDB<br>libgpiod<br> | [1.1.5 Raspberry Pi 側のインストール](#115-raspberry-pi-側のインストール)           | [1.3.6 Raspberry Pi 側の確認](#136-raspberry-pi-側の確認)           |
 
 ドライバのインストール手順と確認を行う章を下記に示す。
 
-| ドライバ                          | インストール手順 | 確認                                            |
-| --------------------------------- | ------------ | ----------------------------------------------- |
-| CH340E USB シリアル変換モジュール | [1.2 ドライバのインストール](#12-ドライバのインストール)<br>※実施しない   | [1.3.3 Windows OpenSSH の確認](#133-Windows-OpenSSH-の確認) |
-
+| ドライバ                          | インストール手順                                         | 確認                                        |
+| --------------------------------- | -------------------------------------------------------- | ------------------------------------------- |
+| CH340E USB シリアル変換モジュール | [1.2 ドライバのインストール](#12-ドライバのインストール) | [1.3.7 ドライバの確認](#137-ドライバの確認) |
 
 **【電源の入れ方】**
 
