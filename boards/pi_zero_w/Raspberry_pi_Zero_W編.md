@@ -117,8 +117,6 @@
 
 ツールのインストール手順と確認を行う章を下記に示す。
 
-ツールのインストール手順と確認を行う章を下記に示す。
-
 | ツール                                 | インストール手順                                                                    | 確認                                                                |
 | -------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
 | Raspberry Pi Imager                    | [1.1.1 Raspberry Pi Imager のインストール](#111-raspberry-pi-imager-のインストール) | [1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認) |
@@ -133,6 +131,7 @@
 | ドライバ                          | インストール手順                                         | 確認                                        |
 | --------------------------------- | -------------------------------------------------------- | ------------------------------------------- |
 | CH340E USB シリアル変換モジュール | [1.2 ドライバのインストール](#12-ドライバのインストール) | [1.3.7 ドライバの確認](#137-ドライバの確認) |
+
 **【電源の入れ方】**
 
 Raspberry Pi Zero W を使用するために、電源の入れ方を示す。
@@ -170,6 +169,8 @@ sudo shutdown -h now
 **I2C の設定**
 
 I2C は、センサーなどの周辺機器と通信するためのインターフェースである。
+
+本手順書ではスピーカーを使用するために設定する。(記憶曖昧だけどたぶんスピーカーだった気がする。あとで実機を用いて確認する)
 
 Raspberry Pi Zero W で I2C 通信を行うために、I2C を有効化する。
 
@@ -216,8 +217,6 @@ sudo reboot
 
 本手順書におけるツールとは、Raspberry Pi Zero W でプログラムの開発を行うために使用するソフトウェアを指す。
 
-開発 PC から Raspberry Pi Zero W を操作し、プログラムの編集、ビルド、デバッグなどを行うために、用途に応じたツールを使用する。
-
 本節では、開発に使用する各ツールの概要と、インストール手順を示す。
 
 #### 1.1.1 Raspberry Pi Imager のインストール
@@ -232,7 +231,7 @@ Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をイン
 
 ![Raspberry Pi Imager ダウンロード画面](images/z1_RaspberryPiImagerDownload.png)
 
-3. ダウンロードした`imager_2.0.12.exe`をダブルクリックする。
+3. ダウンロードした**imager_2.0.12.exe**をダブルクリックする。
 
 ![Raspberry Pi Imager ダブルクリック](images/z1_RaspberryPiImagerClc.png)
 
@@ -266,11 +265,9 @@ Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をイン
 
 11. 「このデバイス ソフトウェアをインストールしますか?」画面が開かれ、インストール(I) を押下する。
 
-![z1_ImagerSoftInstall](images/z1_ImagerSoftInstall.png)
-
-> 確認 : 「Completing the Rasberry Pi Imager Setup Wizard」画面が表示されればインストール成功。
-
-![z1_Completing_the_Rasberry_Pi_Imager_Setup_Wizard](images/z1_ImagerSoftInstall.png)
+![z1_ImagerSoftInstall](images/z1_ImagerSoftInstall.png)<br>
+    > 確認 : 「Completing the Rasberry Pi Imager Setup Wizard」画面が表示されればインストール成功。<br>
+    ![z1_Completing_the_Rasberry_Pi_Imager_Setup_Wizard](images/z1_Completing_the_Rasberry_Pi_Imager_Setup_Wizard.png)
 
 #### 1.1.2 TeraTerm のインストール
 本節では、PC とマイコンをシリアル通信で接続し、データの送受信や確認をするために使用する TeraTerm のインストール手順を記載する。<br>
@@ -380,27 +377,23 @@ Visual Studio Code（以下、VS Code）は、プログラムの作成や編集�
 
 ![インストール先を選択](images/z1_VsCodeInstallLocate.png) 
 
-6. 「スタートメニューフォルダーの指定」画面が開かれ、次へ(N)をを押下する。
+6. 「スタートメニューフォルダーの指定」画面が開かれ、次へ(N)を押下する。
 
 ![スタートメニューフォルダーを選択](images/z1_VsCodeStartMenu.png) 
 
-7. 「追加タスクの選択」画面が開かれ、次へ(N)をを押下する。
+7. 「追加タスクの選択」画面が開かれ、次へ(N)を押下する。
 
 ![追加タスクを選択](images/z1_VsCodeAddTask.png) 
 
-8. 「GitHub Copilot CLI 」画面が開かれ、次へ(N)をを押下する。
+8. 「GitHub Copilot CLI 」画面が開かれ、次へ(N)を押下する。
 
 ![GitHubCopilot確認](images/z1_VsCodeGitHubCopilot.png)
 
 9. 「インストール準備完了」画面が開かれ、インストール(I) を押下する。
 
-![インストール画面](images/z1_VsCodeSetupOK.png) 
+![インストール画面](images/z1_VsCodeSetupOK.png)<br>
     > 確認 : Visual Studio Code セットアップウィザードの完了が表示されればインストール成功。<br>
     ![インストール完了画面](images/z1_VsCodeInstallOK.png) 
-
-
-
-
 
 #### 1.1.6 Raspberry Pi 側のインストール
 
@@ -413,17 +406,15 @@ Raspberry Pi 上で C 言語のプログラムをビルド・デバッグする�
 | GDB      | プログラムのデバッグ |
 | libgpiod | GPIO の操作          |
 
-1. Tera Term を起動する。
+1. [1.3.2 TeraTerm の確認](#132-teraterm-の確認) を参照し、Raspberry Pi Zero W に SSH 接続する。
 
-2. Raspberry Pi Zero W に SSH 接続する。
-
-3. 次のコマンドを実行して、パッケージ情報を更新する。
+2. 次のコマンドを実行して、パッケージ情報を更新する。
 
 ```bash
 sudo apt update
 ```
 
-4. 次のコマンドを実行して、開発ツールをインストールする。
+3. 次のコマンドを実行して、開発ツールをインストールする。
 
 ```bash
 sudo apt install -y build-essential
@@ -454,8 +445,7 @@ sudo apt install -y libgpiod-dev
 
 4. 「DriverSetup(X64)」画面が開かれ、INSTALLを押下する。
 
-![z1_DriverSetupInstall.png](images/z1_CH340DriverSetupInstall.png)
-
+![z1_DriverSetupInstall.png](images/z1_CH340DriverSetupInstall.png)<br>
     > 確認 : The driver is successfully Pre-installed in advance! と表示されればインストール成功。<br>
     ![z1_CH340E_InstallOk.png](images/z1_CH340E_InstallOk.png)
 
@@ -619,15 +609,6 @@ ssh -V
 
 ![ssh -V確認](images/z1_check_ssh-V.png)
 
-4. Tera Term を起動できることを確認する。
-
-5. デバイスマネージャーで CH340E が認識されていることを確認する。
-
-> 確認 : 各ツールが起動でき、CH340E が認識されていれば成功。
-
-![デバイスマネージャーの確認](images/z1_check_USBport.png)
-
-
 #### 1.3.4 WinSCP の確認
 
 WinSCP を使用して、開発 PC と Raspberry Pi Zero W 間でファイル転送ができることを確認する。
@@ -638,15 +619,19 @@ WinSCP を使用して、開発 PC と Raspberry Pi Zero W 間でファイル転
 
    | 項目 | 設定値 |
    | --- | --- |
-   | 転送プロトコル | SFTP |
+   | 転送プロトコル | SCP |
    | ホスト名 | Raspberry Pi Imager で設定したホスト名 |
    | ポート番号 | 22 |
    | ユーザー名 | Raspberry Pi Imager で設定したユーザー名 |
    | パスワード | Raspberry Pi Imager で設定したパスワード |
 
+![z1_WinSCP_ログイン画面1](images/z1_WinSCP_login1.png)
+
 3. 「ログイン」を押下する。
 
-4. 接続後、Raspberry Pi Zero W 側のファイル一覧が表示されることを確認する。
+![z1_WinSCP_ログイン画面2](images/z1_WinSCP_login2.png)
+
+4. 接続後、左ペインに Raspberry Pi Zero W 側のファイル一覧が表示されることを確認する。
 
 5. 開発 PC 側で任意のテキストファイルを作成する。
 
@@ -764,7 +749,7 @@ CH340E USB シリアル変換モジュールが開発 PC 上で認識される�
     > 確認 : 「ポート（COM と LPT）」に USB-SERIAL CH340 などの機器が    表示されれば成功。<br>
     ![デバイスマネージャーの確認](images/z1_check_USBport.png)
 
-    > 注意 : ドライバの名称や表示内容は、ドライバのバージョンによって異    なる場合がある。
+    > 注意 : ドライバの名称や表示内容は、ドライバのバージョンによって異なる場合がある。
 
 ## 2. シリアルターミナルの使い方
 
