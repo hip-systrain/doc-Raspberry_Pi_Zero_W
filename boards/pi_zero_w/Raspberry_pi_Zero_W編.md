@@ -117,20 +117,22 @@
 
 ツールのインストール手順と確認を行う章を下記に示す。
 
+ツールのインストール手順と確認を行う章を下記に示す。
+
 | ツール                                 | インストール手順                                                                    | 確認                                                                |
 | -------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
 | Raspberry Pi Imager                    | [1.1.1 Raspberry Pi Imager のインストール](#111-raspberry-pi-imager-のインストール) | [1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認) |
 | TeraTerm                               | [1.1.2 TeraTerm のインストール](#112-teraterm-のインストール)                       | [1.3.2 TeraTerm の確認](#132-teraterm-の確認)                       |
-| WinSCP                                 | [1.1.3 WinSCP のインストール](#113-winscp-のインストール)                           | [1.3.4 WinSCP の確認](#134-winscp-の確認)                           |
-| Visual Studio Code                     | [1.1.4 Visual Studio Code のインストール](#114-visual-studio-code-のインストール)   | [1.3.5 Visual Studio Code の確認](#135-visual-studio-code-の確認)   |
-| GCC<br>GNU Make<br>GDB<br>libgpiod<br> | [1.1.5 Raspberry Pi 側のインストール](#115-raspberry-pi-側のインストール)           | [1.3.6 Raspberry Pi 側の確認](#136-raspberry-pi-側の確認)           |
+| Windows OpenSSH                        | [1.1.3 Windows OpenSSH のインストール](#113-Windows-OpenSSH-のインストール)         | [1.3.3 Windows OpenSSH の確認](#133-Windows-OpenSSH-の確認)         |
+| WinSCP                                 | [1.1.4 WinSCP のインストール](#113-winscp-のインストール)                           | [1.3.4 WinSCP の確認](#134-winscp-の確認)                           |
+| Visual Studio Code                     | [1.1.5 Visual Studio Code のインストール](#114-visual-studio-code-のインストール)   | [1.3.5 Visual Studio Code の確認](#135-visual-studio-code-の確認)   |
+| GCC<br>GNU Make<br>GDB<br>libgpiod<br> | [1.1.6 Raspberry Pi 側のインストール](#115-raspberry-pi-側のインストール)           | [1.3.6 Raspberry Pi 側の確認](#136-raspberry-pi-側の確認)           |
 
 ドライバのインストール手順と確認を行う章を下記に示す。
 
 | ドライバ                          | インストール手順                                         | 確認                                        |
 | --------------------------------- | -------------------------------------------------------- | ------------------------------------------- |
 | CH340E USB シリアル変換モジュール | [1.2 ドライバのインストール](#12-ドライバのインストール) | [1.3.7 ドライバの確認](#137-ドライバの確認) |
-
 **【電源の入れ方】**
 
 Raspberry Pi Zero W を使用するために、電源の入れ方を示す。
@@ -304,7 +306,13 @@ Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をイン
     >確認 : TeraTerm セットアップウィザードの完了が表示されればインストール成功。<br>
     ![インストール完了画面](images/S1_TeraTermInstallOK.png)  
 
-#### 1.1.3 WinSCP のインストール
+#### 1.1.3 Windows OpenSSH のインストール
+
+Windows OpenSSH は、開発 PC から Raspberry Pi Zero W に SSH 接続したり、ファイルを転送したりするために使用する。
+
+Windows 11 環境では Windows OpenSSH がインストール済みのため、本節ではインストール作業を行わない。
+
+#### 1.1.4 WinSCP のインストール
 
 本節では、PC とマイコンを SCP 通信で接続し、ファイルの送受信や確認をするために使用する WinSCP のインストール手順を記載する。
 
@@ -344,7 +352,7 @@ Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をイン
 
 ![インストール完了画面](images/z1_WinScpInstallOk.png) 
 
-#### 1.1.4 Visual Studio Code のインストール
+#### 1.1.5 Visual Studio Code のインストール
 
 Visual Studio Code（以下、VS Code）は、プログラムの作成や編集を行うために使用する。
 
@@ -394,7 +402,7 @@ Visual Studio Code（以下、VS Code）は、プログラムの作成や編集�
 
 
 
-#### 1.1.5 Raspberry Pi 側のインストール
+#### 1.1.6 Raspberry Pi 側のインストール
 
 Raspberry Pi 上で C 言語のプログラムをビルド・デバッグするため、下記のツールを使用する。
 
@@ -592,8 +600,7 @@ SSID とパスワードは講師から受け取る。
 
 ![tera_termログイン画面](images/z1_TeraTermLogin.png)
 
-> 確認 : ターミナル上部が［未接続］になっていなければ接続成功。
-
+> 確認 : ターミナル上部が［未接続］になっていなければ接続成功。<br>
    ![tera_term設定画面](images/z1_TeraTermLoginOk.png)
 
 #### 1.3.3 Windows OpenSSH の確認
@@ -744,7 +751,7 @@ sudo i2cdetect -y 1
 
 > 注意 : I2C 機器を接続していない場合は、アドレスが表示されない。表示がないことだけを理由に、設定失敗と判断しない。
 
-### 1.3.7 ドライバの確認
+#### 1.3.7 ドライバの確認
 
 CH340E USB シリアル変換モジュールが開発 PC 上で認識されることを確認する。
 
