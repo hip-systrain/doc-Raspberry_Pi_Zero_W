@@ -296,8 +296,9 @@ Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をイン
 11. 「このデバイス ソフトウェアをインストールしますか?」画面が開かれ、インストール(I) を押下する。
 
 ![z1_ImagerSoftInstall](images/z1_ImagerSoftInstall.png)
-    > 確認 : 「Completing the Raspberry Pi Imager Setup Wizard」画面が表示されればインストール成功。<br>
-    ![z1_Completing_the_Raspberry_Pi_Imager_Setup_Wizard](images/z1_Completing_the_Rasberry_Pi_Imager_Setup_Wizard.png)
+
+> 確認 : 「Completing the Raspberry Pi Imager SetupWizard」画面が表示されればインストール成功。<br>
+![z1_Completing_the_Raspberry_Pi_Imager_Setup_Wizard](images/z1_Completing_the_Rasberry_Pi_Imager_Setup_Wizard.png)
 
 #### 1.1.2 TeraTerm のインストール
 本節では、PC とマイコンをシリアル通信で接続し、データの送受信や確認をするために使用する TeraTerm のインストール手順を記載する。<br>
@@ -377,8 +378,7 @@ Windows 11 環境では Windows OpenSSH がインストール済みのため、�
 
 ![インストール準備完了画面](images/z1_WinScpSetupOk.png) 
 
-> 確認 : WinSCP セットアップウィザードの完了が表示されればインストール成功。
-
+> 確認 : WinSCP セットアップウィザードの完了が表示されればインストール成功。<br>
 ![インストール完了画面](images/z1_WinScpInstallOk.png) 
 
 #### 1.1.5 Visual Studio Code のインストール
@@ -423,9 +423,10 @@ Visual Studio Code（以下、VS Code）は、プログラムの作成や編集�
 
 10. 「インストール準備完了」画面が開かれ、インストール(I) を押下する。
 
-![インストール画面](images/z1_VsCodeSetupOK.png)<br>
-    > 確認 : Visual Studio Code セットアップウィザードの完了が表示されればインストール成功。<br>
-    ![インストール完了画面](images/z1_VsCodeInstallOK.png) 
+![インストール画面](images/z1_VsCodeSetupOK.png)
+
+> 確認 : Visual Studio Code セットアップウィザードの完了が表れればインストール成功。<br>
+![インストール完了画面](images/z1_VsCodeInstallOK.png) 
 
 #### 1.1.6 Raspberry Pi 側のインストール
 
