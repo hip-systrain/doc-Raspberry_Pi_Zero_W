@@ -14,7 +14,7 @@
 |                 | Visual Studio Code v1.148.0 |
 | SDK・ライブラリ | libgpiod 2.2.1              |
 | 開発 PCのOS     | Windows 11 26H2             |
-| 最終検証日      | 2026/12/7                   |
+| 最終検証日      | 2026/12/14                   |
 
 ## 改版履歴
 
@@ -123,9 +123,9 @@
 | Raspberry Pi Imager                    | [1.1.1 Raspberry Pi Imager のインストール](#111-raspberry-pi-imager-のインストール) | [1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認) |
 | TeraTerm                               | [1.1.2 TeraTerm のインストール](#112-teraterm-のインストール)                       | [1.3.2 TeraTerm の確認](#132-teraterm-の確認)                       |
 | Windows OpenSSH                        | [1.1.3 Windows OpenSSH のインストール](#113-Windows-OpenSSH-のインストール)         | [1.3.3 Windows OpenSSH の確認](#133-Windows-OpenSSH-の確認)         |
-| WinSCP                                 | [1.1.4 WinSCP のインストール](#113-winscp-のインストール)                           | [1.3.4 WinSCP の確認](#134-winscp-の確認)                           |
-| Visual Studio Code                     | [1.1.5 Visual Studio Code のインストール](#114-visual-studio-code-のインストール)   | [1.3.5 Visual Studio Code の確認](#135-visual-studio-code-の確認)   |
-| GCC<br>GNU Make<br>GDB<br>libgpiod<br> | [1.1.6 Raspberry Pi 側のインストール](#115-raspberry-pi-側のインストール)           | [1.3.6 Raspberry Pi 側の確認](#136-raspberry-pi-側の確認)           |
+| WinSCP                                 | [1.1.4 WinSCP のインストール](#114-winscp-のインストール)                           | [1.3.4 WinSCP の確認](#134-winscp-の確認)                           |
+| Visual Studio Code                     | [1.1.5 Visual Studio Code のインストール](#115-visual-studio-code-のインストール)   | [1.3.5 Visual Studio Code の確認](#135-visual-studio-code-の確認)   |
+| GCC<br>GNU Make<br>GDB<br>libgpiod<br> | [1.1.6 Raspberry Pi 側のインストール](#116-raspberry-pi-側のインストール)           | [1.3.6 Raspberry Pi 側の確認](#136-raspberry-pi-側の確認)           |
 
 ドライバのインストール手順と確認を行う章を下記に示す。
 
@@ -213,6 +213,36 @@ sudo raspi-config
 ```bash
 sudo reboot
 ```
+
+**I2C デバイスの確認**
+
+1. Raspberry Pi Zero W に SSH 接続する。
+
+2. 次のコマンドを実行する。
+
+```bash
+ls /dev/i2c*
+```
+
+3. I2C デバイスファイルが表示されることを確認する。
+
+![I2C デバイス確認画面](images/z1_TeraTermCheckI2Cdiv.png) 
+
+> 確認 : `/dev/i2c-1` などのデバイスファイルが表示されれば、I2C が有効になっていることを確認できる。
+
+**I2C 接続機器の確認**
+
+I2C 対応機器を接続している場合は、次のコマンドで接続機器のアドレスを確認する。
+
+```bash
+sudo i2cdetect -y 1
+```
+
+![I2Cアドレス確認](images/z1_TeraTermCheckI2CdivAddr.png) 
+
+> 確認 : 接続した I2C 機器のアドレスが表示されれば、検出できている。
+
+> 注意 : I2C 機器を接続していない場合は、アドレスが表示されない。表示がないことだけを理由に、設定失敗と判断しない。
 
 ### 1.1 ツールのインストール
 
@@ -592,7 +622,7 @@ SSID とパスワードは講師から受け取る。
 ![tera_termログイン画面](images/z1_TeraTermLogin.png)
 
 > 確認 : ターミナル上部が［未接続］になっていなければ接続成功。<br>
-   ![tera_term設定画面](images/z1_TeraTermLoginOk.png)
+   ![tera_term設定画面](images/z1_teratermラズパイ起動時.png)
 
 #### 1.3.3 Windows OpenSSH の確認
 
@@ -706,36 +736,6 @@ pkg-config --modversion libgpiod
 > 確認 : 各ツールのバージョンが表示されれば成功。
 
 ![各ツールのバージョン確認](images/z1_checkToolVer.png)
-
-**I2C デバイスの確認**
-
-1. Raspberry Pi Zero W に SSH 接続する。
-
-2. 次のコマンドを実行する。
-
-```bash
-ls /dev/i2c*
-```
-
-3. I2C デバイスファイルが表示されることを確認する。
-
-![I2C デバイス確認画面](images/z1_TeraTermCheckI2Cdiv.png) 
-
-> 確認 : `/dev/i2c-1` などのデバイスファイルが表示されれば、I2C が有効になっていることを確認できる。
-
-**I2C 接続機器の確認**
-
-I2C 対応機器を接続している場合は、次のコマンドで接続機器のアドレスを確認する。
-
-```bash
-sudo i2cdetect -y 1
-```
-
-![I2Cアドレス確認](images/z1_TeraTermCheckI2CdivAddr.png) 
-
-> 確認 : 接続した I2C 機器のアドレスが表示されれば、検出できている。
-
-> 注意 : I2C 機器を接続していない場合は、アドレスが表示されない。表示がないことだけを理由に、設定失敗と判断しない。
 
 #### 1.3.7 ドライバの確認
 
