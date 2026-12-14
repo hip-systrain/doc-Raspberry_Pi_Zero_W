@@ -49,6 +49,7 @@
 | 0.27 | (2026/12/11) | 谷口 亮太郎 | 第0章の記載修正 |
 | 0.28 | (2026/12/14) | 谷口 亮太郎 | 第1章の記載修正 |
 | 0.29 | (2026/12/14) | 熊谷 琉希 | 第2章の記載修正 |
+| 0.30 | (2026/12/14) | 谷口 亮太郎 | 第0章の記載修正 |
 ---
 
 ## 0. 概要
@@ -71,32 +72,32 @@
 | Raspberry Pi Zero W <br> <img src="images/z1_RaspberryPiZeroW.jpg" alt="Raspberry Pi Zero W画像" width="150">              | 1台      | 開発対象のボード                              |
 | IoT 学習 HAT キット <br> <img src="images/z1_IoT_HAT.jpg" alt="Raspberry Pi Zero W画像" width="150">                | 1個      | LED、スイッチ、ブザー、LCD の制御に使用                 |
 | microSD カード（16 GB 以上）<br> <img src="images/z1_microSD.webp" alt="Raspberry Pi Zero W画像" width="150">        | 1枚      | OS とプログラムの保存に使用                    |
-| USBケーブル（micro-B） <br> <img src="images/micro-B.jpg" alt="Raspberry Pi Zero W画像" width="150">    | 1式      | Raspberry Pi Zero W への給電に使用             |
-| CH340E USB シリアル変換モジュール <br> <img src="images/z1_CH340E.jpg" alt="Raspberry Pi Zero W画像" width="150">| 1個 | PCとRaspberry Pi Zero W 間のシリアル通信に使用 |
+| USB ケーブル（micro-B） <br> <img src="images/micro-B.jpg" alt="Raspberry Pi Zero W画像" width="150">    | 1式      | Raspberry Pi Zero W への給電に使用             |
+| CH340E USB シリアル変換モジュール <br> <img src="images/z1_CH340E.jpg" alt="Raspberry Pi Zero W画像" width="150">| 1個 | PC とRaspberry Pi Zero W 間のシリアル通信に使用 |
 | ジャンパワイヤ（メス-メス）<br> <img src="images/z1_JumperWire.jpg" alt="Raspberry Pi Zero W画像" width="150">      | 2本      | Raspberry Pi Zero W と CH340E の接続に使用       |
 | USB ケーブル（Type-C）<br> <img src="images/z1_TypeC.jpg" alt="Raspberry Pi Zero W画像" width="150">            | 1本      | CH340E と PC の接続に使用                        |
 
-> 確認 : IoT 学習 HAT キットは Raspberry Pi Zero W にかぶせて使用する。<br>下記のようにつながっていることを確認する。
+> 確認 : IoT 学習 HAT キットは Raspberry Pi Zero W にかぶせて使用する。<br>下記のようにつながっていれば成功。<br>
    ![z1_IoT-HAT+Pi](images/z1_IoT-HAT+Pi.jpg)
 
 ### 0.3 前提知識・事前準備
 
-本手順書を進めるにあたり、次の知識と準備をが必要となる。
+本手順書を進めるにあたり、次の知識と準備が必要となる。<br>また各種用語の説明についても記載する。
 
 #### 0.3.1 前提知識
 
 | 項目              | 説明                                                                 |
 | ----------------- | -------------------------------------------------------------------- |
 | Windows の基本操作 | アプリケーションの起動、ファイル操作、デバイスマネージャーの確認など |
-| コマンド操作      | Raspberry Pi OSのターミナル(コマンドを入力して操作する画面)上でディレクトリの移動やファイル操作、プログラムのビルド・実行といった基本操作                        |
+| コマンド操作      | Raspberry Pi OS のターミナル(コマンドを入力して操作する画面)上でディレクトリの移動やファイル操作、プログラムのビルド・実行といった基本操作                        |
 | C 言語の基礎       | 変数、条件分岐、繰り返し、関数などの基本的な文法                     |
 | Python の基礎      | 変数、条件分岐、繰り返し、関数などの基本的な文法                     |
 
 #### 0.3.2 事前準備
 
 - 開発用 PC を用意する。
-- [0.2 必要な機材](https://github.com/hip-systrain/doc-Raspberry_Pi_Zero_W/blob/develop/01_output/boards/pi_zero_w/Raspberry_pi_Zero_W%E7%B7%A8.md#02-%E5%BF%85%E8%A6%81%E3%81%AA%E6%A9%9F%E6%9D%90) に記載された機材がすべて揃っていることを確認する。
-- Raspberry Pi Zero Wに接続するWiFiが 2.4GHz に対応していることを確認する。
+- [0.2 必要な機材](#02-必要な機材) に記載された機材がすべて揃っていることを確認する。
+- Raspberry Pi Zero W に接続する Wi-Fi が 2.4 GHz に対応していることを確認する。
 
 #### 0.3.3 用語の説明
 
@@ -2214,7 +2215,7 @@ info registers
 
 | 症状 | 原因 | 対処 |
 |---|---|---|
-| SSH 接続できない | Wi-Fi の SSID やパスワードが正しく設定されていないため。 | Raspberry Pi Imager で Wi-Fi の SSID・パスワードを再設定する。PCとRaspberry Pi Zero Wの両方で、研修用の Wi-Fi の SSID とパスワードを講師から受け取り、そのネットワークを使用する。 |
+| SSH 接続できない | Wi-Fi の SSID やパスワードが正しく設定されていないため。 | Raspberry Pi Imager で Wi-Fi の SSID・パスワードを再設定する。PC とRaspberry Pi Zero Wの両方で、研修用の Wi-Fi の SSID とパスワードを講師から受け取り、そのネットワークを使用する。 |
 | ping コマンドでは応答があるが、SSH 接続できない | Raspberry Pi Zero W がネットワークに接続されていても、接続の準備が完了していないため。 | Raspberry Pi Zero Wの起動完了(マイコンボードの緑 LED が完全に点灯するまで)を待ち、再度 SSH 接続する。 |
 | SSH 接続先が想定と異なる Raspberry Pi Zero W になる | 複数の Raspberry Pi Zero W に同じホスト名を設定しているため。 | Raspberry Pi Zero W ごとに異なるホスト名を設定する。接続先の IP アドレスやホスト名を確認してから SSH 接続する。 |
 | GPIO 制御プログラムをコンパイルすると `fatal error: gpiod.h: No such file or directory` が表示される | libgpiod の開発用ヘッダーファイルがインストールされていないため。 | Raspberry Pi Zero W のターミナルで次のコマンドを実行する。<br>`sudo apt install -y libgpiod-dev`<br>インストール後、再度コンパイルする。 |
