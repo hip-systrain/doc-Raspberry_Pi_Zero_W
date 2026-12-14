@@ -112,8 +112,8 @@
 本章では、Raspberry Pi Zero W でプログラム開発を行うために必要な環境を構築する。
 
 環境構築のために下記の実施手順を示す。
-- 電源入れ方
-- 電源切り方
+- 電源の入れ方
+- 電源の切り方
 - I2C の設定
 
 本手順書で使用するツールのインストール手順と確認を行う章を下記に示す。
@@ -200,7 +200,7 @@ sudo raspi-config
 
 ![tera_termログイン画面](images/z1_TeraTermSelectI2C.png)
 
-6. Yes を選択して I2C を有効にする。。
+6. Yes を選択して I2C を有効にする。
 
 ![tera_termログイン画面](images/z1_TeraTermI2C_Enable.png)
 
@@ -224,7 +224,7 @@ sudo reboot
 ls /dev/i2c*
 ```
 
- > 確認 : `/dev/i2c-1` などのデバイスファイルが表示されれば、I2C が有効になっていることを確認できる。<br>
+ > 確認 : `/dev/i2c-1` などのデバイスファイルが表示されれば成功。<br>
  ![I2C デバイス確認画面](images/z1_TeraTermCheckI2Cdiv.png) 
 
 
@@ -478,9 +478,10 @@ sudo apt install -y libgpiod-dev
 
 4. 「DriverSetup(X64)」画面が開かれ、INSTALLを押下する。
 
-![z1_DriverSetupInstall.png](images/z1_CH340DriverSetupInstall.png)<br>
-    > 確認 : The driver is successfully Pre-installed in advance! と表示されればインストール成功。<br>
-    ![z1_CH340E_InstallOk.png](images/z1_CH340E_InstallOk.png)
+![z1_DriverSetupInstall.png](images/z1_CH340DriverSetupInstall.png)
+
+ > 確認 : The driver is successfully Pre-installed in advance! と表示されればインストール成功。<br>
+ ![z1_CH340E_InstallOk.png](images/z1_CH340E_InstallOk.png)
 
 
 
