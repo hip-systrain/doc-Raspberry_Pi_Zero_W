@@ -121,16 +121,15 @@
 | -- | -- | -- | 
 | Raspberry Pi Imager                    | [1.1.1 Raspberry Pi Imager のインストール](#111-Raspberry-Pi-Imager-の確認) | [1.3.1 Raspberry Pi Imager の確認](#111-Raspberry-Pi-Imager-のインストール) |   
 | TeraTerm                               | [1.1.2 TeraTerm のインストール](#112-TeraTerm-のインストール)                       | [1.3.2 TeraTerm の確認](#132-TeraTerm-の確認)                       |  
-| WinSCP                                 | [1.1.4 WinSCP のインストール](#114-WinSCP-のインストール)                           | [1.3.4 WinSCP の確認](#134-WinSCP-の確認)                           |  
-| Visual Studio Code                     | [1.1.5 Visual Studio Code のインストール](#115-Visual-Studio-Code-のインストール)   | [1.3.5 Visual Studio Code のインストール](#135-Visual-Studio-Code-の確認)   |  
-| Windows OpenSSH                        | [1.1.3 Windows OpenSSH のインストール](#113-Windows-OpenSSH-のインストール)<br>※実施しない                                                                          | [1.3.6 開発 PC 側の確認](#136-開発-PC-側の確認)                                     |  
-| GCC<br>GNU Make<br>GDB<br>libgpiod<br> | [1.1.6 Raspberry Pi 側のインストール](#116-Raspberry-Pi-側のインストール) | [1.3.2 Raspberry Pi 側の確認](#132-Raspberry-Pi-側の確認) |
+| WinSCP                                 | [1.1.3 WinSCP のインストール](#113-WinSCP-のインストール)                           | [1.3.4 WinSCP の確認](#134-WinSCP-の確認)                           |  
+| Visual Studio Code                     | [1.1.4 Visual Studio Code のインストール](#114-Visual-Studio-Code-のインストール)   | [1.3.5 Visual Studio Code のインストール](#135-Visual-Studio-Code-の確認)   |  
+| GCC<br>GNU Make<br>GDB<br>libgpiod<br> | [1.1.5 Raspberry Pi 側のインストール](#115-Raspberry-Pi-側のインストール) | [1.3.6 Raspberry Pi 側の確認](#136-Raspberry-Pi-側の確認) |
 
 ドライバのインストール手順と確認を行う章を下記に示す。
 
 | ドライバ                          | インストール手順 | 確認                                            |
 | --------------------------------- | ------------ | ----------------------------------------------- |
-| CH340E USB シリアル変換モジュール | [1.2 ドライバのインストール](#12-ドライバのインストール)<br>※実施しない   | [1.3.1 開発 PC 側の確認](#131-開発-PC-側の確認) |
+| CH340E USB シリアル変換モジュール | [1.2 ドライバのインストール](#12-ドライバのインストール)<br>※実施しない   | [1.3.3 Windows OpenSSH の確認](#133-Windows-OpenSSH-の確認) |
 
 
 **【電源の入れ方】**
@@ -270,47 +269,43 @@ Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をイン
 
 > 確認 : 「Completing the Rasberry Pi Imager Setup Wizard」画面が表示されればインストール成功。
 
+![z1_Completing_the_Rasberry_Pi_Imager_Setup_Wizard](images/z1_ImagerSoftInstall.png)
+
 #### 1.1.2 TeraTerm のインストール
 本節では、PC とマイコンをシリアル通信で接続し、データの送受信や確認をするために使用する TeraTerm のインストール手順を記載する。<br>
-なお、Tera TermがPCにインストールされていない場合のみ、本節の手順を実施すること。  
-1. 下記のリンクより、 TeraTerm 公式 GitHub にアクセスする。  
+なお、Tera TermがPCにインストールされていない場合のみ、本節の手順を実施すること。<br>
+1. 下記のリンクより、 TeraTerm 公式 GitHub にアクセスする。<br>
 [TeraTerm 公式 GitHub](https://github.com/TeraTermProject/teraterm/releases)
-1. TeraTerm 5.7.1の Assets から **teraterm-5.7.1-x64.exe** をダウンロードする。  
-![TeraTermダウンロード画面](images/S1_TeraTermDownLoad.png)  
-1. ダウンロードした**teraterm-5.7.1-x64.exe** をダブルクリックする。
+1. TeraTerm 5.7.1の Assets から **teraterm-5.7.1-x64.exe** をダウンロードする。<br>
+![TeraTermダウンロード画面](images/S1_TeraTermDownLoad.png)
+1. ダウンロードした**teraterm-5.7.1-x64.exe** をダブルクリックする。<br>
 ![TeraTermダウンロード選択画面](images/S1_TeraTermDownLoadSelect.png)  
-1. 「インストールモードの選択」画面が開かれ、**現在のユーザー用にインストール(M)(推奨)** を押下する。  
+1. 「インストールモードの選択」画面が開かれ、**現在のユーザー用にインストール(M)(推奨)** を押下する。<br>
 ![インストールモードの選択画面](images/S1_TeraTermInstallMode.png)  
-1. 「セットアップに使用する言語の選択」画面が開かれ、インストール中に使用する言語として、**日本語**を選択する。
+1. 「セットアップに使用する言語の選択」画面が開かれ、インストール中に使用する言語として、**日本語**を選択する。<br>
 ![セットアップ言語選択画面](images/S1_SetupLanguageSelect.png)  
-1. 「使用許諾契約書の同意」画面が開かれ、同意する(A)を押下する。  
+1. 「使用許諾契約書の同意」画面が開かれ、同意する(A)を押下する。<br>
 ![使用許諾契約書画面](images/S1_TeraTermLicense.png)  
-1. 次へ(N)を押下する。  
+1. 次へ(N)を押下する。<br>
 ![使用許諾契約書次へ画面](images/S1_TeraTermLicenseNext.png)    
-1. 「インストール先の指定」画面が開かれ、次へ(N)を押下する。  
+1. 「インストール先の指定」画面が開かれ、次へ(N)を押下する。<br>
 ![インストール先指定画面](images/S1_TeraTermInstallLocate.png)  
-1. 「コンポーネントの選択」画面が開かれ、次へ(N)を押下する。  
+1. 「コンポーネントの選択」画面が開かれ、次へ(N)を押下する。<br>
 ![コンポーネントの選択画面](images/S1_TeraTermComponent.png)  
-1. 「言語の選択」画面が開かれ、日本語(J)を押下する。  
+1. 「言語の選択」画面が開かれ、日本語(J)を押下する。<br>
 ![言語の選択画面](images/S1_TeraTermLangugae.png)  
-1. 次へ(N)を押下する。 
+1. 次へ(N)を押下する。<br>
 ![言語の選択画面](images/S1_TeraTermLangugaeNext.png)   
-1. 「スタートメニューフォルダーの指定」画面が開かれ、次へ(N)を押下する。  
+1. 「スタートメニューフォルダーの指定」画面が開かれ、次へ(N)を押下する。<br>
 ![スタートメニューフォルダーの指定画面](images/S1_TeraTermStartMenu.png)  
-1. 「追加タスクの選択」画面が開かれ、次へ(N)を押下する。  
+1. 「追加タスクの選択」画面が開かれ、次へ(N)を押下する。<br>
 ![追加タスクの選択画面](images/S1_TeraTermAddTask.png)  
-1. 「インストールの準備完了」画面が開かれ、インストール(I)を押下する。  
+1. 「インストールの準備完了」画面が開かれ、インストール(I)を押下する。<br>
 ![インストール準備完了](images/S1_TeraTermSetupOK.png)  
-    >確認 : TeraTerm セットアップウィザードの完了が表示されればインストール成功。  
+    >確認 : TeraTerm セットアップウィザードの完了が表示されればインストール成功。<br>
     ![インストール完了画面](images/S1_TeraTermInstallOK.png)  
 
-#### 1.1.3 Windows OpenSSH のインストール
-
-Windows OpenSSH は、開発 PC から Raspberry Pi Zero W に SSH 接続したり、ファイルを転送したりするために使用する。
-
-Windows 11 環境では Windows OpenSSH がインストール済みのため、本節ではインストール作業を行わない。
-
-#### 1.1.4 WinSCP のインストール
+#### 1.1.3 WinSCP のインストール
 
 本節では、PC とマイコンを SCP 通信で接続し、ファイルの送受信や確認をするために使用する WinSCP のインストール手順を記載する。
 
@@ -334,9 +329,15 @@ Windows 11 環境では Windows OpenSSH がインストール済みのため、�
 
 ![セットアップ形式画面](images/z1_WinScpSetupStlye.png) 
 
-> 確認 : インターフェーススタイルはコマンダーを選択すること。
+6. 「ユーザの初期設定」画面が開かれ、コマンダーを選択する。
 
-6. 「インストール準備完了」画面が開かれ、インストール(I)を押下する。
+![コマンダー](images/z1_コマンダー.png)
+
+7. 次へ(N) を押下する。
+
+![コマンダーnext](images/z1_コマンダーnext.png)
+
+8. 「インストール準備完了」画面が開かれ、インストール(I)を押下する。
 
 ![インストール準備完了画面](images/z1_WinScpSetupOk.png) 
 
@@ -344,13 +345,11 @@ Windows 11 環境では Windows OpenSSH がインストール済みのため、�
 
 ![インストール完了画面](images/z1_WinScpInstallOk.png) 
 
-> 確認 : WinSCP で Raspberry Pi Zero W に接続する際は、SSH 接続に使用するホスト名、IP アドレス、ユーザー名、パスワードを使用すること。
-
-#### 1.1.5 Visual Studio Code のインストール
+#### 1.1.4 Visual Studio Code のインストール
 
 Visual Studio Code（以下、VS Code）は、プログラムの作成や編集を行うために使用する。
 
-1. 下記のリンクより、公式サイトにアクセスする。
+1. 下記のリンクより、 VS Code 公式ダウンロードページアクセスする。
 
 [Visual Studio Code ダウンロードページ](https://code.visualstudio.com/download)
 
@@ -358,42 +357,45 @@ Visual Studio Code（以下、VS Code）は、プログラムの作成や編集�
 
 ![インストーラをダウンロード](images/z1_VsCodeDownload.png) 
 
-3. ダウンロードしたインストーラー **VSCodeUserSetup-x64-1.148.0.exe** を実行する。
+3. ダウンロードした **VSCodeUserSetup-x64-1.148.0.exe** をダブルクリックする。
 
 ![インストーラを実行](images/z1_VsCodeDownLoadSelect.png) 
 
-4. 使用許諾契約書を確認し、同意する。
+4. 「使用許諾契約書の同意」画面が開かれ、同意する(A)を押下する。
 
 ![使用許諾契約書を確認](images/z1_VsCodeLicense.png) 
 
-5. インストール先を確認し、「次へ」をクリックする。
+5. 次へ(N)を押下する。
+
+![使用許諾契約書を確認next](images/z1_VsCodeLicenseNext.png) 
+
+5. 「インストール先の指定」画面が開かれ、次へ(N)を押下する。
 
 ![インストール先を選択](images/z1_VsCodeInstallLocate.png) 
 
-6. スタートメニューフォルダーの指定を確認し、「次へ」をクリックする。
+6. 「スタートメニューフォルダーの指定」画面が開かれ、次へ(N)をを押下する。
 
 ![スタートメニューフォルダーを選択](images/z1_VsCodeStartMenu.png) 
 
-7. 追加タスクの選択画面を確認し、「次へ」をクリックする。
+7. 「追加タスクの選択」画面が開かれ、次へ(N)をを押下する。
 
 ![追加タスクを選択](images/z1_VsCodeAddTask.png) 
 
-8. GitHub Copilot CLI を確認し、「次へ」をクリックする。
+8. 「GitHub Copilot CLI 」画面が開かれ、次へ(N)をを押下する。
+
 ![GitHubCopilot確認](images/z1_VsCodeGitHubCopilot.png)
 
-9. 「インストール」をクリックする。
+9. 「インストール準備完了」画面が開かれ、インストール(I) を押下する。
 
 ![インストール画面](images/z1_VsCodeSetupOK.png) 
-
-10. インストール完了後、「完了」をクリックする。
-
-![インストール完了画面](images/z1_VsCodeInstallOK.png) 
+    > 確認 : Visual Studio Code セットアップウィザードの完了が表示されればインストール成功。<br>
+    ![インストール完了画面](images/z1_VsCodeInstallOK.png) 
 
 
 
 
 
-#### 1.1.6 Raspberry Pi 側のインストール
+#### 1.1.5 Raspberry Pi 側のインストール
 
 Raspberry Pi 上で C 言語のプログラムをビルド・デバッグするため、下記のツールを使用する。
 
@@ -408,13 +410,13 @@ Raspberry Pi 上で C 言語のプログラムをビルド・デバッグする�
 
 2. Raspberry Pi Zero W に SSH 接続する。
 
-3. パッケージ情報を更新する。
+3. 次のコマンドを実行して、パッケージ情報を更新する。
 
 ```bash
 sudo apt update
 ```
 
-4. 開発ツールをインストールする。
+4. 次のコマンドを実行して、開発ツールをインストールする。
 
 ```bash
 sudo apt install -y build-essential
@@ -429,35 +431,34 @@ sudo apt install -y libgpiod-dev
 
 ### 1.2 ドライバのインストール
 
-本節では、CH340E USB シリアル変換モジュールが開発 PC 上で認識されているかどうか確認する。
+本節では、CH340E USB シリアル変換モジュールを使用するために必要なドライバのインストール手順を示す。
 
-1. CH340E USB シリアル変換モジュールを開発 PC に接続する。
+1. 下記のリンクより、WCH の公式ドライバダウンロードページにアクセスする。
 
-2. Windows のデバイスマネージャーを起動する。
+[WCH の公式ドライバダウンロードページ](https://www.wch.cn/downloads/CH341SER_EXE.html)
 
-3. 「ポート（COM と LPT）」に接続した機器が表示されるか確認する。
+2. CH340E 用のインストーラをダウンロードする。
 
-4. 機器が認識されない場合は、CH340E 用ドライバを入手する。
+![CH340E 用のインストーラをダウンロード](images/z1_CH340EDownload.png)
 
-5. ダウンロードしたドライバのインストーラーを実行する。
+3. ダウンロードした**CH341SER.EXE** をダブルクリックする。
 
-6. 画面の指示に従ってインストールする。
+![CH341SERダウンロード選択画面](images/z1_CH341SERDownLoadSelect.png)  
 
-7. 必要に応じて USB シリアル変換モジュールを接続し直す。
+4. 「DriverSetup(X64)」画面が開かれ、INSTALLを押下する。
 
-> 確認 : 「ポート（COM と LPT）」に USB-SERIAL CH340 などの機器が表示されれば成功。
+![z1_DriverSetupInstall.png](images/z1_CH340DriverSetupInstall.png)
 
-![デバイスマネージャーの確認](images/z1_check_USBport.png)
+    > 確認 : The driver is successfully Pre-installed in advance! と表示されればインストール成功。<br>
+    ![z1_CH340E_InstallOk.png](images/z1_CH340E_InstallOk.png)
 
-> 注意 : ドライバの名称や表示内容は、ドライバのバージョンによって異なる場合がある。
+
 
 ### 1.3 インストールできたことの確認
 
 本節では、インストールしたツールが使用できることを確認する。
 
 #### 1.3.1 Raspberry Pi Imager の確認
-
-Raspberry Pi Imager がインストールできたことの確認を行う。
 
 Raspberry Pi Imager を用いて、 Raspberry Pi Zero W でプログラムを実行するために、microSD カードへ Raspberry Pi OS を書き込みと初期設定を行う。
 
@@ -531,11 +532,10 @@ Raspberry Pi Imager を用いて、 Raspberry Pi Zero W でプログラムを実
 
 ![Raspberry Pi Imager(6)](images/z1_ImagerUsernameNext.png)
 
-15. 「Wi-Fi」画面が開かれ、SSIDとパスワードを入力する。
+15. 「Wi-Fi」画面が開かれ、SSIDとパスワードを入力する。<br>
+SSID とパスワードは講師から受け取る。
 
 ![Raspberry Pi Imager(7)](images/動確_1.1_RasPiOS(7).png)
-
-> 確認 : 研修用 Wi-Fi の SSID とパスワードを講師から受け取る。
 
 16. 次へを押下する。
 
@@ -595,6 +595,8 @@ Raspberry Pi Imager を用いて、 Raspberry Pi Zero W でプログラムを実
 
 > 確認 : ターミナル上部が［未接続］になっていなければ接続成功。
 
+   ![tera_term設定画面](images/z1_TeraTermLoginOk.png)
+
 #### 1.3.3 Windows OpenSSH の確認
 
 Windows OpenSSH がインストールされ、使用できることを確認する。
@@ -631,7 +633,7 @@ WinSCP を使用して、開発 PC と Raspberry Pi Zero W 間でファイル転
    | 項目 | 設定値 |
    | --- | --- |
    | 転送プロトコル | SFTP |
-   | ホスト名 | Raspberry Pi Zero W のホスト名または IP アドレス |
+   | ホスト名 | Raspberry Pi Imager で設定したホスト名 |
    | ポート番号 | 22 |
    | ユーザー名 | Raspberry Pi Imager で設定したユーザー名 |
    | パスワード | Raspberry Pi Imager で設定したパスワード |
@@ -679,8 +681,7 @@ Visual Studio Code を使用して、ソースファイルの作成・編集が�
 
 #### 1.3.6 Raspberry Pi 側の確認
 
-ビルドなどに使う。
-下記手順実施して、問題なくインストールされてること確認する。
+Raspberry Pi Zero W でプログラムのビルドやデバッグを行うために必要な開発ツール、および I2C が使用できる状態になっていることを確認する。
 
 1. Tera Term を起動する。
 
@@ -743,6 +744,21 @@ sudo i2cdetect -y 1
 > 確認 : 接続した I2C 機器のアドレスが表示されれば、検出できている。
 
 > 注意 : I2C 機器を接続していない場合は、アドレスが表示されない。表示がないことだけを理由に、設定失敗と判断しない。
+
+### 1.3.7 ドライバの確認
+
+CH340E USB シリアル変換モジュールが開発 PC 上で認識されることを確認する。
+
+1. CH340E USB シリアル変換モジュールを開発 PC に接続する。
+
+2. Windows のデバイスマネージャーを起動する。
+
+3. 「ポート（COM と LPT）」に接続した機器が表示されるか確認する。
+
+    > 確認 : 「ポート（COM と LPT）」に USB-SERIAL CH340 などの機器が    表示されれば成功。<br>
+    ![デバイスマネージャーの確認](images/z1_check_USBport.png)
+
+    > 注意 : ドライバの名称や表示内容は、ドライバのバージョンによって異    なる場合がある。
 
 ## 2. シリアルターミナルの使い方
 
