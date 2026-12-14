@@ -167,7 +167,7 @@ sudo shutdown -h now
 
 > 注意 : OS の終了処理中に電源を取り外すと、microSD カード内のデータが破損するおそれがある。必ず終了処理が完了してから電源を取り外す。
 
-**I2C の設定**
+**【I2C の設定】**
 
 I2C は、センサーなどの周辺機器と通信するためのインターフェースである。
 
@@ -488,7 +488,7 @@ sudo apt install -y libgpiod-dev
 
 #### 1.3.1 Raspberry Pi Imager の確認
 
-Raspberry Pi Imager を用いて、 Raspberry Pi Zero W でプログラムを実行するために、microSD カードへ Raspberry Pi OS を書き込みと初期設定を行う。
+Raspberry Pi Zero W でプログラムを実行するために、microSD カードへ Raspberry Pi OS を書き込みと初期設定を行う。
 
 1. Raspberry Pi Zero W の microSD カードを PC に挿入する。
 
