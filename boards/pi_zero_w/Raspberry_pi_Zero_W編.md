@@ -630,7 +630,7 @@ SSID とパスワードは講師から受け取る。
 
 7. SSH 認証画面で、Raspberry Pi Imager で設定したユーザー名とパスワードを入力する。
 
-![tera_termログイン画面](images/z1_TeraTermLogin.png)
+![tera_termログイン画面](images/z1_teraterm_ssh認証.png)
 
 > 確認 : ターミナル上部が［未接続］になっていなければ接続成功。<br>
    ![tera_term設定画面](images/z1_teratermラズパイ起動時.png)
