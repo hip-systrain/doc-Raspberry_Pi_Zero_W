@@ -618,22 +618,29 @@ SSID とパスワードは講師から受け取る。
 
 2. 「新しい接続」画面で「TCP/IP」を選択する。
 
+![z1_teraterm_新しい接続_TCPIPを選択](images/z1_teraterm_新しい接続_TCPIPを選択.png)
+
 3. ホストに Raspberry Pi Zero W のホスト名または IP アドレスを入力する。
+
+![z1_teraterm_新しい接続_ホスト名入力](images/z1_teraterm_新しい接続_ホスト名入力.png)
 
 4. サービスに「SSH」を選択する。
 
+![z1_teraterm_新しい接続_sshを選択](images/z1_teraterm_新しい接続_sshを選択.png)
+
 5. TCP ポートに「22」を入力する。
+
+![z1_teraterm_新しい接続_tcpポートを設定](images/z1_teraterm_新しい接続_tcpポートを設定.png)
 
 6. 「OK」をクリックする。
 
-![tera_term設定画面](images/z1_TeraTermSetting.png)
+![z1_teraterm_新しい接続_okクリック](images/z1_teraterm_新しい接続_okクリック.png)
 
 7. SSH 認証画面で、Raspberry Pi Imager で設定したユーザー名とパスワードを入力する。
 
-![tera_termログイン画面](images/z1_teraterm_ssh認証.png)
-
-> 確認 : ターミナル上部が［未接続］になっていなければ接続成功。<br>
-   ![tera_term設定画面](images/z1_teratermラズパイ起動時.png)
+![z1_teraterm_ssh認証](images/z1_teraterm_ssh認証.png)
+    > 確認 : SSH 認証後、ターミナル上部が［未接続］になっていなければ接続成功。<br>
+    ![z1_teratermラズパイ起動時](images/z1_teratermラズパイ起動時.png)
 
 #### 1.3.3 Windows OpenSSH の確認
 
