@@ -763,7 +763,7 @@ Raspberry Pi Zero W と開発 PC を CH340E でつなぎ、Tera Term でシリ�
 
 #### 2.1.1 使用するツールと機材
 
-使用する機材は [0.2 必要な機材](#02-必要な機材)を参照する。Tera Term の準備は [1.1.2 TeraTerm のインストール](#112-teraterm-のインストール)、CH340E の認識確認は [1.2 ドライバのインストール](#12-ドライバのインストール)を参照する。
+使用する機材は [0.2 必要な機材](#02-必要な機材)を参照する。Tera Term の準備は [1.1.2 TeraTerm のインストール](#112-teraterm-のインストール)、CH340E の認識確認は [1.3.7 ドライバの確認](#137-ドライバの確認)を参照する。
 
 | ツール・機材 | 用途 |
 | --- | --- |
@@ -774,9 +774,7 @@ Raspberry Pi Zero W と開発 PC を CH340E でつなぎ、Tera Term でシリ�
 
 メス－メスのジャンパワイヤを 2 本使用する。IoT 学習 HAT を取り付けた状態で作業する場合は、HAT 側の 40 ピン端子に配線する。
 
-1. Raspberry Pi Zero W が起動している場合は、[第1章「開発環境構築」](#1-開発環境構築)の「Raspberry Pi Zero W の電源操作」に従ってシャットダウンする。
-
-   ![Raspberry Pi Zero W の電源が切れていることを確認する](images/z1_2_1_2_01.png)
+1. Raspberry Pi Zero W が起動している場合は、[第1章「開発環境構築」](#1-開発環境構築)の【電源の切り方】に従ってシャットダウンする。
 
 2. Raspberry Pi Zero W の電源ケーブルと、CH340E を開発 PC につなぐ USB ケーブルが外れていることを確認する。
 
@@ -789,7 +787,7 @@ Raspberry Pi Zero W と開発 PC を CH340E でつなぎ、Tera Term でシリ�
    | GPIO14 TXD（8番ピン） | RXD |
    | GND（6番ピン） | GND |
 
-   > 注意: この配線では、Raspberry Pi Zero W から開発 PC へ文字を送信する。CH340E の TXD と VCC は接続しない。研修で使用する CH340E の TXD は 5 V のため、Raspberry Pi Zero W の GPIO15 RXD（10番ピン）に接続すると破損するおそれがある。
+   > 注意: 本研修では、Raspberry Pi Zero W の GPIO は 3.3 V の信号で動作する。研修で使用する CH340E の TXD は 5 V の信号を出力するため、Raspberry Pi Zero W の GPIO15（RXD、10番ピン）に接続すると、Raspberry Pi Zero W が破損するおそれがある。CH340E の TXD は接続しない。
 
    ![IoT 学習 HAT と CH340E を配線する](images/z1_2_1_2_03.png)
 
@@ -815,7 +813,7 @@ Raspberry Pi Zero W と開発 PC を CH340E でつなぎ、Tera Term でシリ�
 
    ![［シリアル］を選択する](images/z1_2_1_3_03.png)
 
-4. ［ポート］で、CH340E に割り当てられた COM ポートを選択する。ポート番号が分からない場合は、[1.2 ドライバのインストール](#12-ドライバのインストール)に従い、デバイスマネージャーで確認する。
+4. ［ポート］で、CH340E に割り当てられた COM ポートを選択する。ポート番号が分からない場合は、[1.3.7 ドライバの確認](#137-ドライバの確認)に従い、デバイスマネージャーで確認する。
 
    ![CH340E の COM ポートを選択する](images/z1_2_1_3_04.png)
 
