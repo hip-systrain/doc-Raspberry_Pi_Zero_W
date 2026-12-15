@@ -259,7 +259,7 @@ Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をイン
 
 [Raspberry Pi 公式ソフトウェアページ](https://www.raspberrypi.com/software/)
 
-2. `Download for Windows` を押下して Windows 用の Raspberry Pi Imager をダウンロードする。
+2. `Download for Windows` をクリックして Windows 用の Raspberry Pi Imager をダウンロードする。
 
 ![Raspberry Pi Imager ダウンロード画面](images/z1_RaspberryPiImagerDownload.png)
 
@@ -271,11 +271,11 @@ Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をイン
 
 ![z1_RaspberryPiImagerLanguageEnglish](images/z1_RaspberryPiImagerLanguageEnglish.png)
 
-5. OK を押下する。
+5. OK をクリックする。
 
 ![z1_RaspberryPiImagerLanguageEnglish](images/z1_RaspberryPiImagerLanguageEnglishOk.png)
 
-6. 「Welcome to the Raspberry Pi Lmager Setup Wizard」画面が開かれ、 Next を押下する。
+6. 「Welcome to the Raspberry Pi Lmager Setup Wizard」画面が開かれ、 Next をクリックする。
 
 ![z1_WelcomeToTheRaspberryPiLmagerSetupWizard](images/z1_WelcomeToTheRaspberryPiLmagerSetupWizard.png)
 
@@ -283,19 +283,19 @@ Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をイン
 
 ![z1_WelcomeToTheRaspberryPiLmagerSetupWizard](images/z1_LicenseAgreement.png)
 
-8. Next を押下する。
+8. Next をクリックする。
 
 ![z1_WelcomeToTheRaspberryPiLmagerSetupWizard](images/z1_LicenseAgreementNext.png)
 
-9. 「Select Destination Location」画面が開かれ、 Next を押下する。
+9. 「Select Destination Location」画面が開かれ、 Next をクリックする。
 
 ![z1_Select_Destination_Location](images/z1_Select_Destination_Location.png)
 
-10. 「Select Additional Tasks」画面が開かれ、 Next を押下する。
+10. 「Select Additional Tasks」画面が開かれ、 Next をクリックする。
 
 ![z1_Select_Destination_Location](images/z1_Select_Additional_Tasks.png)
 
-11. 「このデバイス ソフトウェアをインストールしますか?」画面が開かれ、インストール(I) を押下する。
+11. 「このデバイス ソフトウェアをインストールしますか?」画面が開かれ、インストール(I) をクリックする。
 
 ![z1_ImagerSoftInstall](images/z1_ImagerSoftInstall.png)
 
@@ -311,29 +311,29 @@ Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をイン
 ![TeraTermダウンロード画面](images/S1_TeraTermDownLoad.png)
 1. ダウンロードした **teraterm-5.7.1-x64.exe** をダブルクリックする。<br>
 ![TeraTermダウンロード選択画面](images/S1_TeraTermDownLoadSelect.png)  
-1. 「インストールモードの選択」画面が開かれ、**現在のユーザー用にインストール(M)(推奨)** を押下する。<br>
+1. 「インストールモードの選択」画面が開かれ、**現在のユーザー用にインストール(M)(推奨)** をクリックする。<br>
 ![インストールモードの選択画面](images/S1_TeraTermInstallMode.png)  
 1. 「セットアップに使用する言語の選択」画面が開かれ、インストール中に使用する言語として、**日本語**を選択する。<br>
 ![セットアップ言語選択画面](images/S1_SetupLanguageSelect.png) 
-1. OK を押下する。<br>
+1. OK をクリックする。<br>
  ![セットアップ言語選択画面Ok](images/S1_SetupLanguageSelectOk.png) 
-1. 「使用許諾契約書の同意」画面が開かれ、同意する(A)を押下する。<br>
+1. 「使用許諾契約書の同意」画面が開かれ、同意する(A)をクリックする。<br>
 ![使用許諾契約書画面](images/S1_TeraTermLicense.png)  
-1. 次へ(N)を押下する。<br>
+1. 次へ(N)をクリックする。<br>
 ![使用許諾契約書次へ画面](images/S1_TeraTermLicenseNext.png)    
-1. 「インストール先の指定」画面が開かれ、次へ(N)を押下する。<br>
+1. 「インストール先の指定」画面が開かれ、次へ(N)をクリックする。<br>
 ![インストール先指定画面](images/S1_TeraTermInstallLocate.png)  
-1. 「コンポーネントの選択」画面が開かれ、次へ(N)を押下する。<br>
+1. 「コンポーネントの選択」画面が開かれ、次へ(N)をクリックする。<br>
 ![コンポーネントの選択画面](images/S1_TeraTermComponent.png)  
-1. 「言語の選択」画面が開かれ、日本語(J)を押下する。<br>
+1. 「言語の選択」画面が開かれ、日本語(J)をクリックする。<br>
 ![言語の選択画面](images/S1_TeraTermLangugae.png)  
-1. 次へ(N)を押下する。<br>
+1. 次へ(N)をクリックする。<br>
 ![言語の選択画面](images/S1_TeraTermLangugaeNext.png)   
-1. 「スタートメニューフォルダーの指定」画面が開かれ、次へ(N)を押下する。<br>
+1. 「スタートメニューフォルダーの指定」画面が開かれ、次へ(N)をクリックする。<br>
 ![スタートメニューフォルダーの指定画面](images/S1_TeraTermStartMenu.png)  
-1. 「追加タスクの選択」画面が開かれ、次へ(N)を押下する。<br>
+1. 「追加タスクの選択」画面が開かれ、次へ(N)をクリックする。<br>
 ![追加タスクの選択画面](images/S1_TeraTermAddTask.png)  
-1. 「インストールの準備完了」画面が開かれ、インストール(I)を押下する。<br>
+1. 「インストールの準備完了」画面が開かれ、インストール(I)をクリックする。<br>
 ![インストール準備完了](images/S1_TeraTermSetupOK.png)  
     >確認 : TeraTerm セットアップウィザードの完了が表示されればインストール成功。<br>
     ![インストール完了画面](images/S1_TeraTermInstallOK.png)  
@@ -352,7 +352,7 @@ Windows 11 環境では Windows OpenSSH がインストール済みのため、�
 
 [WinSCP 公式](https://winscp.net/download/WinSCP-6.5.5-Setup.exe/download)
 
-2. DOWNLOAD を押下して、**WinSCP-6.5.5-Setup.exe** をダウンロードする。
+2. DOWNLOAD をクリックして、**WinSCP-6.5.5-Setup.exe** をダウンロードする。
 
 ![WinSCPダウンロード画面](images/z1_WinScpDownload.png) 
 
@@ -360,11 +360,11 @@ Windows 11 環境では Windows OpenSSH がインストール済みのため、�
 
 ![WinSCPダウンロード選択画面](images/z1_WinScpDownLoadSelect.png) 
 
-4. 「使用許諾契約書の同意」画面が開かれ、許諾(A)を押下する。
+4. 「使用許諾契約書の同意」画面が開かれ、許諾(A)をクリックする。
 
 ![使用許諾契約書画面](images/z1_WinScpLicense.png) 
 
-5. 「セットアップ形式」画面が開かれ、次へ(N)を押下する。
+5. 「セットアップ形式」画面が開かれ、次へ(N)をクリックする。
 
 ![セットアップ形式画面](images/z1_WinScpSetupStlye.png) 
 
@@ -372,11 +372,11 @@ Windows 11 環境では Windows OpenSSH がインストール済みのため、�
 
 ![コマンダー](images/z1_コマンダー.png)
 
-7. 次へ(N) を押下する。
+7. 次へ(N) をクリックする。
 
 ![コマンダーnext](images/z1_コマンダーnext.png)
 
-8. 「インストール準備完了」画面が開かれ、インストール(I)を押下する。
+8. 「インストール準備完了」画面が開かれ、インストール(I)をクリックする。
 
 ![インストール準備完了画面](images/z1_WinScpSetupOk.png) 
 
@@ -399,31 +399,31 @@ Visual Studio Code（以下、VS Code）は、プログラムの作成や編集�
 
 ![インストーラを実行](images/z1_VsCodeDownLoadSelect.png) 
 
-4. 「使用許諾契約書の同意」画面が開かれ、同意する(A)を押下する。
+4. 「使用許諾契約書の同意」画面が開かれ、同意する(A)をクリックする。
 
 ![使用許諾契約書を確認](images/z1_VsCodeLicense.png) 
 
-5. 次へ(N)を押下する。
+5. 次へ(N)をクリックする。
 
 ![使用許諾契約書を確認next](images/z1_VsCodeLicenseNext.png) 
 
-6. 「インストール先の指定」画面が開かれ、次へ(N)を押下する。
+6. 「インストール先の指定」画面が開かれ、次へ(N)をクリックする。
 
 ![インストール先を選択](images/z1_VsCodeInstallLocate.png) 
 
-7. 「スタートメニューフォルダーの指定」画面が開かれ、次へ(N)を押下する。
+7. 「スタートメニューフォルダーの指定」画面が開かれ、次へ(N)をクリックする。
 
 ![スタートメニューフォルダーを選択](images/z1_VsCodeStartMenu.png) 
 
-8. 「追加タスクの選択」画面が開かれ、次へ(N)を押下する。
+8. 「追加タスクの選択」画面が開かれ、次へ(N)をクリックする。
 
 ![追加タスクを選択](images/z1_VsCodeAddTask.png) 
 
-9. 「GitHub Copilot CLI 」画面が開かれ、次へ(N)を押下する。
+9. 「GitHub Copilot CLI 」画面が開かれ、次へ(N)をクリックする。
 
 ![GitHubCopilot確認](images/z1_VsCodeGitHubCopilot.png)
 
-10. 「インストール準備完了」画面が開かれ、インストール(I) を押下する。
+10. 「インストール準備完了」画面が開かれ、インストール(I) をクリックする。
 
 ![インストール画面](images/z1_VsCodeSetupOK.png)
 
@@ -478,7 +478,7 @@ sudo apt install -y libgpiod-dev
 
 ![CH341SERダウンロード選択画面](images/z1_CH341SERDownLoadSelect.png)  
 
-4. 「DriverSetup(X64)」画面が開かれ、INSTALLを押下する。
+4. 「DriverSetup(X64)」画面が開かれ、INSTALLをクリックする。
 
 ![z1_DriverSetupInstall.png](images/z1_CH340DriverSetupInstall.png)
 
@@ -505,7 +505,7 @@ Raspberry Pi Zero W でプログラムを実行するために、microSD カー�
 
 ![Raspberry Pi Imager(1)](images/z1_ImagerDeviceSelect.png)
 
-4. 次へを押下する。
+4. 次へをクリックする。
 
 ![Raspberry Pi Imager(1)](images/z1_ImagerDeviceSelectNext.png)
 
@@ -513,7 +513,7 @@ Raspberry Pi Zero W でプログラムを実行するために、microSD カー�
 
 ![Raspberry Pi Imager(2)](images/z1_ImagerOsSelect.png)
 
-6. 次へを押下する。
+6. 次へをクリックする。
 
 ![Raspberry Pi Imager(2)](images/z1_ImagerOsSelectNext.png)
 
@@ -525,7 +525,7 @@ Raspberry Pi Zero W でプログラムを実行するために、microSD カー�
 
 ![Raspberry Pi Imager(3)](images/z1_ImagerCheckExcludeSystemDrives.png)
 
-8. 次へを押下する。
+8. 次へをクリックする。
 
 ![Raspberry Pi Imager(3)](images/z1_ImagerStorageNext.png)
 
@@ -535,7 +535,7 @@ Raspberry Pi Zero W でプログラムを実行するために、microSD カー�
 
 > 注意 : ホスト名は SSH 接続するときに使用するため、控えておく。
 
-10. 次へを押下する。
+10. 次へをクリックする。
 
 ![Raspberry Pi Imager(4)](images/z1_ImagerHostnameNext.png)
 
@@ -549,7 +549,7 @@ Raspberry Pi Zero W でプログラムを実行するために、microSD カー�
 
 ![Raspberry Pi Imager(5)](images/動確_1.1_RasPiOS(5).png)
 
-12. 次へを押下する。
+12. 次へをクリックする。
 
 ![Raspberry Pi Imager(5)](images/z1_ImagerLocationNext.png)
 
@@ -561,7 +561,7 @@ Raspberry Pi Zero W でプログラムを実行するために、microSD カー�
 
 > 注意 : ユーザー名・パスワードは SSH 接続するときに使用するため、控えておく。
 
-14. 次へを押下する。
+14. 次へをクリックする。
 
 ![Raspberry Pi Imager(6)](images/z1_ImagerUsernameNext.png)
 
@@ -570,7 +570,7 @@ SSID とパスワードは講師から受け取る。
 
 ![Raspberry Pi Imager(7)](images/動確_1.1_RasPiOS(7).png)
 
-16. 次へを押下する。
+16. 次へをクリックする。
 
 ![Raspberry Pi Imager(7)](images/z1_ImagerWi-FiNext.png)
 
@@ -578,7 +578,7 @@ SSID とパスワードは講師から受け取る。
 
 ![Raspberry Pi Imager(8)](images/動確_1.1_RasPiOS(08).png)
 
-18. 次へを押下する。
+18. 次へをクリックする。
 
 ![Raspberry Pi Imager(8)](images/z1_ImagerSshNext.png)
 
@@ -586,15 +586,15 @@ SSID とパスワードは講師から受け取る。
 
 ![Raspberry Pi Imager(09)](images/動確_1.1_RasPiOS(09).png)
 
-20. 次へを押下する。
+20. 次へをクリックする。
 
 ![Raspberry Pi Imager(09)](images/z1_ImagerConnectNext.png)
 
-21. WRITE を押下する。
+21. WRITE をクリックする。
 
 ![Raspberry Pi Imager(10)](images/z1_ImagerWrite.png)
 
-22. I UNDERSTAND, ERASE AND WRITE を押下する。
+22. I UNDERSTAND, ERASE AND WRITE をクリックする。
 
 ![Raspberry Pi Imager(11)](images/z1_ImagerUnderstandAndWrite.png)
 
@@ -618,7 +618,7 @@ SSID とパスワードは講師から受け取る。
 
 5. TCP ポートに「22」を入力する。
 
-6. 「OK」を押下する。
+6. 「OK」をクリックする。
 
 ![tera_term設定画面](images/z1_TeraTermSetting.png)
 
@@ -663,7 +663,7 @@ WinSCP を使用して、開発 PC と Raspberry Pi Zero W 間でファイル転
 
 ![z1_WinSCP_ログイン画面1](images/z1_WinSCP_login1.png)
 
-3. 「ログイン」を押下する。
+3. 「ログイン」をクリックする。
 
 ![z1_WinSCP_ログイン画面2](images/z1_WinSCP_login2.png)
 
