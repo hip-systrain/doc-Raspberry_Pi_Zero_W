@@ -148,12 +148,12 @@ Raspberry Pi Zero W を使用するために、電源の入れ方を記載する
 
 3. Raspberry Pi Zero W 本体の緑色 LED が点灯することを確認する。
 
-> 確認 : Raspberry Pi Zero W 本体の緑色 LED が点灯していれば成功。<br>
-![電源On](images/z1_RasPiPwrOn(1).png)
+    > 確認 : Raspberry Pi Zero W 本体の緑色 LED が点灯していれば成功。<br>
+    ![電源On](images/z1_RasPiPwrOn(1).png)
 
 **【電源の切り方】**
 
-Raspberry Pi Zero W の電源を切る際は、OS を正常に終了してから電源を取り外す。
+Raspberry Pi Zero W を使用するために、電源の切り方を記載する。
 
 **実施手順**
 
@@ -167,12 +167,12 @@ sudo shutdown -h now
 
 3. Raspberry Pi Zero W 本体の緑色 LED が消灯することを確認する。
 
-> 確認 : Raspberry Pi Zero W 本体の緑色 LED が消灯していれば成功。<br>
-![電源On](images/z1_RasPiPwrOff(1).png)
+    > 確認 : Raspberry Pi Zero W 本体の緑色 LED が消灯していれば成功。<br>
+    ![電源On](images/z1_RasPiPwrOff(1).png)
 
 4. Raspberry Pi Zero W 本体の緑色 LED が消灯したことを確認してから、USB ケーブルを取り外す。
 
-> 注意 : OS の終了処理中に電源を取り外すと、microSD カード内のデータが破損するおそれがある。必ず終了処理が完了してから電源を取り外す。
+    > 注意 : LED が点灯中に USB ケーブルを取り外すと、microSD カード内のデータが破損するおそれがある。必ず LED が消灯してから USB ケーブルを取り外す。
 
 **【I2C の設定】**
 
@@ -187,7 +187,7 @@ Raspberry Pi Zero W で I2C 通信を行うために、I2C を有効化する。
 - [1.3.1 Raspberry Pi Imager の確認](#131-Raspberry-Pi-Imager-の確認)が完了していること。
 - [1.3.2 TeraTerm の確認](#132-TeraTerm-の確認)が完了していること。
 
-**実施手順**
+**I2C の有効化**
 
 1. Tera Term を起動する。
 
