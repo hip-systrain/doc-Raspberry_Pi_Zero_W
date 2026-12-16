@@ -1131,16 +1131,16 @@ flowchart TD
 ![](../pi_zero_w/images/z2_winscp_session.png)<br>
 
 
-4. [ホスト名]に、[1. 開発環境構築 - Raspberry Pi OS の書き込み・初期設定](#raspberry-pi-os-の書き込み初期設定)で設定した `hostname` を入力する。<br>
+4. [ホスト名]に、[1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認)で設定した `hostname` を入力する。<br>
 ![](../pi_zero_w/images/z2_winscp_hostname.png)<br>
 
 5. [ポート番号]に、標準のSSHポートである `22` を設定する。<br>
 ![](../pi_zero_w/images/z2_winscp_port.png)<br>
 
-6. [ユーザー名]に、[1. 開発環境構築 - Raspberry Pi OS の書き込み・初期設定](#raspberry-pi-os-の書き込み初期設定) で設定した `username` を入力する。<br>※例として、 `pi` で設定する。<br>
+6. [ユーザー名]に、[1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認)で設定した `username` を入力する。<br>※例として、 `pi` で設定する。<br>
 ![WinSCPのユーザー名](../pi_zero_w/images/z2_winscp_username.png)<br>
 
-8. [パスワード]に、[1. 開発環境構築 - Raspberry Pi OS の書き込み・初期設定](#raspberry-pi-os-の書き込み初期設定) で設定したログインユーザーのパスワードを入力する。<br>
+8. [パスワード]に、[1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認)で設定したログインユーザーのパスワードを入力する。<br>
 ![WinSCPのログイン時パスワード](../pi_zero_w/images/z2_winscp_login_passward.png)
 
 7. [ログイン]をクリックする。<br>
