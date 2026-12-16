@@ -3130,7 +3130,7 @@ pthread では、mutex を使用して排他制御を行う。
 python --version
 ```
 
-> 確認: 上記実行結果のように Python <バージョン> と表示されていれば成功。
+> 確認: 上記実行結果のように Python <バージョン> と表示されていれば成功。<br>
 > ![pythonバージョン確認](images/python_version.png)
 
 ##### 外部ライブラリのインストール
