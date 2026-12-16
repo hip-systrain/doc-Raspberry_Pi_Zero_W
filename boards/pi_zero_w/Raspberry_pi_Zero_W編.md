@@ -14,7 +14,7 @@
 |                 | Visual Studio Code v1.148.0 |
 | SDK・ライブラリ | libgpiod 2.2.1              |
 | 開発 PCのOS     | Windows 11 26H2             |
-| 最終検証日      | 2026/12/7                   |
+| 最終検証日      | 2026/12/14                   |
 
 ## 改版履歴
 
@@ -47,15 +47,20 @@
 | 0.25 | (2026/12/10) | 谷口 亮太郎 | 6章/9章の記載修正 |
 | 0.26 | (2026/12/10) | 熊谷 琉希 | 第7章の記載修正 |
 | 0.27 | (2026/12/11) | 谷口 亮太郎 | 第0章の記載修正 |
+| 0.28 | (2026/12/14) | 谷口 亮太郎 | 第1章の記載修正 |
+| 0.29 | (2026/12/14) | 熊谷 琉希 | 第2章の記載修正 |
+| 0.30 | (2026/12/14) | 谷口 亮太郎 | 第0章の記載修正 |
+| 0.31 | (2026/12/15) | 谷口 亮太郎 | 文言などの記載統一 |
+| 0.32 | (2026/12/15) | 谷口 亮太郎 | 第1章の記載修正 |
 ---
 
 ## 0. 概要
 
-本手順書では、Raspberry Pi Zero W を用いた組み込み開発の手順について記載する。
+この手順書では、Raspberry Pi Zero W を用いた組み込み開発の手順について記載する。
 
 ### 0.1 この手順書でできること
 
-本手順書は、Raspberry Pi Zero W を用いた開発を行う研修生向けに作成したものであり、次の内容を習得することを目的としている。
+この手順書は、Raspberry Pi Zero W を用いた開発を行う研修生向けに作成したものであり、次の内容を習得することを目的としている。
 
 - Raspberry Pi Zero W の接続方法とプロジェクトの作成
 - Raspberry Pi Zero W を用いたプログラムの作成・動作確認
@@ -66,180 +71,77 @@
 
 | 品名                             | 数量     | 備考                                          |
 | -------------------------------- | -------- | --------------------------------------------- |
-| Raspberry Pi Zero W <br> <img src="images/z1_RaspberryPiZeroW.jpg" alt="Raspberry Pi Zero W画像" width="150">              | 1台      | 開発対象のボード                              |
-| IoT 学習 HAT キット <br> <img src="images/z1_IoT_HAT.jpg" alt="Raspberry Pi Zero W画像" width="150">                | 1個      | LED・スイッチなどの制御に使用                 |
-| microSD カード（16 GB 以上）<br> <img src="images/z1_microSD.webp" alt="Raspberry Pi Zero W画像" width="150">        | 1枚      | OS とプログラムの保存に使用                    |
-| USBケーブル（micro-B） <br> <img src="images/micro-B.jpg" alt="Raspberry Pi Zero W画像" width="150">    | 1式      | Raspberry Pi Zero W への給電に使用             |
-| CH340E USB シリアル変換モジュール <br> <img src="images/z1_CH340E.jpg" alt="Raspberry Pi Zero W画像" width="150">| 1個 | PCとRaspberry Pi Zero W 間のシリアル通信に使用 |
-| ジャンパワイヤ（メス-メス）<br> <img src="images/z1_JumperWire.jpg" alt="Raspberry Pi Zero W画像" width="150">      | 2本      | Raspberry Pi Zero W と CH340E の接続に使用       |
-| USB ケーブル（Type-C）<br> <img src="images/z1_TypeC.jpg" alt="Raspberry Pi Zero W画像" width="150">            | 1本      | CH340E と PC の接続に使用                        |
+| Raspberry Pi Zero W <br> <img src="images/z1_RaspberryPiZeroW.jpg" alt="Raspberry Pi Zero W画像" width="150">              | 1台      | 開発対象のボード。                              |
+| IoT 学習 HAT キット <br> <img src="images/z1_IoT_HAT.jpg" alt="Raspberry Pi Zero W画像" width="150">                | 1個      | LED、スイッチ、ブザー、LCD の制御に使用する。                 |
+| microSD カード（16 GB 以上）<br> <img src="images/z1_microSD.webp" alt="Raspberry Pi Zero W画像" width="150">        | 1枚      | OS とプログラムの保存に使用する。                    |
+| USB ケーブル（micro-B） <br> <img src="images/micro-B.jpg" alt="Raspberry Pi Zero W画像" width="150">    | 1式      | Raspberry Pi Zero W への給電に使用する。             |
+| CH340E USB シリアル変換モジュール <br> <img src="images/z1_CH340E.jpg" alt="Raspberry Pi Zero W画像" width="150">| 1個 | 開発 PC とRaspberry Pi Zero W 間のシリアル通信に使用する。 |
+| ジャンパワイヤ（メス-メス）<br> <img src="images/z1_JumperWire.jpg" alt="Raspberry Pi Zero W画像" width="150">      | 2本      | Raspberry Pi Zero W と CH340E の接続に使用する。       |
+| USB ケーブル（Type-C）<br> <img src="images/z1_TypeC.jpg" alt="Raspberry Pi Zero W画像" width="150">            | 1本      | CH340E と PC の接続に使用する。                        |
+
+> 確認 : IoT 学習 HAT キットは Raspberry Pi Zero W にかぶせて使用する。<br>次のようにつながっていれば成功。<br>
+   ![z1_IoT-HAT+Pi](images/z1_IoT-HAT+Pi.jpg)
 
 ### 0.3 前提知識・事前準備
 
-本手順書を進めるにあたり、次の知識と準備をが必要となる。
+この手順書を進めるにあたり、次の知識と準備が必要となる。<br>また各種用語の説明についても記載する。
 
 #### 0.3.1 前提知識
 
 | 項目              | 説明                                                                 |
 | ----------------- | -------------------------------------------------------------------- |
-| Windows の基本操作 | アプリケーションの起動、ファイル操作、デバイスマネージャーの確認など |
-| コマンド操作      | Raspberry Pi OSのターミナル(コマンドを入力して操作する画面)上でディレクトリの移動やファイル操作、プログラムのビルド・実行といった基本操作                        |
-| C 言語の基礎       | 変数、条件分岐、繰り返し、関数などの基本的な文法                     |
-| Python の基礎      | 変数、条件分岐、繰り返し、関数などの基本的な文法                     |
+| Windows の基本操作 | アプリケーションの起動、ファイル操作、デバイスマネージャーの確認など。 |
+| コマンド操作      | Raspberry Pi OS のターミナル(コマンドを入力して操作する画面)上でディレクトリの移動やファイル操作、プログラムのビルド・実行といった基本操作。                        |
+| C 言語の基礎       | 変数、条件分岐、繰り返し、関数などの基本的な文法。                     |
+| Python の基礎      | 変数、条件分岐、繰り返し、関数などの基本的な文法。                     |
 
 #### 0.3.2 事前準備
 
 - 開発用 PC を用意する。
-- [0.2 必要な機材](https://github.com/hip-systrain/doc-Raspberry_Pi_Zero_W/blob/develop/01_output/boards/pi_zero_w/Raspberry_pi_Zero_W%E7%B7%A8.md#02-%E5%BF%85%E8%A6%81%E3%81%AA%E6%A9%9F%E6%9D%90) に記載された機材がすべて揃っていることを確認する。
-- Raspberry Pi Zero Wに接続するWiFiが 2.4GHz に対応していることを確認する。
+- [0.2 必要な機材](#02-必要な機材) に記載された機材がすべて揃っていることを確認する。
+- Raspberry Pi Zero W に接続する Wi-Fi が 2.4 GHz に対応していることを確認する。
 
 #### 0.3.3 用語の説明
 
 | 用語            | 説明                                                                               |
 | --------------- | ---------------------------------------------------------------------------------- |
-| Raspberry Pi OS | Raspberry Pi で動作する Linux ベースの OS                                              |
-| microSD カード   | OS やプログラムなどのデータを保存する記憶媒体                                       |
-| SSH             | ネットワークを経由して、別のコンピュータに接続し、コマンド操作を行うための通信方式 |
-| GPIO            | LED やスイッチなどの外部機器と信号の入出力を行うための端子                          |
-| UART            | 送信線と受信線を使用して、データを1ビットずつ順番に送受信するシリアル通信方式      |
+| Raspberry Pi OS | Raspberry Pi で動作する Linux ベースの OS。                                              |
+| microSD カード   | OS やプログラムなどのデータを保存する記憶媒体。                                       |
+| SSH             | ネットワークを経由して、別のコンピュータに接続し、コマンド操作を行うための通信方式。 |
+| GPIO            | LED やスイッチなどの外部機器と信号の入出力を行うための端子。                          |
+| UART            | 送信線と受信線を使用して、データを1ビットずつ順番に送受信するシリアル通信方式。      |
 
 ## 1. 開発環境構築
 
-本章では、Raspberry Pi Zero W でプログラム開発を行うために必要な環境を構築する。
+この章では、Raspberry Pi Zero W でプログラム開発を行うために必要な環境を構築する。
 
-OS の書き込みや初期設定、開発に使用するツール・ドライバの準備、I2C などの各種設定を行う。
+環境構築のために次の実施手順を記載する。
+- 電源の入れ方
+- 電源の切り方
+- I2C の設定
 
-**Raspberry Pi OS の書き込み・初期設定**
+この手順書で使用するツールのインストール手順と確認を行う章を次に記載する。
 
-Raspberry Pi Zero W でプログラムを実行するために、microSD カードへ Raspberry Pi OS を書き込み、初期設定を行う。
+| ツール                                 | インストール手順                                                                    | 確認                                                                |
+| -------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Raspberry Pi Imager                    | [1.1.1 Raspberry Pi Imager のインストール](#111-raspberry-pi-imager-のインストール) | [1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認) |
+| TeraTerm                               | [1.1.2 TeraTerm のインストール](#112-teraterm-のインストール)                       | [1.3.2 TeraTerm の確認](#132-teraterm-の確認)                       |
+| Windows OpenSSH                        | [1.1.3 Windows OpenSSH のインストール](#113-Windows-OpenSSH-のインストール)         | [1.3.3 Windows OpenSSH の確認](#133-Windows-OpenSSH-の確認)         |
+| WinSCP                                 | [1.1.4 WinSCP のインストール](#114-winscp-のインストール)                           | [1.3.4 WinSCP の確認](#134-winscp-の確認)                           |
+| Visual Studio Code                     | [1.1.5 Visual Studio Code のインストール](#115-visual-studio-code-のインストール)   | [1.3.5 Visual Studio Code の確認](#135-visual-studio-code-の確認)   |
+| GCC<br>GNU Make<br>GDB<br>libgpiod<br> | [1.1.6 Raspberry Pi 側のインストール](#116-raspberry-pi-側のインストール)           | [1.3.6 Raspberry Pi 側の確認](#136-raspberry-pi-側の確認)           |
 
-**事前準備**
+ドライバのインストール手順と確認を行う章を次に記載する。
 
-- [1.1.1 Raspberry Pi Imager のインストール](#111-Raspberry-Pi-Imager-のインストール)が完了していること。
+| ドライバ                          | インストール手順                                         | 確認                                        |
+| --------------------------------- | -------------------------------------------------------- | ------------------------------------------- |
+| CH340E USB シリアル変換モジュール | [1.2 ドライバのインストール](#12-ドライバのインストール) | [1.3.7 ドライバの確認](#137-ドライバの確認) |
 
-**実施手順**
+**【電源の入れ方】**
 
-1. Raspberry Pi Zero W の microSD カードを PC に挿入する。
-
-2. Raspberry Pi Imager を起動する。
-
-3. 「Device」 画面が開かれ、Raspberry Pi Zero を選択する。
-
-![Raspberry Pi Imager(1)](images/z1_ImagerDeviceSelect.png)
-
-4. 次へを押下する。
-
-![Raspberry Pi Imager(1)](images/z1_ImagerDeviceSelectNext.png)
-
-5. 「OS」画面が開かれ、Raspberry Pi OS (32-bit) を選択する。
-
-![Raspberry Pi Imager(2)](images/z1_ImagerOsSelect.png)
-
-6. 次へを押下する。
-
-![Raspberry Pi Imager(2)](images/z1_ImagerOsSelectNext.png)
-
-7. 「ストレージ」画面が開かれ、表示されているストレージデバイスを選択する。
-
-![Raspberry Pi Imager(3)](images/z1_ImagerStorage.png)
-
-> 注意 : Exclude system drives のチェックはつける。
-
-8. 次へを押下する。
-
-![Raspberry Pi Imager(3)](images/z1_ImagerStorageNext.png)
-
-9. hostname を設定する。
-
-![Raspberry Pi Imager(4)](images/動確_1.1_RasPiOS(4).png)
-
-> 確認 : hostname は文字、数字、ハイフンのみで入力する。
-
-> 注意 : ホスト名は SSH 接続するときに使用するため、控えておく。
-
-10. 次へを押下する。
-
-![Raspberry Pi Imager(4)](images/z1_ImagerHostnameNext.png)
-
-11. 「Localisation」画面が開かれ、下記のロケーションを設定する。
-
-| Capital city         | Tokyo (Japan) |
-| -------------------- | ------------- |
-| Time Zone            | Asia/Tokyo    |
-| キーボードレイアウト | jp            |
-
-![Raspberry Pi Imager(5)](images/動確_1.1_RasPiOS(5).png)
-
-12. 次へを押下する。
-
-![Raspberry Pi Imager(5)](images/z1_ImagerLocationNext.png)
-
-13. 「User」画面が開かれ、ユーザー名とパスワードを設定する。
-
-![Raspberry Pi Imager(6)](images/動確_1.1_RasPiOS(6).png)
-
-> 確認 : ユーザー名、パスワードは半角英数のみで入力し、空白は含めない。
-
-> 注意 : ユーザー名・パスワードは SSH 接続するときに使用するため、控えておく。
-
-14. 次へを押下する。
-
-![Raspberry Pi Imager(6)](images/z1_ImagerUsernameNext.png)
-
-15. 「Wi-Fi」画面が開かれ、SSIDとパスワードを入力する。
-
-![Raspberry Pi Imager(7)](images/動確_1.1_RasPiOS(7).png)
-
-> 確認 : 研修用 Wi-Fi の SSID とパスワードを講師から受け取る。
-
-16. 次へを押下する。
-
-![Raspberry Pi Imager(7)](images/z1_ImagerWi-FiNext.png)
-
-17. 「SSH authentication」画面が開かれ、SSHを有効化する。
-
-![Raspberry Pi Imager(8)](images/動確_1.1_RasPiOS(08).png)
-
-18. 次へを押下する。
-
-![Raspberry Pi Imager(8)](images/z1_ImagerSshNext.png)
-
-19. 「Raspberry Pi Connect」画面が開かれ、Raspberry Pi Connect を無効化する。
-
-![Raspberry Pi Imager(09)](images/動確_1.1_RasPiOS(09).png)
-
-20. 次へを押下する。
-
-![Raspberry Pi Imager(09)](images/z1_ImagerConnectNext.png)
-
-21. Write を押下し、書き込みを始める。
-
-![Raspberry Pi Imager(10)](images/z1_ImagerWrite.png)
-
-22. I UNDERSTAND, ERASE AND WRITE を押下する。
-
-![Raspberry Pi Imager(11)](images/z1_ImagerUnderstandAndWrite.png)
-
-> 確認 : 書き込み時に、現在 microSD カードに書かれている内容を削除してから書き込むことを確認されているため、理解していることを伝える。
-
-23. 書き込みが終了したら FINISH を押下する。
-
-![Raspberry Pi Imager(12)](images/z1_ImagerFin.png)
-
-24. microSD カードを抜く。
-
-**Raspberry Pi Zero W の電源操作**
-
-Raspberry Pi Zero W を使用するために、電源の入れ方と安全に電源を切る方法を示す。
-
-**事前準備**
-
-- Raspberry Pi OS の書き込み・初期設定が完了していること。
-- [1.1.2 TeraTerm のインストール](#112-TeraTerm-のインストール) の手順に沿って、TeraTerm のインストールが完了していること。
+Raspberry Pi Zero W を使用するために、電源の入れ方を記載する。
 
 **実施手順**
-
-**電源の入れ方**
 
 1. OS を書き込んだ microSD カードを Raspberry Pi Zero W に挿入する。
 
@@ -247,11 +149,14 @@ Raspberry Pi Zero W を使用するために、電源の入れ方と安全に電
 
 3. Raspberry Pi Zero W 本体の緑色 LED が点灯することを確認する。
 
-> 確認 : Raspberry Pi Zero W 本体の緑色 LED が点灯していれば、電源が供給されている。起動完了後、SSH 接続できれば起動成功。
+    > 確認 : Raspberry Pi Zero W 本体の緑色 LED が点灯していれば成功。<br>
+    ![電源On](images/z1_RasPiPwrOn(1).png)
 
-**電源の切り方**
+**【電源の切り方】**
 
-Raspberry Pi Zero W の電源を切る際は、OS を正常に終了してから電源を取り外す。
+Raspberry Pi Zero W を使用するために、電源の切り方を記載する。
+
+**実施手順**
 
 1. Raspberry Pi Zero W に SSH 接続する。
 
@@ -261,74 +166,29 @@ Raspberry Pi Zero W の電源を切る際は、OS を正常に終了してから
 sudo shutdown -h now
 ```
 
-3. OS の終了処理が完了するまで待つ。
+3. Raspberry Pi Zero W 本体の緑色 LED が消灯することを確認する。
 
-4. 終了したことを確認してから、USB ケーブルを取り外す。
+    > 確認 : Raspberry Pi Zero W 本体の緑色 LED が消灯していれば成功。<br>
+    ![電源On](images/z1_RasPiPwrOff(1).png)
 
-> 確認 : SSH 接続が切断され、本体の緑色 LED が消灯していれば、OS の終了処理が完了している。
+4. Raspberry Pi Zero W 本体の緑色 LED が消灯したことを確認してから、USB ケーブルを取り外す。
 
-> 注意 : OS の終了処理中に電源を取り外すと、microSD カード内のデータが破損するおそれがある。必ず終了処理が完了してから電源を取り外す。
+    > 注意 : LED が点灯中に USB ケーブルを取り外すと、microSD カード内のデータが破損するおそれがある。必ず LED が消灯してから USB ケーブルを取り外す。
 
-**SSH 接続の準備・接続**
-
-SSH 接続を使用すると、開発 PC から Raspberry Pi Zero W にコマンドを入力し、プログラムのビルドや実行を行うことができる。
-
-**事前準備**
-
-- Raspberry Pi OS の書き込み・初期設定が完了していること。
-- [1.1.2 TeraTerm のインストール](#112-TeraTerm-のインストール)  の手順に沿って、TeraTerm のインストールが完了していること。
-
-**実施手順**
-
-**起動とネットワークの確認**
-
-Raspberry Pi Zero W の電源を入れ、OS の起動が完了していることを確認する。電源操作は「Raspberry Pi Zero W の電源操作」を参照する。
-
-開発 PC のコマンドプロンプトで以下を実行し、Raspberry Pi Zero W に接続できることを確認する。
-
-```bash
-ping ホスト名.local
-```
-
-> 注意 : 開発 PC と Raspberry Pi Zero W で同じ Wi-Fi を使用する。
-
-**SSH 接続**
-
-1. 開発 PC で Tera Term を起動する。
-
-2. 「新しい接続」画面で「TCP/IP」を選択する。
-
-3. ホストに Raspberry Pi Zero W のホスト名または IP アドレスを入力する。
-
-4. サービスに「SSH」を選択する。
-
-5. TCP ポートに「22」を入力する。
-
-6. 「OK」を押下する。
-
-![tera_term設定画面](images/z1_TeraTermSetting.png)
-
-7. SSH 認証画面で、Raspberry Pi Imager で設定したユーザー名とパスワードを入力する。
-
-![tera_termログイン画面](images/z1_TeraTermLogin.png)
-
-> 確認 : Raspberry Pi Zero W のコマンド入力画面が表示されれば SSH 接続成功。
-
-> 注意 : SSH 接続には、Raspberry Pi Imager の初期設定で SSH を有効にしておく必要がある。
-
-**I2C の設定**
+**【I2C の設定】**
 
 I2C は、センサーなどの周辺機器と通信するためのインターフェースである。
+
+この手順書では LCD を使用するために設定する。
 
 Raspberry Pi Zero W で I2C 通信を行うために、I2C を有効化する。
 
 **事前準備**
 
-- Raspberry Pi OS の書き込み・初期設定が完了していること。
-- Raspberry Pi Zero W に SSH 接続できること。
-- [1.1.2 TeraTerm のインストール](#112-TeraTerm-のインストール)  の手順に沿って、TeraTerm のインストールが完了していること。
+- [1.3.1 Raspberry Pi Imager の確認](#131-Raspberry-Pi-Imager-の確認)が完了していること。
+- [1.3.2 TeraTerm の確認](#132-TeraTerm-の確認)が完了していること。
 
-**実施手順**
+**I2C の有効化**
 
 1. Tera Term を起動する。
 
@@ -348,11 +208,11 @@ sudo raspi-config
 
 ![tera_termログイン画面](images/z1_TeraTermSelectI2C.png)
 
-6. I2C を有効にする。
+6. Yes を選択して I2C を有効にする。
 
 ![tera_termログイン画面](images/z1_TeraTermI2C_Enable.png)
 
-7. 設定を終了する。
+7. Finish を選択して設定を終了する。
 
 ![tera_term設定画面](images/z1_TeraTermFinSetting.png)
 
@@ -362,88 +222,143 @@ sudo raspi-config
 sudo reboot
 ```
 
+**I2C デバイスの確認**
+
+1. Raspberry Pi Zero W に SSH 接続する。
+
+2. 次のコマンドを実行する。
+
+```bash
+ls /dev/i2c*
+```
+
+ > 確認 : `/dev/i2c-1` などのデバイスファイルが表示されれば成功。<br>
+ ![I2C デバイス確認画面](images/z1_TeraTermCheckI2Cdiv.png) 
+
+
+
+**I2C 接続機器の確認**
+
+I2C 対応機器を接続している場合は、次のコマンドで接続機器のアドレスを確認する。
+
+```bash
+sudo i2cdetect -y 1
+```
+
+![I2Cアドレス確認](images/z1_TeraTermCheckI2CdivAddr.png) 
+
+> 確認 : 接続した I2C 機器のアドレスが表示されれば成功。
+
+> 注意 : I2C 機器を接続していない場合は、アドレスが表示されない。表示がないことだけを理由に、設定失敗と判断しない。
+
 ### 1.1 ツールのインストール
 
-本手順書におけるツールとは、Raspberry Pi Zero W でプログラムの開発を行うために使用するソフトウェアを指す。
+この手順書におけるツールとは、Raspberry Pi Zero W でプログラムの開発を行うために使用するソフトウェアを指す。
 
-開発 PC から Raspberry Pi Zero W を操作し、プログラムの編集、ビルド、デバッグなどを行うために、用途に応じたツールを使用する。
-
-本節では、開発に使用する各ツールの概要と、インストール手順を示す。
+この節では、開発に使用する各ツールの概要と、インストール手順を記載する。
 
 #### 1.1.1 Raspberry Pi Imager のインストール
 
 Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をインストールする。
 
-1. 下記のリンクより、Raspberry Pi 公式ソフトウェアページにアクセスする。
+1. 次のリンクより、Raspberry Pi 公式ソフトウェアページにアクセスする。
 
 [Raspberry Pi 公式ソフトウェアページ](https://www.raspberrypi.com/software/)
 
-2. Windows 用の Raspberry Pi Imager をダウンロードする。
+2. `Download for Windows` をクリックして Windows 用の Raspberry Pi Imager をダウンロードする。
 
 ![Raspberry Pi Imager ダウンロード画面](images/z1_RaspberryPiImagerDownload.png)
 
-3. ダウンロードしたインストーラーをダブルクリックする。
+3. ダウンロードした**imager_2.0.12.exe**をダブルクリックする。
 
-4. インストール画面が表示されたら、画面の指示に従ってインストールする。
+![Raspberry Pi Imager ダブルクリック](images/z1_RaspberryPiImagerClc.png)
 
-![Raspberry Pi Imager インストール画面](images/z1_RaspberryPiImagerInstall.png)
+4. 「Select Setup Language」画面が開かれ、インストール中に使用する言語として、 English を選択する。
 
-5. インストール完了後、スタートメニューから Raspberry Pi Imager を起動する。
+![z1_RaspberryPiImagerLanguageEnglish](images/z1_RaspberryPiImagerLanguageEnglish.png)
 
-![Raspberry Pi Imager 起動画面](images/z1_RaspberryPiImagerStart.png)
+5. OK をクリックする。
 
-> 確認 : Raspberry Pi Imager のメイン画面が表示されればインストール成功。
+![z1_RaspberryPiImagerLanguageEnglish](images/z1_RaspberryPiImagerLanguageEnglishOk.png)
 
+6. 「Welcome to the Raspberry Pi Lmager Setup Wizard」画面が開かれ、 Next をクリックする。
+
+![z1_WelcomeToTheRaspberryPiLmagerSetupWizard](images/z1_WelcomeToTheRaspberryPiLmagerSetupWizard.png)
+
+7. 「License Agreement」画面が開かれ、 I accept the agreement を選択する。
+
+![z1_WelcomeToTheRaspberryPiLmagerSetupWizard](images/z1_LicenseAgreement.png)
+
+8. Next をクリックする。
+
+![z1_WelcomeToTheRaspberryPiLmagerSetupWizard](images/z1_LicenseAgreementNext.png)
+
+9. 「Select Destination Location」画面が開かれ、 Next をクリックする。
+
+![z1_Select_Destination_Location](images/z1_Select_Destination_Location.png)
+
+10. 「Select Additional Tasks」画面が開かれ、 Next をクリックする。
+
+![z1_Select_Destination_Location](images/z1_Select_Additional_Tasks.png)
+
+11. 「このデバイス ソフトウェアをインストールしますか?」画面が開かれ、インストール(I) をクリックする。
+
+![z1_ImagerSoftInstall](images/z1_ImagerSoftInstall.png)
+
+> 確認 : 「Completing the Raspberry Pi Imager SetupWizard」画面が表示されればインストール成功。<br>
+![z1_Completing_the_Raspberry_Pi_Imager_Setup_Wizard](images/z1_Completing_the_Rasberry_Pi_Imager_Setup_Wizard.png)
 
 #### 1.1.2 TeraTerm のインストール
-本節では、PC とマイコンをシリアル通信で接続し、データの送受信や確認をするために使用する TeraTerm のインストール手順を記載する。<br>
-なお、Tera TermがPCにインストールされていない場合のみ、本節の手順を実施すること。  
-1. 下記のリンクより、 TeraTerm 公式 GitHub にアクセスする。  
+この節では、PC とマイコンをシリアル通信で接続し、データの送受信や確認をするために使用する TeraTerm のインストール手順を記載する。<br>
+なお、Tera Term が PC にインストールされていない場合のみ、この節の手順を実施すること。<br>
+1. 次のリンクより、 TeraTerm 公式 GitHub にアクセスする。<br>
 [TeraTerm 公式 GitHub](https://github.com/TeraTermProject/teraterm/releases)
-1. TeraTerm 5.7.1の Assets から **teraterm-5.7.1-x64.exe** をダウンロードする。  
-![TeraTermダウンロード画面](images/S1_TeraTermDownLoad.png)  
-1. ダウンロードした**teraterm-5.7.1-x64.exe** をダブルクリックする。
+1. TeraTerm 5.7.1 の Assets から **teraterm-5.7.1-x64.exe** をダウンロードする。<br>
+![TeraTermダウンロード画面](images/S1_TeraTermDownLoad.png)
+1. ダウンロードした **teraterm-5.7.1-x64.exe** をダブルクリックする。<br>
 ![TeraTermダウンロード選択画面](images/S1_TeraTermDownLoadSelect.png)  
-1. 「インストールモードの選択」画面が開かれ、**現在のユーザー用にインストール(M)(推奨)** を押下する。  
+1. 「インストールモードの選択」画面が開かれ、**現在のユーザー用にインストール(M)(推奨)** をクリックする。<br>
 ![インストールモードの選択画面](images/S1_TeraTermInstallMode.png)  
-1. 「セットアップに使用する言語の選択」画面が開かれ、インストール中に使用する言語として、**日本語**を選択する。
-![セットアップ言語選択画面](images/S1_SetupLanguageSelect.png)  
-1. 「使用許諾契約書の同意」画面が開かれ、同意する(A)を押下する。  
+1. 「セットアップに使用する言語の選択」画面が開かれ、インストール中に使用する言語として、**日本語**を選択する。<br>
+![セットアップ言語選択画面](images/S1_SetupLanguageSelect.png) 
+1. OK をクリックする。<br>
+ ![セットアップ言語選択画面Ok](images/S1_SetupLanguageSelectOk.png) 
+1. 「使用許諾契約書の同意」画面が開かれ、同意する(A)をクリックする。<br>
 ![使用許諾契約書画面](images/S1_TeraTermLicense.png)  
-1. 次へ(N)を押下する。  
+1. 次へ(N)をクリックする。<br>
 ![使用許諾契約書次へ画面](images/S1_TeraTermLicenseNext.png)    
-1. 「インストール先の指定」画面が開かれ、次へ(N)を押下する。  
+1. 「インストール先の指定」画面が開かれ、次へ(N)をクリックする。<br>
 ![インストール先指定画面](images/S1_TeraTermInstallLocate.png)  
-1. 「コンポーネントの選択」画面が開かれ、次へ(N)を押下する。  
+1. 「コンポーネントの選択」画面が開かれ、次へ(N)をクリックする。<br>
 ![コンポーネントの選択画面](images/S1_TeraTermComponent.png)  
-1. 「言語の選択」画面が開かれ、日本語(J)を押下する。  
+1. 「言語の選択」画面が開かれ、日本語(J)をクリックする。<br>
 ![言語の選択画面](images/S1_TeraTermLangugae.png)  
-1. 次へ(N)を押下する。 
+1. 次へ(N)をクリックする。<br>
 ![言語の選択画面](images/S1_TeraTermLangugaeNext.png)   
-1. 「スタートメニューフォルダーの指定」画面が開かれ、次へ(N)を押下する。  
+1. 「スタートメニューフォルダーの指定」画面が開かれ、次へ(N)をクリックする。<br>
 ![スタートメニューフォルダーの指定画面](images/S1_TeraTermStartMenu.png)  
-1. 「追加タスクの選択」画面が開かれ、次へ(N)を押下する。  
+1. 「追加タスクの選択」画面が開かれ、次へ(N)をクリックする。<br>
 ![追加タスクの選択画面](images/S1_TeraTermAddTask.png)  
-1. 「インストールの準備完了」画面が開かれ、インストール(I)を押下する。  
+1. 「インストールの準備完了」画面が開かれ、インストール(I)をクリックする。<br>
 ![インストール準備完了](images/S1_TeraTermSetupOK.png)  
-    >確認 : TeraTerm セットアップウィザードの完了が表示されればインストール成功。  
+    >確認 : TeraTerm セットアップウィザードの完了が表示されればインストール成功。<br>
     ![インストール完了画面](images/S1_TeraTermInstallOK.png)  
 
 #### 1.1.3 Windows OpenSSH のインストール
 
 Windows OpenSSH は、開発 PC から Raspberry Pi Zero W に SSH 接続したり、ファイルを転送したりするために使用する。
 
-Windows 11 環境では Windows OpenSSH がインストール済みのため、本節ではインストール作業を行わない。
+Windows 11 環境では Windows OpenSSH がインストール済みのため、この節ではインストール作業を行わない。
 
 #### 1.1.4 WinSCP のインストール
 
-本節では、PC とマイコンを SCP 通信で接続し、ファイルの送受信や確認をするために使用する WinSCP のインストール手順を記載する。
+この節では、PC とマイコンを SCP 通信で接続し、ファイルの送受信や確認をするために使用する WinSCP のインストール手順を記載する。
 
-1. 下記のリンクより、 WinSCP の公式ダウンロードページにアクセスする。
+1. 次のリンクより、 WinSCP の公式ダウンロードページにアクセスする。
 
 [WinSCP 公式](https://winscp.net/download/WinSCP-6.5.5-Setup.exe/download)
 
-2. **WinSCP-6.5.5-Setup.exe** をダウンロードする。
+2. DOWNLOAD をクリックして、**WinSCP-6.5.5-Setup.exe** をダウンロードする。
 
 ![WinSCPダウンロード画面](images/z1_WinScpDownload.png) 
 
@@ -451,31 +366,34 @@ Windows 11 環境では Windows OpenSSH がインストール済みのため、�
 
 ![WinSCPダウンロード選択画面](images/z1_WinScpDownLoadSelect.png) 
 
-4. 「使用許諾契約書の同意」画面が開かれ、許諾(A)を押下する。
+4. 「使用許諾契約書の同意」画面が開かれ、許諾(A)をクリックする。
 
 ![使用許諾契約書画面](images/z1_WinScpLicense.png) 
 
-5. 「セットアップ形式」画面が開かれ、次へ(N)を押下する。
+5. 「セットアップ形式」画面が開かれ、次へ(N)をクリックする。
 
 ![セットアップ形式画面](images/z1_WinScpSetupStlye.png) 
 
-> 確認 : インターフェーススタイルはコマンダーを選択すること。
+6. 「ユーザの初期設定」画面が開かれ、コマンダーを選択する。
 
-6. 「インストール準備完了」画面が開かれ、インストール(I)を押下する。
+![コマンダー](images/z1_コマンダー.png)
+
+7. 次へ(N) をクリックする。
+
+![コマンダーnext](images/z1_コマンダーnext.png)
+
+8. 「インストール準備完了」画面が開かれ、インストール(I)をクリックする。
 
 ![インストール準備完了画面](images/z1_WinScpSetupOk.png) 
 
-> 確認 : WinSCP セットアップウィザードの完了が表示されればインストール成功。
-
+> 確認 : WinSCP セットアップウィザードの完了が表示されればインストール成功。<br>
 ![インストール完了画面](images/z1_WinScpInstallOk.png) 
-
-> 確認 : WinSCP で Raspberry Pi Zero W に接続する際は、SSH 接続に使用するホスト名、IP アドレス、ユーザー名、パスワードを使用すること。
 
 #### 1.1.5 Visual Studio Code のインストール
 
 Visual Studio Code（以下、VS Code）は、プログラムの作成や編集を行うために使用する。
 
-1. 下記のリンクより、公式サイトにアクセスする。
+1. 次のリンクより、 VS Code 公式ダウンロードページアクセスする。
 
 [Visual Studio Code ダウンロードページ](https://code.visualstudio.com/download)
 
@@ -483,63 +401,61 @@ Visual Studio Code（以下、VS Code）は、プログラムの作成や編集�
 
 ![インストーラをダウンロード](images/z1_VsCodeDownload.png) 
 
-3. ダウンロードしたインストーラー **VSCodeUserSetup-x64-1.148.0.exe** を実行する。
+3. ダウンロードした **VSCodeUserSetup-x64-1.148.0.exe** をダブルクリックする。
 
 ![インストーラを実行](images/z1_VsCodeDownLoadSelect.png) 
 
-4. 使用許諾契約書を確認し、同意する。
+4. 「使用許諾契約書の同意」画面が開かれ、同意する(A)をクリックする。
 
 ![使用許諾契約書を確認](images/z1_VsCodeLicense.png) 
 
-5. インストール先を確認し、「次へ」をクリックする。
+5. 次へ(N)をクリックする。
+
+![使用許諾契約書を確認next](images/z1_VsCodeLicenseNext.png) 
+
+6. 「インストール先の指定」画面が開かれ、次へ(N)をクリックする。
 
 ![インストール先を選択](images/z1_VsCodeInstallLocate.png) 
 
-6. スタートメニューフォルダーの指定を確認し、「次へ」をクリックする。
+7. 「スタートメニューフォルダーの指定」画面が開かれ、次へ(N)をクリックする。
 
 ![スタートメニューフォルダーを選択](images/z1_VsCodeStartMenu.png) 
 
-7. 追加タスクの選択画面を確認し、「次へ」をクリックする。
+8. 「追加タスクの選択」画面が開かれ、次へ(N)をクリックする。
 
 ![追加タスクを選択](images/z1_VsCodeAddTask.png) 
 
-8. GitHub Copilot CLI を確認し、「次へ」をクリックする。
+9. 「GitHub Copilot CLI 」画面が開かれ、次へ(N)をクリックする。
+
 ![GitHubCopilot確認](images/z1_VsCodeGitHubCopilot.png)
 
-9. 「インストール」をクリックする。
+10. 「インストール準備完了」画面が開かれ、インストール(I) をクリックする。
 
-![インストール画面](images/z1_VsCodeSetupOK.png) 
+![インストール画面](images/z1_VsCodeSetupOK.png)
 
-10. インストール完了後、「完了」をクリックする。
-
+> 確認 : Visual Studio Code セットアップウィザードの完了が表れればインストール成功。<br>
 ![インストール完了画面](images/z1_VsCodeInstallOK.png) 
 
+#### 1.1.6 Raspberry Pi 側のインストール
 
-
-
-
-#### 1.1.6 Raspberry Pi 側の開発ツールのインストール
-
-Raspberry Pi 上で C 言語のプログラムをビルド・デバッグするため、下記のツールを使用する。
+Raspberry Pi 上で C 言語のプログラムをビルド・デバッグするため、次のツールを使用する。
 
 | ツール   | 用途                 |
 | -------- | -------------------- |
-| GCC      | C 言語のコンパイル   |
-| GNU Make | ビルド作業の自動化   |
-| GDB      | プログラムのデバッグ |
-| libgpiod | GPIO の操作          |
+| GCC      | C 言語のコンパイルに使用する。   |
+| GNU Make | ビルド作業の自動化に使用する。   |
+| GDB      | プログラムのデバッグに使用する。 |
+| libgpiod | GPIO の操作に使用する。          |
 
-1. Tera Term を起動する。
+1. [1.3.2 TeraTerm の確認](#132-teraterm-の確認) を参照し、Raspberry Pi Zero W に SSH 接続する。
 
-2. Raspberry Pi Zero W に SSH 接続する。
-
-3. パッケージ情報を更新する。
+2. 次のコマンドを実行して、パッケージ情報を更新する。
 
 ```bash
 sudo apt update
 ```
 
-4. 必要な開発ツールをインストールする。
+3. 次のコマンドを実行して、開発ツールをインストールする。
 
 ```bash
 sudo apt install -y build-essential
@@ -554,33 +470,181 @@ sudo apt install -y libgpiod-dev
 
 ### 1.2 ドライバのインストール
 
-本節では、CH340E USB シリアル変換モジュールが開発 PC 上で認識されているかどうか確認する。
+この節では、CH340E USB シリアル変換モジュールを使用するために必要なドライバのインストール手順を記載する。
 
-1. CH340E USB シリアル変換モジュールを開発 PC に接続する。
+1. 次のリンクより、WCH の公式ドライバダウンロードページにアクセスする。
 
-2. Windows のデバイスマネージャーを起動する。
+[WCH の公式ドライバダウンロードページ](https://www.wch.cn/downloads/CH341SER_EXE.html)
 
-3. 「ポート（COM と LPT）」に接続した機器が表示されるか確認する。
+2. CH340E 用のインストーラをダウンロードする。
 
-4. 機器が認識されない場合は、CH340E 用ドライバを入手する。
+![CH340E 用のインストーラをダウンロード](images/z1_CH340EDownload.png)
 
-5. ダウンロードしたドライバのインストーラーを実行する。
+3. ダウンロードした **CH341SER.EXE** をダブルクリックする。
 
-6. 画面の指示に従ってインストールする。
+![CH341SERダウンロード選択画面](images/z1_CH341SERDownLoadSelect.png)  
 
-7. 必要に応じて USB シリアル変換モジュールを接続し直す。
+4. 「DriverSetup(X64)」画面が開かれ、INSTALLをクリックする。
 
-> 確認 : 「ポート（COM と LPT）」に USB-SERIAL CH340 などの機器が表示されれば成功。
+![z1_DriverSetupInstall.png](images/z1_CH340DriverSetupInstall.png)
 
-![デバイスマネージャーの確認](images/z1_check_USBport.png)
+ > 確認 : The driver is successfully Pre-installed in advance! と表示されればインストール成功。<br>
+ ![z1_CH340E_InstallOk.png](images/z1_CH340E_InstallOk.png)
 
-> 注意 : ドライバの名称や表示内容は、ドライバのバージョンによって異なる場合がある。
+
 
 ### 1.3 インストールできたことの確認
 
-本節では、インストールしたツールが使用できることを確認する。
+この節では、インストールしたツールが使用できることを確認する。
 
-#### 1.3.1 開発 PC 側の確認
+#### 1.3.1 Raspberry Pi Imager の確認
+
+Raspberry Pi Zero W でプログラムを実行するために、microSD カードへ Raspberry Pi OS を書き込みと初期設定を行う。
+
+1. Raspberry Pi Zero W の microSD カードを PC に挿入する。
+
+2. Raspberry Pi Imager を起動する。
+
+![Raspberry Pi Imager(1)](images/z1_RaspberryPiImagerStart(1).png)
+
+3. 「Device」 画面が開かれ、Raspberry Pi Zero を選択する。
+
+![Raspberry Pi Imager(1)](images/z1_ImagerDeviceSelect.png)
+
+4. 次へをクリックする。
+
+![Raspberry Pi Imager(1)](images/z1_ImagerDeviceSelectNext.png)
+
+5. 「OS」画面が開かれ、Raspberry Pi OS (32-bit) を選択する。
+
+![Raspberry Pi Imager(2)](images/z1_ImagerOsSelect.png)
+
+6. 次へをクリックする。
+
+![Raspberry Pi Imager(2)](images/z1_ImagerOsSelectNext.png)
+
+7. 「ストレージ」画面が開かれ、表示されているストレージデバイスを選択する。
+
+![Raspberry Pi Imager(3)](images/z1_ImagerSelectSDHC.png)
+
+7.  Exclude system drives のチェックをつける。
+
+![Raspberry Pi Imager(3)](images/z1_ImagerCheckExcludeSystemDrives.png)
+
+8. 次へをクリックする。
+
+![Raspberry Pi Imager(3)](images/z1_ImagerStorageNext.png)
+
+9. 任意の hostname を設定する。
+
+![Raspberry Pi Imager(4)](images/動確_1.1_RasPiOS(4).png)
+
+> 注意 : ホスト名は SSH 接続するときに使用するため、控えておく。
+
+10. 次へをクリックする。
+
+![Raspberry Pi Imager(4)](images/z1_ImagerHostnameNext.png)
+
+11. 「Localisation」画面が開かれ、次のロケーションを設定する。
+
+| 項目 |設定|
+| -------------------- | ------------- |
+| Capital city         | Tokyo (Japan) |
+| Time Zone            | Asia/Tokyo    |
+| キーボードレイアウト | jp            |
+
+![Raspberry Pi Imager(5)](images/動確_1.1_RasPiOS(5).png)
+
+12. 次へをクリックする。
+
+![Raspberry Pi Imager(5)](images/z1_ImagerLocationNext.png)
+
+13. 「User」画面が開かれ、任意のユーザー名とパスワードを設定する。
+
+![Raspberry Pi Imager(6)](images/動確_1.1_RasPiOS(6).png)
+
+> 注意 : ユーザー名、パスワードには空白は含めない。
+
+> 注意 : ユーザー名・パスワードは SSH 接続するときに使用するため、控えておく。
+
+14. 次へをクリックする。
+
+![Raspberry Pi Imager(6)](images/z1_ImagerUsernameNext.png)
+
+15. 「Wi-Fi」画面が開かれ、SSIDとパスワードを入力する。<br>
+SSID とパスワードは講師から受け取る。
+
+![Raspberry Pi Imager(7)](images/動確_1.1_RasPiOS(7).png)
+
+16. 次へをクリックする。
+
+![Raspberry Pi Imager(7)](images/z1_ImagerWi-FiNext.png)
+
+17. 「SSH authentication」画面が開かれ、SSHを有効化する。
+
+![Raspberry Pi Imager(8)](images/動確_1.1_RasPiOS(08).png)
+
+18. 次へをクリックする。
+
+![Raspberry Pi Imager(8)](images/z1_ImagerSshNext.png)
+
+19. 「Raspberry Pi Connect」画面が開かれ、Raspberry Pi Connect を無効化する。
+
+![Raspberry Pi Imager(09)](images/動確_1.1_RasPiOS(09).png)
+
+20. 次へをクリックする。
+
+![Raspberry Pi Imager(09)](images/z1_ImagerConnectNext.png)
+
+21. WRITE をクリックする。
+
+![Raspberry Pi Imager(10)](images/z1_ImagerWrite.png)
+
+22. I UNDERSTAND, ERASE AND WRITE をクリックする。
+
+![Raspberry Pi Imager(11)](images/z1_ImagerUnderstandAndWrite.png)
+
+> 確認 : Write complete! と表示されれば os の書き込み成功。
+
+   ![Raspberry Pi Imager(12)](images/z1_ImagerFinn.png)
+
+#### 1.3.2 TeraTerm の確認
+
+開発 PC とマイコンをssh 通信で接続し、データの送受信や確認をするために使用する。
+
+**SSH 接続**
+
+1. 開発 PC で Tera Term を起動する。
+
+2. 「新しい接続」画面で「TCP/IP」を選択する。
+
+![z1_teraterm_新しい接続_TCPIPを選択](images/z1_teraterm_新しい接続_TCPIPを選択.png)
+
+3. ホストに Raspberry Pi Zero W のホスト名または IP アドレスを入力する。
+
+![z1_teraterm_新しい接続_ホスト名入力](images/z1_teraterm_新しい接続_ホスト名入力.png)
+
+4. サービスに「SSH」を選択する。
+
+![z1_teraterm_新しい接続_sshを選択](images/z1_teraterm_新しい接続_sshを選択.png)
+
+5. TCP ポートに「22」を入力する。
+
+![z1_teraterm_新しい接続_tcpポートを設定](images/z1_teraterm_新しい接続_tcpポートを設定.png)
+
+6. 「OK」をクリックする。
+
+![z1_teraterm_新しい接続_okクリック](images/z1_teraterm_新しい接続_okクリック.png)
+
+7. SSH 認証画面で、Raspberry Pi Imager で設定したユーザー名とパスワードを入力する。
+
+![z1_teraterm_ssh認証](images/z1_teraterm_ssh認証.png)
+    > 確認 : SSH 認証後、ターミナル上部が［未接続］になっていなければ接続成功。<br>
+    ![z1_teratermラズパイ起動時](images/z1_teratermラズパイ起動時.png)
+
+#### 1.3.3 Windows OpenSSH の確認
+
+Windows OpenSSH がインストールされ、使用できることを確認する。
 
 1. コマンドプロンプトを起動する。
 
@@ -594,17 +658,70 @@ ssh -V
 
 ![ssh -V確認](images/z1_check_ssh-V.png)
 
-4. Tera Term を起動できることを確認する。
+#### 1.3.4 WinSCP の確認
 
-5. デバイスマネージャーで CH340E が認識されていることを確認する。
+WinSCP を使用して、開発 PC と Raspberry Pi Zero W 間でファイル転送ができることを確認する。
 
-> 確認 : 各ツールが起動でき、CH340E が認識されていれば成功。
+1. WinSCP を起動する。
 
-![デバイスマネージャーの確認](images/z1_check_USBport.png)
+2. ログイン画面で、次の接続情報を入力する。
 
-#### 1.3.2 Raspberry Pi 側の確認
+   | 項目 | 設定値 |
+   | --- | --- |
+   | 転送プロトコル | SCP |
+   | ホスト名 | Raspberry Pi Imager で設定したホスト名 |
+   | ポート番号 | 22 |
+   | ユーザー名 | Raspberry Pi Imager で設定したユーザー名 |
+   | パスワード | Raspberry Pi Imager で設定したパスワード |
 
-**各種ツールの確認**
+![z1_WinSCP_ログイン画面1](images/z1_WinSCP_login1.png)
+
+3. 「ログイン」をクリックする。
+
+![z1_WinSCP_ログイン画面2](images/z1_WinSCP_login2.png)
+
+4. 接続後、左ペインに Raspberry Pi Zero W 側のファイル一覧が表示されることを確認する。
+
+5. 開発 PC 側で任意のテキストファイルを作成する。
+
+6. 作成したファイルを Raspberry Pi Zero W 側へ転送する。
+
+7. 転送先にファイルが表示されることを確認する。
+
+> 確認：Raspberry Pi Zero W に接続でき、ファイルを転送できれば成功。
+
+
+#### 1.3.5 Visual Studio Code の確認
+
+Visual Studio Code を使用して、ソースファイルの作成・編集ができることを確認する。
+
+1. 開発 PC で Visual Studio Code を起動する。
+
+2. メニューバーの「ファイル」から「新しいテキストファイル」を選択する。
+
+3. 次の内容を入力する。
+
+   ```c
+   #include <stdio.h>
+
+   int main(void)
+   {
+       printf("Hello World!\n");
+       return 0;
+   }
+   ```
+
+4. 「ファイル」から「名前を付けて保存」を選択する。
+
+5. ファイル名を `test.c` にして保存する。
+
+6. 保存したファイルを開き、入力した内容が表示されることを確認する。
+
+> 確認：ソースファイルを作成・保存でき、保存した内容を表示できれば成功。
+
+#### 1.3.6 Raspberry Pi 側の確認
+
+Raspberry Pi Zero W でプログラムのビルドやデバッグを行うために必要な開発ツール、および I2C が使用できる状態になっていることを確認する。
 
 1. Tera Term を起動する。
 
@@ -638,153 +755,217 @@ pkg-config --modversion libgpiod
 
 ![各ツールのバージョン確認](images/z1_checkToolVer.png)
 
-**I2C デバイスの確認**
+#### 1.3.7 ドライバの確認
 
-1. Raspberry Pi Zero W に SSH 接続する。
+CH340E USB シリアル変換モジュールが開発 PC 上で認識されることを確認する。
 
-2. 次のコマンドを実行する。
+1. CH340E USB シリアル変換モジュールを開発 PC に接続する。
 
-```bash
-ls /dev/i2c*
-```
+2. Windows のデバイスマネージャーを起動する。
 
-3. I2C デバイスファイルが表示されることを確認する。
+3. 「ポート（COM と LPT）」に接続した機器が表示されるか確認する。
 
-![I2C デバイス確認画面](images/z1_TeraTermCheckI2Cdiv.png) 
+    > 確認 : 「ポート（COM と LPT）」に USB-SERIAL CH340 などの機器が    表示されれば成功。<br>
+    ![デバイスマネージャーの確認](images/z1_check_USBport.png)
 
-> 確認 : `/dev/i2c-1` などのデバイスファイルが表示されれば、I2C が有効になっていることを確認できる。
-
-**I2C 接続機器の確認**
-
-I2C 対応機器を接続している場合は、次のコマンドで接続機器のアドレスを確認する。
-
-```bash
-sudo i2cdetect -y 1
-```
-
-![I2Cアドレス確認](images/z1_TeraTermCheckI2CdivAddr.png) 
-
-> 確認 : 接続した I2C 機器のアドレスが表示されれば、検出できている。
-
-> 注意 : I2C 機器を接続していない場合は、アドレスが表示されない。表示がないことだけを理由に、設定失敗と判断しない。
+    > 注意 : ドライバの名称や表示内容は、ドライバのバージョンによって異なる場合がある。
 
 ## 2. シリアルターミナルの使い方
 
-本章では、CH340E USB シリアル変換モジュールを使用して、開発 PC と Raspberry Pi Zero W をシリアル通信で接続し、TeraTerm から操作する方法を示す。
+この章では、CH340E USB シリアル変換モジュールと Tera Term を使用して、Raspberry Pi Zero W が UART で送信した文字を開発 PC で確認する。
 
 ### 2.1 使用するツールと接続方法
 
-本手順では、TeraTerm と CH340E USBシリアル変換モジュールを使用して、Raspberry Pi Zero W と開発 PC を接続する。
+Raspberry Pi Zero W と開発 PC を CH340E でつなぎ、Tera Term でシリアル接続する。
 
-#### 2.1.1 使用するツール
+#### 2.1.1 使用するツールと機材
 
-使用するツールを下記に示す。
+使用する機材は [0.2 必要な機材](#02-必要な機材)を参照する。Tera Term の準備は [1.1.2 TeraTerm のインストール](#112-teraterm-のインストール)、CH340E の認識確認は [1.2 ドライバのインストール](#12-ドライバのインストール)を参照する。
 
-| ツール                            | 用途                                     |
-| --------------------------------- | ---------------------------------------- |
-| TeraTerm                          | シリアル通信によるコマンド入力・出力確認 |
-| CH340E USB シリアル変換モジュール | PC と Raspberry Pi 間のシリアル通信         |
-| USB ケーブル                       | CH340E と開発 PC の接続                     |
-| ジャンパーワイヤー                | CH340E と Raspberry Pi の接続               |
+| ツール・機材 | 用途 |
+| --- | --- |
+| Tera Term | Raspberry Pi Zero W から受信した文字を表示する。 |
+| CH340E USB シリアル変換モジュール | Raspberry Pi Zero W の UART 出力を USB 経由で開発 PC に伝える。 |
 
 #### 2.1.2 Raspberry Pi と CH340E の接続
 
-1. Raspberry Pi Zero W の電源が OFF になっていることを確認する。
+メス－メスのジャンパワイヤを 2 本使用する。IoT 学習 HAT を取り付けた状態で作業する場合は、HAT 側の 40 ピン端子に配線する。
 
-2. CH340E USB シリアル変換モジュールと Raspberry Pi Zero W の GPIO ピンをジャンパーワイヤーで接続する。
+1. Raspberry Pi Zero W が起動している場合は、[第1章「開発環境構築」](#1-開発環境構築)の「Raspberry Pi Zero W の電源操作」に従ってシャットダウンする。
 
-ピンの接続状態と接続先を下記に示す。
+   ![Raspberry Pi Zero W の電源が切れていることを確認する](images/z1_2_1_2_01.png)
 
-| Raspberry Pi Zero W 側     | CH340E 側 | 接続状態 |
-| ---------------------     | -------- | -------- |
-| GPIO14 TXD (8番ピン)        | RXD      | 接続   |
-| GND (6番ピン)              | GND      | 接続     |
-| GPIO15 RXD (10番ピン)      | TXD      | 非接続     |
+2. Raspberry Pi Zero W の電源ケーブルと、CH340E を開発 PC につなぐ USB ケーブルが外れていることを確認する。
 
-> 注意 : CH340E の信号は 5 V、Raspberry Pi Zero W は 3.3 Vである。CH340E の TXD を Raspberry Pi Zero W につなぐと、Raspberry Pi Zero W が壊れるおそれがあるため接続しない。
+   ![電源ケーブルと USB ケーブルを外す](images/z1_2_1_2_02.png)
 
-![Raspberry Pi Zero WとCH340Eの接続図](images/RPI_Zero_W_GPIO(1).png)
+3. 次の表に従い、ジャンパワイヤを接続する。
 
-> 注意 : IoT 学習 HAT を取り付けた場合も、GPIO のピン番号および配置は Raspberry Pi Zero W 本体と同じです。図と同じ番号のピンを使用してください。
+   | Raspberry Pi Zero W 側 | CH340E 側 |
+   | --- | --- |
+   | GPIO14 TXD（8番ピン） | RXD |
+   | GND（6番ピン） | GND |
 
-3. CH340E USB シリアル変換モジュールを USB ケーブルで開発 PC に接続する。
+   > 注意: この配線では、Raspberry Pi Zero W から開発 PC へ文字を送信する。CH340E の TXD と VCC は接続しない。研修で使用する CH340E の TXD は 5 V のため、Raspberry Pi Zero W の GPIO15 RXD（10番ピン）に接続すると破損するおそれがある。
 
-4. Raspberry Pi Zero W の電源を ON にする。
+   ![IoT 学習 HAT と CH340E を配線する](images/z1_2_1_2_03.png)
 
-> 確認 : CH340E が開発 PC に接続され、Raspberry Pi Zero W の電源が ON になっていれば成功。
+4. CH340E を USB ケーブルで開発 PC に接続する。
 
-#### 2.1.3 TeraTerm の起動と接続
+   ![CH340E を開発 PC に USB 接続する](images/z1_2_1_2_04.png)
 
-1. TeraTerm を起動する。
+5. Raspberry Pi Zero W に電源ケーブルを接続する。
 
-2. 「新しい接続」画面で「シリアル」を選択する。
+   ![Raspberry Pi Zero W に電源ケーブルを接続する](images/z1_2_1_2_05.png)
 
-3. 接続先として CH340E に割り当てられた COM ポートを選択する。
+#### 2.1.3 Tera Term の起動と接続
 
-4. 「OK」を押下する。
+1. 開発 PC で Tera Term を起動する。
 
-> 確認 : TeraTerm が起動し、選択した COM ポートに接続できれば成功。
+   ![Tera Term を起動する](images/z1_2_1_3_01.png)
+
+2. ［新しい接続］画面を開く。起動時に表示されない場合は、［ファイル］→［新しい接続］を選択する。
+
+   ![［新しい接続］画面を開く](images/z1_2_1_3_02.png)
+
+3. ［シリアル］を選択する。
+
+   ![［シリアル］を選択する](images/z1_2_1_3_03.png)
+
+4. ［ポート］で、CH340E に割り当てられた COM ポートを選択する。ポート番号が分からない場合は、[1.2 ドライバのインストール](#12-ドライバのインストール)に従い、デバイスマネージャーで確認する。
+
+   ![CH340E の COM ポートを選択する](images/z1_2_1_3_04.png)
+
+5. ［OK］をクリックする。
+
+   > 確認: 選択した COM ポートに接続したウィンドウが開けば成功。以下、このウィンドウを **シリアル受信画面** と呼ぶ。
+
+   ![［OK］をクリックして接続する](images/z1_2_1_3_05.png)
 
 ### 2.2 通信設定
 
-Raspberry Pi Zero W とシリアル通信を行うため、TeraTerm の通信設定を行う。
+開発 PC 側の受信条件と、Raspberry Pi Zero W 側の UART を設定する。Raspberry Pi Zero W 側では、起動メッセージの確認とプログラムの実行でシリアルコンソールの設定を切り替える。
 
-1. TeraTerm のメニューから「設定」→「シリアルポート」を選択する。
+#### 2.2.1 開発 PC 側の通信設定
 
-2. 下記の通信設定を行う。
+1. シリアル受信画面で、［設定］→［シリアルポート］を選択する。
 
-| 設定項目       | 設定値                             | 説明                                              |
-| -------------- | ---------------------------------- | --------------------------------------------------|
-| ポート         | CH340E に割り当てられた COM ポート | データの出入り口や機器の接続口を表す|
-| スピード       | 115200                             | 1秒間に送信するビット数を表す                     |
-| データ         | 8 bit                              | 1回のデータ送信で使用するデータビット数を表す     |
-| パリティ       | none                               | パリティビットによる誤り検出を行わない設定        |
-| ストップビット | 1 bit                              | 1回のデータ送信の終了を示すビット数を表す         |
-| フロー制御     | none                               |送受信のタイミングを制御する仕組みを使用しない設定|
+   ![［シリアルポート］を開く](images/z1_2_2_1_01.png)
 
-![TeraTermシリアルポート設定画面](images/z1_TeraTermSerialSetting.png)
+2. 表示されたポート番号が、2.1.3 で選んだ COM ポートと一致することを確認する。
 
-3. 設定内容を確認して「OK」を押下する。
+   ![COM ポート番号が一致していることを確認する](images/z1_2_2_1_02.png)
 
-> 確認 : 各通信設定が表の値と一致していれば成功。
+3. 次の表の値を設定する。
 
-4. TeraTerm のメニューから「設定」→「端末」を選択する。
+   | 設定項目 | 設定値 |
+   | --- | --- |
+   | スピード | 115200 |
+   | データ | 8 bit |
+   | パリティ | none |
+   | ストップビット | 1 bit |
+   | フロー制御 | none |
 
-5. 改行コードを「AUTO」に設定する。
+   ![通信条件を設定する](images/z1_2_2_1_03.png)
 
-![TeraTerm端末設定画面](images/z1_TeraTermDevSetting.png)
+4. ［OK］をクリックする。
+
+   ![［OK］をクリックして通信設定を確定する](images/z1_2_2_1_04.png)
+
+5. シリアル受信画面で、［設定］→［端末］を選択する。
+
+   ![［端末］を開く](images/z1_2_2_1_05.png)
+
+6. 改行コードの［受信］を［AUTO］に設定する。
+
+   ![改行コードの［受信］を［AUTO］に設定する](images/z1_2_2_1_06.png)
+
+7. ［OK］をクリックする。
+
+   ![［OK］をクリックして端末設定を確定する](images/z1_2_2_1_07.png)
+
+#### 2.2.2 Raspberry Pi Zero W 側の UART 設定
+
+1. [第1章「開発環境構築」](#1-開発環境構築)の「SSH 接続の準備・接続」に従い、シリアル受信画面とは別のウィンドウで Raspberry Pi Zero W に SSH 接続する。すでに SSH 接続している場合は、そのウィンドウを使用する。以下、このウィンドウを **SSH 画面** と呼ぶ。
+
+   ![SSH 画面を別のウィンドウで開く](images/z1_2_2_2_01.png)
+
+2. SSH 画面で、次のコマンドを実行する。
+
+   ```bash
+   sudo raspi-config
+   ```
+
+   ![SSH 画面で設定コマンドを実行する](images/z1_2_2_2_02.png)
+
+3. ［Interface Options］を選択する。
+
+   ![［Interface Options］を選択する](images/z1_2_2_2_03.png)
+
+4. ［Serial Port］を選択する。
+
+   ![［Serial Port］を選択する](images/z1_2_2_2_04.png)
+
+5. シリアル経由でログインシェルを使うか尋ねられたら、用途に応じて選択する。
+
+   | 用途 | 選択 |
+   | --- | --- |
+   | [2.3 動作確認](#23-動作確認)で起動メッセージを確認する | ［Yes］ |
+   | [4.3 題材 3「UART 出力」](#43-題材-3-uart-出力)などでプログラムから文字を送信する | ［No］ |
+
+   ![用途に合わせてシリアルログインを設定する](images/z1_2_2_2_05.png)
+
+6. シリアルポートのハードウェアを有効にするか尋ねられた場合は、［Yes］を選択する。
+
+   > 確認: 結果の画面でシリアルポートが有効になり、シリアルログインの状態が手順 5 の選択と一致すれば成功。
+
+   ![表示された場合は［Yes］を選択する](images/z1_2_2_2_06.png)
+
+7. 結果の画面で［OK］を選択する。
+
+   ![設定結果の画面を［OK］で閉じる](images/z1_2_2_2_07.png)
+
+8. ［Finish］を選択する。
+
+   ![［Finish］を選択する](images/z1_2_2_2_08.png)
+
+   ![再起動の確認で［No］を選択する](images/z1_2_2_2_08_b.png)
+
+> 注意: 設定は再起動後に反映される。起動メッセージを確認する場合は、ここで再起動を求められたら［No］を選び、2.3 で再起動する。プログラムで UART を使う場合は、Raspberry Pi Zero W を再起動してからプログラムを実行する。
 
 ### 2.3 動作確認
 
-シリアル通信によって Raspberry Pi Zero W の起動メッセージが開発 PC に表示されることを確認する。
+Raspberry Pi Zero W を再起動し、起動時のメッセージがシリアル受信画面に表示されることを確認する。
 
-シリアル通信による起動メッセージを確認するため、先に SSH 接続を行い、Raspberry Pi Zero W を再起動できる状態にする。
+1. 2.2.1 で設定したシリアル受信画面を開いた状態にする。
 
-1. TeraTerm を起動する。
+   ![シリアル受信画面を開いたままにする](images/z1_2_3_01.png)
 
-2. Raspberry Pi Zero W と SSH 接続する。
+2. [2.2.2 Raspberry Pi Zero W 側の UART 設定](#222-raspberry-pi-zero-w-側の-uart-設定)で、起動メッセージを確認する用途を選択したことを確認する。
 
-3. 「ファイル」->「新しい接続」画面で「シリアル」を選択する。
+   ![起動メッセージ確認用の設定になっていることを確認する](images/z1_2_3_02.png)
 
-4. 接続先として CH340E に割り当てられた COM ポートを選択する。
+3. SSH 画面で、次のコマンドを実行する。
 
-5. 「OK」を押下する。
+   ```bash
+   sudo reboot
+   ```
 
-6. SSH 接続側の画面で次のコマンドを実行して再起動する。
+   > 確認: シリアル受信画面に、Raspberry Pi Zero W の起動時のメッセージ、またはログイン待ちを示す `login:` が表示されれば成功。
 
-```bash
-sudo reboot
-```
+   > 注意: コマンドは SSH 画面で入力する。起動時のメッセージが表示されない場合は、[第7章「トラブルシューティング」](#7-トラブルシューティング)を参照する。
 
-![TeraTerm新しい接続画面](images/z1_TeraTermNewConnection.png)
+   ![SSH 画面で再起動コマンドを実行する](images/z1_2_3_03.png)
 
-> 確認 : TeraTerm の画面に Raspberry Pi Zero W の起動メッセージが表示されれば成功。
+   ![シリアル受信画面で出力を確認する](images/z1_2_3_03_b.png)
 
-> 注意 : 本手順では CH340E の TXD を Raspberry Pi Zero W に接続しないため、TeraTerm からコマンドを入力することはできない。起動メッセージの表示確認のみを行う。
+[4.3 題材 3「UART 出力」](#43-題材-3-uart-出力)などに進む場合は、2.2.2 でプログラムから文字を送信する用途を選択し、シリアルコンソールを無効にしてから Raspberry Pi Zero W を再起動する。
+
+
 
 ## 3. プロジェクト作成
 この章では、プロジェクトの作成について記載する。<br>
-本手順書でいう**プロジェクト**とは、「プログラムの開発に使うファイルを1つの作業フォルダにまとめたもの」である。<br><br>
+この手順書でいう**プロジェクト**とは、「プログラムの開発に使うファイルを1つの作業フォルダにまとめたもの」である。<br><br>
 
 
 ### 3.1 新規プロジェクトの作成
@@ -830,18 +1011,18 @@ sudo reboot
 
 ### 3.2 プロジェクトの構成（フォルダ・ファイルの役割）
 この節では、プロジェクトの構成についてを記載する。<br>
-本プロジェクトでは、開発 PC で作成・編集した `Makefile` と`ソースファイル(.c)`を 1 つの作業フォルダにまとめる。<br>
+このプロジェクトでは、開発 PC で作成・編集した `Makefile` と`ソースファイル(.c)`を 1 つの作業フォルダにまとめる。<br>
 作業フォルダごと、または必要なファイルだけを Raspberry Pi Zero W に転送し、転送先の作業フォルダでビルドする。<br>
 ビルドにより生成された実行ファイルを起動し、Raspberry Pi Zero W に取り付けた IoT 学習 HAT を使って動作を確認する。
 
 | フォルダ | 備考 |
 | --- | --- |
-| `作業フォルダ` | プロジェクトで使うファイルを管理する。<br> |
+| `作業フォルダ` | プロジェクトで使うファイルを管理する。 |
 <br>
 
 | ファイル | 備考 |
 | --- | --- |
-| `Makefile` | どのファイルを使い、どのコマンドでビルドするかを記述するファイル。<br> |
+| `Makefile` | どのファイルを使い、どのコマンドでビルドするかを記述するファイル。 |
 | `ソースファイル(.c)` | C 言語でプログラムを記述するファイル。 |
 | `オブジェクトファイル(.o)` | Raspberry Pi Zero W でソースファイル( .c )をコンパイルすると生成される中間ファイル。 |
 | `実行ファイル` | オブジェクトファイルと、必要なライブラリを組み合わせて作るファイル。 |
@@ -851,10 +1032,10 @@ sudo reboot
 
 この章では、IoT 学習 HAT を取り付けた Raspberry Pi Zero W で、次の 4 つの題材を実施する。
 
-- [題材 1: LED 点滅](#41-題材-1-led-点滅)
-- [題材 2: ボタン入力](#42-題材-2-ボタン入力)
-- [題材 3: UART 出力](#43-題材-3-uart-出力)
-- [題材 4: タイマ割込み](#44-題材-4-タイマ割込み)
+- [題材 1 : LED 点滅](#41-題材-1-led-点滅)
+- [題材 2 : ボタン入力](#42-題材-2-ボタン入力)
+- [題材 3 : UART 出力](#43-題材-3-uart-出力)
+- [題材 4 : タイマ割込み](#44-題材-4-タイマ割込み)
 <br><br>
 
 **【各題材に共通する作業の流れ】**<br>
@@ -975,7 +1156,7 @@ flowchart TD
 
 <br><br>
 
-### 4.1 題材 1: LED 点滅
+### 4.1 題材 1 : LED 点滅
 
 **① 作るもの**
 
@@ -1149,7 +1330,7 @@ IoT 学習 HAT に搭載されている赤 LED を使用する。赤 LED は GPI
 
 <br><br>
 
-### 4.2 題材 2: ボタン入力
+### 4.2 題材 2 : ボタン入力
 
 **① 作るもの**
 
@@ -1332,7 +1513,7 @@ IoT 学習 HAT の白スイッチを押している間だけ赤 LED を点灯す
 
 <br><br>
 
-### 4.3 題材 3: UART 出力
+### 4.3 題材 3 : UART 出力
 
 **① 作るもの**
 
@@ -1341,7 +1522,7 @@ IoT 学習 HAT の白スイッチを押した回数を開発 PC に表示。
 **② 配線**
 
 - 白スイッチは GPIO24 の入力を使う。IoT 学習 HAT が取り付け済みの場合、この題材での追加配線は不要である。<br>
-    ![IoT 学習 HAT 題材3](images/z2_uart_photo.png)
+    ![IoT 学習 HAT 題材 3](images/z2_uart_photo.png)
 
 - メス－メスのジャンパワイヤ 2 本を使い、Raspberry Pi Zero W と USB シリアル変換モジュールを [2.1.2 Raspberry Pi と CH340E の接続](#212-raspberry-pi-と-ch340e-の接続) に従って接続する。<br>
 
@@ -1572,7 +1753,7 @@ IoT 学習 HAT の白スイッチを押した回数を開発 PC に表示。
 
 <br><br>
 
-### 4.4 題材 4: タイマ割込み
+### 4.4 題材 4 : タイマ割込み
 
 **① 作るもの**
 
@@ -1759,39 +1940,39 @@ IoT 学習 HAT に搭載されている赤 LED を使用する。赤 LED は GPI
 
 ## 5. コーディング・ビルド・書込み（FreeRTOS）
 
-本手順書で使用する Raspberry Pi Zero W は、Linux が動作するボードである。
+この手順書で使用する Raspberry Pi Zero W は、Linux が動作するボードである。
 
 そのため、リアルタイム OS である FreeRTOS の導入・設定は行わない。
 
-また、FreeRTOS を使用した複数タスクの実行やタスク間通信についても、本手順書では実施しない。
+また、FreeRTOS を使用した複数タスクの実行やタスク間通信についても、この手順書では実施しない。
 
-なお、複数の処理を並行して実行する方法については、Linux の pthread を使用し、第9章「マルチスレッド（pthread）」で示す。
+なお、複数の処理を並行して実行する方法については、Linux の pthread を使用し、第9章「マルチスレッド（pthread）」で記載する。
 
 ### 5.1 FreeRTOSの導入・設定
 
 Raspberry Pi Zero W では Linux を使用するため、FreeRTOS の導入・設定は実施しない。
 
-### 5.2 題材5 : 複数タスク
+### 5.2 題材 5 : 複数タスク
 
 FreeRTOS を使用しないため、複数タスクの作成・実行は実施しない。
 
-複数の処理を並行して実行する方法については、第9章「マルチスレッド（pthread）」で示す。
+複数の処理を並行して実行する方法については、第9章「マルチスレッド（pthread）」で記載する。
 
-### 5.3 題材6 : タスク間通信
+### 5.3 題材 6 : タスク間通信
 
 FreeRTOS を使用しないため、FreeRTOS によるタスク間通信は実施しない。
 
-pthread を使用したスレッド間のデータ共有と排他制御については、第9章「マルチスレッド（pthread）」で示す。
+pthread を使用したスレッド間のデータ共有と排他制御については、第9章「マルチスレッド（pthread）」で記載する。
 
 ## 6. デバッグ
 
-本章では、デバッガの起動方法、開始方法、使用方法について記載する。
+この章では、デバッガの起動方法、開始方法、使用方法について記載する。
 
 デバッグとは、プログラムに含まれる不具合（バグ）の原因を調査し、修正する作業である。
 
 プログラムの実行中に処理の流れや変数の値を確認することで、想定どおりに動作していない箇所を特定する。
 
-本手順書では、デバッガとして GDB （GNU Debugger）を使用する。
+この手順書では、デバッガとして GDB （GNU Debugger）を使用する。
 
 GDB は、プログラムの実行状態を確認しながらデバッグを行うためのツールである。
 
@@ -1799,7 +1980,7 @@ GDB は、プログラムの実行状態を確認しながらデバッグを行�
 
 ### 6.1 デバッガの接続（配線図・写真）
 
-本節では、GDB の接続方法を記載する。
+この節では、GDB の接続方法を記載する。
 
 GDB を使用するために、Raspberry Pi Zero W への SSH 接続と、デバッグ対象プログラムのビルドを行う。
 
@@ -1824,7 +2005,7 @@ Tera Term で SSH 接続する方法については、[1 開発環境構築](#1-
 **デバッグ用ビルド**
 
 1. 次のコマンドを実行し、ソースコードのビルドを行う。<br>
-ソースコードをビルドする方法については、[題材1](#41-題材1--led-点滅)の**④ ビルドと書込み**を参照する。
+ソースコードをビルドする方法については、[題材 1](#41-題材 1--led-点滅)の**④ ビルドと書込み**を参照する。
 
    ```bash
    make
@@ -1844,7 +2025,7 @@ Tera Term で SSH 接続する方法については、[1 開発環境構築](#1-
 
 ### 6.2 デバッグの開始
 
-本節では、GDB を起動し、デバッグ対象のプログラムを実行する方法を記載する。
+この節では、GDB を起動し、デバッグ対象のプログラムを実行する方法を記載する。
 
 **GDB の起動**
 
@@ -1882,7 +2063,7 @@ Tera Term で SSH 接続する方法については、[1 開発環境構築](#1-
 
 ### 6.3 ブレークポイント・ステップ実行
 
-本節では、ブレークポイントを設定してプログラムの実行を一時停止し、ステップ実行によって処理の流れを確認する方法を記載する。
+この節では、ブレークポイントを設定してプログラムの実行を一時停止し、ステップ実行によって処理の流れを確認する方法を記載する。
 
 **GDB の起動**
 
@@ -1892,7 +2073,7 @@ Tera Term で SSH 接続する方法については、[1 開発環境構築](#1-
 **ブレークポイントを設定**
 
 ブレークポイントは、プログラムの実行を一時停止させる位置を指定する機能である。<br>
-GDB でブレークポイントを設定する手順を示す。
+GDB でブレークポイントを設定する手順を記載する。
 
 1. 次のコマンドを実行し、デバッグ対象のプログラムに含まれる関数を確認する。
 
@@ -1920,7 +2101,7 @@ GDB でブレークポイントを設定する手順を示す。
 
 **プログラムの実行・停止**
 
-デバッガを起動後にプログラムを実行し、ブレークポイントで停止することを確認する手順を示す。
+デバッガを起動後にプログラムを実行し、ブレークポイントで停止することを確認する手順を記載する。
 
 1. ブレークポイントを設定後、次のコマンドを実行し、プログラムを開始する。
 
@@ -1936,7 +2117,7 @@ GDB でブレークポイントを設定する手順を示す。
 
 **ソースコードの確認・ステップ実行**
 
-プログラムがブレークポイントで停止した状態から、ソースコードを確認し、ステップ実行によって処理の流れを確認する手順を示す。
+プログラムがブレークポイントで停止した状態から、ソースコードを確認し、ステップ実行によって処理の流れを確認する手順を記載する。
 
 1. 次のコマンドを実行し、デバッグ対象のソースコードを表示する。
 
@@ -1954,7 +2135,7 @@ GDB でブレークポイントを設定する手順を示す。
 
 **ブレークポイントの削除**
 
-GDB でブレークポイントを削除する手順を示す。
+GDB でブレークポイントを削除する手順を記載する。
 
 1. 次のコマンドを実行し、設定されたブレークポイントを確認する。
 
@@ -1974,7 +2155,7 @@ GDB でブレークポイントを削除する手順を示す。
 
 ### 6.4 変数・メモリ・レジスタの確認
 
-本節では、プログラムの実行を一時停止した状態で、変数やメモリ、CPU のレジスタに格納されている値を確認する方法を記載する。
+この節では、プログラムの実行を一時停止した状態で、変数やメモリ、CPU のレジスタに格納されている値を確認する方法を記載する。
 
 #### 6.4.1 変数の確認
 
@@ -2020,10 +2201,10 @@ x/4xb &変数名
 
 | 指定      | 内容                 |
 | --------- | -------------------- |
-| `4`       | 表示するデータの個数 |
-| `x`       | 16進数で表示         |
-| `b`       | 1バイト単位で表示    |
-| `&変数名` | 変数のメモリアドレス |
+| `4`       | 表示するデータの個数。 |
+| `x`       | 16進数で表示する。         |
+| `b`       | 1バイト単位で表示 する。   |
+| `&変数名` | 変数のメモリアドレス。 |
 
 > 注意 : 変数名だけを指定すると、変数の値が表示される。変数自体が格納されているメモリを確認する場合は、`&` を付けてアドレスを指定する。
 
@@ -2047,7 +2228,7 @@ info registers
 
 | 症状 | 原因 | 対処 |
 |---|---|---|
-| SSH 接続できない | Wi-Fi の SSID やパスワードが正しく設定されていないため。 | Raspberry Pi Imager で Wi-Fi の SSID・パスワードを再設定する。PCとRaspberry Pi Zero Wの両方で、研修用の Wi-Fi の SSID とパスワードを講師から受け取り、そのネットワークを使用する。 |
+| SSH 接続できない | Wi-Fi の SSID やパスワードが正しく設定されていないため。 | Raspberry Pi Imager で Wi-Fi の SSID・パスワードを再設定する。PC とRaspberry Pi Zero Wの両方で、研修用の Wi-Fi の SSID とパスワードを講師から受け取り、そのネットワークを使用する。 |
 | ping コマンドでは応答があるが、SSH 接続できない | Raspberry Pi Zero W がネットワークに接続されていても、接続の準備が完了していないため。 | Raspberry Pi Zero Wの起動完了(マイコンボードの緑 LED が完全に点灯するまで)を待ち、再度 SSH 接続する。 |
 | SSH 接続先が想定と異なる Raspberry Pi Zero W になる | 複数の Raspberry Pi Zero W に同じホスト名を設定しているため。 | Raspberry Pi Zero W ごとに異なるホスト名を設定する。接続先の IP アドレスやホスト名を確認してから SSH 接続する。 |
 | GPIO 制御プログラムをコンパイルすると `fatal error: gpiod.h: No such file or directory` が表示される | libgpiod の開発用ヘッダーファイルがインストールされていないため。 | Raspberry Pi Zero W のターミナルで次のコマンドを実行する。<br>`sudo apt install -y libgpiod-dev`<br>インストール後、再度コンパイルする。 |
@@ -2068,7 +2249,7 @@ info registers
 
 ## 9. マルチスレッド(pthread)
 
-本章では、pthread を使用したマルチスレッド処理について示す。
+この章では、pthread を使用したマルチスレッド処理について記載する。
 
 pthreadの基本的な仕組みと関数の使い方を確認し、複数のスレッドで処理を実行するプログラムを作成する。
 
@@ -2094,20 +2275,20 @@ pthreadとFreeRTOSのタスクは、どちらも複数の処理を実行する�
 
 | 項目 | pthread | FreeRTOSのタスク |
 | ---- | ---- | ---- |
-| 動作環境 | Linux などの OS 上で動作する | FreeRTOS 上で動作する |
+| 動作環境 | Linux などの OS 上で動作する。 | FreeRTOS 上で動作する。 |
 | 処理単位 | スレッド | タスク |
-| 管理方法 | OS によってスレッドが管理される | FreeRTOS のスケジューラによってタスクが管理される |
-| 使用例 | Linux 上で複数の処理を実行する | 組み込みシステムで複数の処理を実行する |
+| 管理方法 | OS によってスレッドが管理される。 | FreeRTOS のスケジューラによってタスクが管理される。 |
+| 使用例 | Linux 上で複数の処理を実行する。 | 組み込みシステムで複数の処理を実行する。 |
 
-Raspberry Pi Zero W では Linux が動作しているため、本手順書では pthread を使用する。
+Raspberry Pi Zero W では Linux が動作しているため、この手順書では pthread を使用する。
 
-本手順書では FreeRTOS のタスクは作成せず、pthread で複数の処理を実行して、両者の違いを確認する。
+この手順書では FreeRTOS のタスクは作成せず、pthread で複数の処理を実行して、両者の違いを確認する。
 
 ### 9.3 pthread を使用するプログラムの作成
 
 pthread を使用すると、1つのプログラム内に複数のスレッドを作成し、それぞれで処理を実行できる。
 
-本節では、pthread の基本的な関数とプログラムのコンパイル方法を示す。
+この節では、pthread の基本的な関数とプログラムのコンパイル方法を記載する。
 
 #### 9.3.1 pthreadの基本的な関数
 
@@ -2115,10 +2296,10 @@ pthreadでは、主に次の関数を使用する。
 
 | 関数 | 役割 |
 | ---- | ---- |
-| `pthread_create()` | 新しいスレッドを作成し、処理を開始する |
-| `pthread_join()` | 指定したスレッドの終了を待つ |
-| `pthread_mutex_lock()` | mutex をロックし、共有データへの同時アクセスを防ぐ |
-| `pthread_mutex_unlock()` | mutex のロックを解除する |
+| `pthread_create()` | 新しいスレッドを作成し、処理を開始する。 |
+| `pthread_join()` | 指定したスレッドの終了を待つ。 |
+| `pthread_mutex_lock()` | mutex をロックし、共有データへの同時アクセスを防ぐ。 |
+| `pthread_mutex_unlock()` | mutex のロックを解除する。 |
 
 #### 9.3.2 pthread と FreeRTOS で使用する関数の違い
 
@@ -2127,7 +2308,7 @@ FreeRTOS にも pthread と似た目的で使用する関数がある。ただ�
 | 処理 | pthread | FreeRTOS |
 | ---- | ---- | ---- |
 | スレッド・タスクの作成 | `pthread_create()` | `xTaskCreate()` |
-| スレッドの終了待ち | `pthread_join()` | 直接対応する標準関数はない |
+| スレッドの終了待ち | `pthread_join()` | 直接対応する標準関数はない。 |
 | 排他制御 | `pthread_mutex_lock()`、`pthread_mutex_unlock()` | `xSemaphoreTake()`、`xSemaphoreGive()` |
 
 `pthread_join()`は、指定したスレッドが終了するまで待つ関数である。
@@ -2190,9 +2371,9 @@ gcc -g -pthread -o 実行ファイル名 ファイル名.c -lgpiod
 
 | オプション | 役割 |
 | ---- | ---- |
-| `-g` | デバッグ情報を生成する |
-| `-pthread` | pthread を使用するためのコンパイル・リンク設定を行う |
-| `-o 実行ファイル名` | 出力する実行ファイル名を指定する |
+| `-g` | デバッグ情報を生成する。 |
+| `-pthread` | pthread を使用するためのコンパイル・リンク設定を行う。 |
+| `-o 実行ファイル名` | 出力する実行ファイル名を指定する。 |
 
 コンパイル後、次のコマンドでプログラムを実行する。
 
@@ -2200,7 +2381,7 @@ gcc -g -pthread -o 実行ファイル名 ファイル名.c -lgpiod
 ./実行ファイル名
 ```
 
-### 9.4 題材5 : 複数タスク
+### 9.4 題材 5 : 複数タスク
 #### 9.4.1 作るもの
 Raspberry Pi Zero W でプログラムを実行すると、IoT 学習 HAT の赤 LED が 1 秒ずつ点灯と消灯を繰り返す。
 
@@ -2223,15 +2404,15 @@ IoT 学習 HAT に搭載されている赤 LED、白スイッチを使用する�
 
 | スレッド | 処理内容 |
 | ---- | ---- |
-| スレッド1 | LED を一定間隔で点灯・消灯する |
-| スレッド2 | スイッチの入力状態を監視する |
+| スレッド1 | LED を一定間隔で点灯・消灯する。 |
+| スレッド2 | スイッチの入力状態を監視する。 |
 
 メインスレッドで2つのスレッドを作成し、各処理を並行して実行する。
 
 
 ##### 処理の流れ
 
-プログラム全体の処理の流れを以下に示す。
+プログラム全体の処理の流れを次に示す。
 
 1. メインスレッドで LED 制御用のスレッドを作成する。
 2. メインスレッドでスイッチ入力用のスレッドを作成する。
@@ -2487,17 +2668,17 @@ sequenceDiagram
 
 #### 9.4.4 ビルドと書込み
 
-[題材1](#1021-題材1--led-点滅)と同様の手順で題材:5のソースコードのビルドと書込みを行う。
+[題材 1](#1021-題材 1--led-点滅)と同様の手順で題材 5 のソースコードのビルドと書込みを行う。
 
 #### 9.4.5 動作確認
 
-以下の動作を確認する。
+次の動作を確認する。
 
 - LED が一定間隔で点灯・消灯すること。
 - LED の点灯・消灯中もスイッチの入力を受け付けること。
 - プログラムを終了した際に、各スレッドが終了すること。
 
-### 9.5 題材6 : タスク間通信
+### 9.5 題材 6 : タスク間通信
 
 #### 9.5.1 作るもの
 
@@ -2520,18 +2701,18 @@ IoT 学習 HAT に搭載されている赤 LED、白スイッチを使用する�
 
 ##### プログラムの説明
 
-各スレッドの処理は下記の通りである。
+各スレッドの処理は次の通りである。
 
 | スレッド | 処理内容 |
 | ---- | ---- |
-| スレッド1 | LED を点灯・消灯する |
-| スレッド2 | スイッチの入力を監視し、LED の点滅間隔を変更する |
+| スレッド1 | LED を点灯・消灯する。 |
+| スレッド2 | スイッチの入力を監視し、LED の点滅間隔を変更する。 |
 
 スイッチ入力用スレッドが変更した点滅間隔を LED 制御用スレッドが参照し、スレッド間でデータを共有する。
 
 ##### 処理の流れ
 
-プログラム全体の処理の流れを以下に示す。
+プログラム全体の処理の流れを次に示す。
 
 1. メインスレッドで共有変数と mutex を初期化する。
 2. LED 制御用のスレッドを作成する。
@@ -2854,11 +3035,11 @@ sequenceDiagram
 
 同じプロセス内のスレッドはメモリを共有するため、複数のスレッドから同じ変数にアクセスできる。
 
-本プログラムでは、LED の点滅間隔を共有変数として管理する。
+このプログラムでは、LED の点滅間隔を共有変数として管理する。
 
 | 共有変数 | 役割 |
 | ---- | ---- |
-| LED の点滅間隔 | LED 制御用スレッドが点滅間隔を参照し、スイッチ入力用スレッドが値を変更する |
+| LED の点滅間隔 | LED 制御用スレッドが点滅間隔を参照し、スイッチ入力用スレッドが値を変更する。 |
 
 複数のスレッドから同じ変数にアクセスすると、読み書きが競合する可能性がある。
 
@@ -2872,10 +3053,10 @@ pthread では、mutex を使用して排他制御を行う。
 
 | 関数 | 役割 |
 | ---- | ---- |
-| `pthread_mutex_lock()` | mutex をロックし、共有データへのアクセスを開始する |
-| `pthread_mutex_unlock()` | mutex のロックを解除する |
+| `pthread_mutex_lock()` | mutex をロックし、共有データへのアクセスを開始する。 |
+| `pthread_mutex_unlock()` | mutex のロックを解除する。 |
 
-共有変数を読み書きする際は、下記の順番で処理する。
+共有変数を読み書きする際は、次の順番で処理する。
 
 1. `pthread_mutex_lock()`で mutex をロックする。
 2. 共有変数の値を読み取る、または変更する。
@@ -2885,11 +3066,11 @@ pthread では、mutex を使用して排他制御を行う。
 
 #### 9.5.4 ビルドと書込み
 
-[題材1](#1021-題材1--led-点滅)と同様の手順で題材:6のソースコードのビルドと書込みを行う。
+[題材 1](#1021-題材 1--led-点滅)と同様の手順で題材 6 のソースコードのビルドと書込みを行う。
 
 #### 9.5.5 動作確認
 
-以下の動作を確認する。
+次の動作を確認する。
 
 - LED が点滅すること。
 - 白スイッチを操作すると LED の点滅速度が切り替わること。
@@ -2910,15 +3091,15 @@ pthread では、mutex を使用して排他制御を行う。
 
 | コマンド | 役割 |
 | ---- | ---- |
-| `info threads` | スレッドの一覧を表示する |
-| `thread 2` | スレッドIDが2のスレッドに切り替える |
-| `thread apply all bt` | すべてのスレッドのバックトレースを表示する |
-| `break 関数名` | 指定した関数にブレークポイントを設定する |
-| `continue` | 次のブレークポイントまで実行する |
+| `info threads` | スレッドの一覧を表示する。 |
+| `thread 2` | スレッドIDが2のスレッドに切り替える。 |
+| `thread apply all bt` | すべてのスレッドのバックトレースを表示する。 |
+| `break 関数名` | 指定した関数にブレークポイントを設定する。 |
+| `continue` | 次のブレークポイントまで実行する。 |
 
 #### 動作確認
 
-以下の操作を行い、マルチスレッドのデバッグ方法を確認する。
+次の操作を行い、マルチスレッドのデバッグ方法を確認する。
 
 1. デバッグ情報付きでプログラムをコンパイルする。
 2. GDBを起動する。
@@ -2936,7 +3117,7 @@ pthread では、mutex を使用して排他制御を行う。
 
 ### 10.1 準備
 
-ここでは、本課題を達成するのに必要な Python の環境確認と外部ライブラリの導入、プロジェクト作成、プログラムの実行とデバッグを行う。
+ここでは、課題を達成するのに必要な Python の環境確認と外部ライブラリの導入、プロジェクト作成、プログラムの実行とデバッグを行う。
 
 #### 10.1.1 Python と外部ライブラリの確認・インストール
 
@@ -3553,7 +3734,7 @@ if __name__ == '__main__':
 </details>
 
 <details>
-<summary>題材5のシーケンス図(Python版)</summary>
+<summary>題材 5のシーケンス図(Python版)</summary>
 
 ```mermaid
 
@@ -3802,7 +3983,7 @@ python no6.py
 
 ### 10.3 C 言語との違い
 
-本章で実装した題材を通して確認できる、C 言語 と Python の主な違いは次のとおりである。
+この章で実装した題材を通して確認できる、C 言語 と Python の主な違いは次のとおりである。
 
 | **C 言語** | **Python** |
 | --- | --- |
