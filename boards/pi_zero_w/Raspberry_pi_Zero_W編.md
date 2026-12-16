@@ -934,7 +934,7 @@ Raspberry Pi Zero W を再起動し、起動時のメッセージがシリアル
    ```bash
    sudo reboot
    ```
-    次のようにパスワードを要求された場合は、[1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認)で設定したパスワードを入力しEnterを押下する。
+    次のようにパスワードを要求された場合は、[1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認)で設定したパスワードを入力しEnterを押下する。<br>
    ![alt text](images/z1_reboot.png)
 
 
