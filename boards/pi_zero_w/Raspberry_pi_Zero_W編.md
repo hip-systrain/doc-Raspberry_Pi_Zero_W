@@ -882,7 +882,7 @@ Raspberry Pi Zero W と開発 PC を CH340E でつなぎ、Tera Term でシリ�
    ```bash
    sudo raspi-config
    ```
-    次のようにパスワードを要求された場合は、[1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認)で設定したパスワードを入力しEnterを押下する。
+    次のようにパスワードを要求された場合は、[1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認)で設定したパスワードを入力しEnterを押下する。<br>
    ![SSH 画面で設定コマンドを実行する](images/z1_sudo_raspi_config.png)
 
 3. ［Interface Options］を選択する。
