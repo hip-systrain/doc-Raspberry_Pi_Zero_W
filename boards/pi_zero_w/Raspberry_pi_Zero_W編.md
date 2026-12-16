@@ -326,19 +326,19 @@ Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をイン
  ![セットアップ言語選択画面Ok](images/S1_SetupLanguageSelectOk.png) 
 1. 「使用許諾契約書の同意」画面が開かれ、同意する(A)をクリックする。<br>
 ![使用許諾契約書画面](images/S1_TeraTermLicense.png)  
-1. 次へ(N)をクリックする。<br>
+1. 次へ(N) をクリックする。<br>
 ![使用許諾契約書次へ画面](images/S1_TeraTermLicenseNext.png)    
-1. 「インストール先の指定」画面が開かれ、次へ(N)をクリックする。<br>
+1. 「インストール先の指定」画面が開かれ、次へ(N) をクリックする。<br>
 ![インストール先指定画面](images/S1_TeraTermInstallLocate.png)  
-1. 「コンポーネントの選択」画面が開かれ、次へ(N)をクリックする。<br>
+1. 「コンポーネントの選択」画面が開かれ、次へ(N) をクリックする。<br>
 ![コンポーネントの選択画面](images/S1_TeraTermComponent.png)  
 1. 「言語の選択」画面が開かれ、日本語(J)をクリックする。<br>
 ![言語の選択画面](images/S1_TeraTermLangugae.png)  
-1. 次へ(N)をクリックする。<br>
+1. 次へ(N) をクリックする。<br>
 ![言語の選択画面](images/S1_TeraTermLangugaeNext.png)   
-1. 「スタートメニューフォルダーの指定」画面が開かれ、次へ(N)をクリックする。<br>
+1. 「スタートメニューフォルダーの指定」画面が開かれ、次へ(N) をクリックする。<br>
 ![スタートメニューフォルダーの指定画面](images/S1_TeraTermStartMenu.png)  
-1. 「追加タスクの選択」画面が開かれ、次へ(N)をクリックする。<br>
+1. 「追加タスクの選択」画面が開かれ、次へ(N) をクリックする。<br>
 ![追加タスクの選択画面](images/S1_TeraTermAddTask.png)  
 1. 「インストールの準備完了」画面が開かれ、インストール(I)をクリックする。<br>
 ![インストール準備完了](images/S1_TeraTermSetupOK.png)  
@@ -371,7 +371,7 @@ Windows 11 環境では Windows OpenSSH がインストール済みのため、�
 
 ![使用許諾契約書画面](images/z1_WinScpLicense.png) 
 
-5. 「セットアップ形式」画面が開かれ、次へ(N)をクリックする。
+5. 「セットアップ形式」画面が開かれ、次へ(N) をクリックする。
 
 ![セットアップ形式画面](images/z1_WinScpSetupStlye.png) 
 
@@ -410,23 +410,23 @@ Visual Studio Code（以下、VS Code）は、プログラムの作成や編集�
 
 ![使用許諾契約書を確認](images/z1_VsCodeLicense.png) 
 
-5. 次へ(N)をクリックする。
+5. 次へ(N) をクリックする。
 
 ![使用許諾契約書を確認next](images/z1_VsCodeLicenseNext.png) 
 
-6. 「インストール先の指定」画面が開かれ、次へ(N)をクリックする。
+6. 「インストール先の指定」画面が開かれ、次へ(N) をクリックする。
 
 ![インストール先を選択](images/z1_VsCodeInstallLocate.png) 
 
-7. 「スタートメニューフォルダーの指定」画面が開かれ、次へ(N)をクリックする。
+7. 「スタートメニューフォルダーの指定」画面が開かれ、次へ(N) をクリックする。
 
 ![スタートメニューフォルダーを選択](images/z1_VsCodeStartMenu.png) 
 
-8. 「追加タスクの選択」画面が開かれ、次へ(N)をクリックする。
+8. 「追加タスクの選択」画面が開かれ、次へ(N) をクリックする。
 
 ![追加タスクを選択](images/z1_VsCodeAddTask.png) 
 
-9. 「GitHub Copilot CLI 」画面が開かれ、次へ(N)をクリックする。
+9. 「GitHub Copilot CLI 」画面が開かれ、次へ(N) をクリックする。
 
 ![GitHubCopilot確認](images/z1_VsCodeGitHubCopilot.png)
 
@@ -485,7 +485,7 @@ sudo apt install -y libgpiod-dev
 
 ![CH341SERダウンロード選択画面](images/z1_CH341SERDownLoadSelect.png)  
 
-4. 「DriverSetup(X64)」画面が開かれ、INSTALLをクリックする。
+4. 「DriverSetup(X64)」画面が開かれ、INSTALL をクリックする。
 
 ![z1_DriverSetupInstall.png](images/z1_CH340DriverSetupInstall.png)
 
@@ -572,7 +572,7 @@ Raspberry Pi Zero W でプログラムを実行するために、microSD カー�
 
 ![Raspberry Pi Imager(6)](images/z1_ImagerUsernameNext.png)
 
-15. 「Wi-Fi」画面が開かれ、SSIDとパスワードを入力する。<br>
+15. 「Wi-Fi」画面が開かれ、SSID とパスワードを入力する。<br>
 SSID とパスワードは講師から受け取る。
 
 ![Raspberry Pi Imager(7)](images/動確_1.1_RasPiOS(7).png)
@@ -581,7 +581,7 @@ SSID とパスワードは講師から受け取る。
 
 ![Raspberry Pi Imager(7)](images/z1_ImagerWi-FiNext.png)
 
-17. 「SSH authentication」画面が開かれ、SSHを有効化する。
+17. 「SSH authentication」画面が開かれ、SSH を有効化する。
 
 ![Raspberry Pi Imager(8)](images/動確_1.1_RasPiOS(08).png)
 
@@ -605,13 +605,13 @@ SSID とパスワードは講師から受け取る。
 
 ![Raspberry Pi Imager(11)](images/z1_ImagerUnderstandAndWrite.png)
 
-> 確認 : Write complete! と表示されれば os の書き込み成功。
+> 確認 : Write complete! と表示されれば OS の書き込み成功。
 
    ![Raspberry Pi Imager(12)](images/z1_ImagerFinn.png)
 
 #### 1.3.2 TeraTerm の確認
 
-開発 PC とマイコンをssh 通信で接続し、データの送受信や確認をするために使用する。
+開発 PC とマイコンを SSH 通信で接続し、データの送受信や確認をするために使用する。
 
 **SSH 接続**
 
@@ -640,8 +640,9 @@ SSID とパスワードは講師から受け取る。
 7. SSH 認証画面で、Raspberry Pi Imager で設定したユーザー名とパスワードを入力する。
 
 ![z1_teraterm_ssh認証](images/z1_teraterm_ssh認証.png)
-    > 確認 : SSH 認証後、ターミナル上部が［未接続］になっていなければ接続成功。<br>
-    ![z1_teratermラズパイ起動時](images/z1_teratermラズパイ起動時.png)
+
+> 確認 : SSH 認証後、ターミナル上部が［未接続］になっていなければ接続成功。<br>
+![z1_teratermラズパイ起動時](images/z1_teratermラズパイ起動時.png)
 
 #### 1.3.3 Windows OpenSSH の確認
 
@@ -681,7 +682,7 @@ WinSCP を使用して、開発 PC と Raspberry Pi Zero W 間でファイル転
 
 ![z1_WinSCP_ログイン画面2](images/z1_WinSCP_login2.png)
 
-4. 接続後、左ペインに Raspberry Pi Zero W 側のファイル一覧が表示されることを確認する。
+4. 接続後、右ペインに Raspberry Pi Zero W 側のファイル一覧が表示されることを確認する。
 
 5. 開発 PC 側で任意のテキストファイルを作成する。
 
@@ -1993,7 +1994,7 @@ GDB を使用するために、Raspberry Pi Zero W への SSH 接続と、デバ
 
 開発 PC から SSH を使用して Raspberry Pi Zero W に接続する。
 
-Tera Term で SSH 接続する方法については、[1 開発環境構築](#1-開発環境構築)の**SSH 接続**を参照する。
+Tera Term で SSH 接続する方法については、[1.3.2 teraterm の確認](#132-teraterm-の確認)の**SSH 接続**を参照する。
 
 **デバッグ対象のディレクトリへ移動**
 
@@ -2254,7 +2255,7 @@ info registers
 
 pthreadの基本的な仕組みと関数の使い方を確認し、複数のスレッドで処理を実行するプログラムを作成する。
 
-あわせて、スレッド間のデータ共有と排他制御について学習する。
+あわせて、スレッド間のデータ共有と排他制御について記載する。
 
 pthread（POSIX Threads）とは、Linux などの OS でマルチスレッド処理を実現するためのライブラリである。
 
@@ -2669,7 +2670,7 @@ sequenceDiagram
 
 #### 9.4.4 ビルドと書込み
 
-[題材 1](#1021-題材 1--led-点滅)と同様の手順で題材 5 のソースコードのビルドと書込みを行う。
+[題材 1](#41-題材-1--led-点滅)と同様の手順で題材 5 のソースコードのビルドと書込みを行う。
 
 #### 9.4.5 動作確認
 
@@ -2928,7 +2929,7 @@ int main(void)
 ##### シーケンス図
 <details>
 
-<summary></summary>
+<summary>詳細</summary>
 
 ```mermaid
 sequenceDiagram
@@ -3067,7 +3068,7 @@ pthread では、mutex を使用して排他制御を行う。
 
 #### 9.5.4 ビルドと書込み
 
-[題材 1](#1021-題材 1--led-点滅)と同様の手順で題材 6 のソースコードのビルドと書込みを行う。
+[題材 1](#41-題材-1--led-点滅)と同様の手順で題材 6 のソースコードのビルドと書込みを行う。
 
 #### 9.5.5 動作確認
 
