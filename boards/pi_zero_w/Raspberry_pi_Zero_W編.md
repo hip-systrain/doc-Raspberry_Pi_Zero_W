@@ -450,6 +450,8 @@ Raspberry Pi 上で C 言語のプログラムをビルド・デバッグする�
 | GDB      | プログラムのデバッグに使用する。 |
 | libgpiod | GPIO の操作に使用する。          |
 
+インストール手順を行う上で、前提条件として[1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認)の手順が完了していることとする。
+
 1. [1.3.2 TeraTerm の確認](#132-teraterm-の確認) を参照し、Raspberry Pi Zero W に SSH 接続する。
 
 2. 次のコマンドを実行して、パッケージ情報を更新する。
@@ -508,143 +510,147 @@ Raspberry Pi Zero W でプログラムを実行するために、microSD カー�
 
 2. Raspberry Pi Imager を起動する。
 
-![Raspberry Pi Imager(1)](images/z1_RaspberryPiImagerStart(1).png)
+    ![Raspberry Pi Imager(1)](images/z1_RaspberryPiImagerStart(1).png)
 
 3. 「Device」 画面が開かれ、Raspberry Pi Zero を選択する。
 
-![Raspberry Pi Imager(1)](images/z1_ImagerDeviceSelect.png)
+    ![Raspberry Pi Imager(1)](images/z1_ImagerDeviceSelect.png)
 
 4. 次へをクリックする。
 
-![Raspberry Pi Imager(1)](images/z1_ImagerDeviceSelectNext.png)
+    ![Raspberry Pi Imager(1)](images/z1_ImagerDeviceSelectNext.png)
 
 5. 「OS」画面が開かれ、Raspberry Pi OS (32-bit) を選択する。
 
-![Raspberry Pi Imager(2)](images/z1_ImagerOsSelect.png)
+    ![Raspberry Pi Imager(2)](images/z1_ImagerOsSelect.png)
 
 6. 次へをクリックする。
 
-![Raspberry Pi Imager(2)](images/z1_ImagerOsSelectNext.png)
+    ![Raspberry Pi Imager(2)](images/z1_ImagerOsSelectNext.png)
 
 7. 「ストレージ」画面が開かれ、表示されているストレージデバイスを選択する。
 
-![Raspberry Pi Imager(3)](images/z1_ImagerSelectSDHC.png)
+    ![Raspberry Pi Imager(3)](images/z1_ImagerSelectSDHC.png)
 
 7.  Exclude system drives のチェックをつける。
 
-![Raspberry Pi Imager(3)](images/z1_ImagerCheckExcludeSystemDrives.png)
+    ![Raspberry Pi Imager(3)](images/z1_ImagerCheckExcludeSystemDrives.png)
 
 8. 次へをクリックする。
 
-![Raspberry Pi Imager(3)](images/z1_ImagerStorageNext.png)
+    ![Raspberry Pi Imager(3)](images/z1_ImagerStorageNext.png)
 
 9. 任意の hostname を設定する。
 
-![Raspberry Pi Imager(4)](images/動確_1.1_RasPiOS(4).png)
+    ![Raspberry Pi Imager(4)](images/動確_1.1_RasPiOS(4).png)
 
-> 注意 : ホスト名は SSH 接続するときに使用するため、控えておく。
+    > 注意 : ホスト名は SSH 接続するときに使用するため、控えておく。
 
 10. 次へをクリックする。
 
-![Raspberry Pi Imager(4)](images/z1_ImagerHostnameNext.png)
+    ![Raspberry Pi Imager(4)](images/z1_ImagerHostnameNext.png)
 
 11. 「Localisation」画面が開かれ、次のロケーションを設定する。
 
-| 項目 |設定|
-| -------------------- | ------------- |
-| Capital city         | Tokyo (Japan) |
-| Time Zone            | Asia/Tokyo    |
-| キーボードレイアウト | jp            |
+    | 項目 |設定|
+    | -------------------- | ------------- |
+    | Capital city         | Tokyo (Japan) |
+    | Time Zone            | Asia/Tokyo    |
+    | キーボードレイアウト | jp            |
 
-![Raspberry Pi Imager(5)](images/動確_1.1_RasPiOS(5).png)
+    ![Raspberry Pi Imager(5)](images/動確_1.1_RasPiOS(5).png)
 
 12. 次へをクリックする。
 
-![Raspberry Pi Imager(5)](images/z1_ImagerLocationNext.png)
+    ![Raspberry Pi Imager(5)](images/z1_ImagerLocationNext.png)
 
 13. 「User」画面が開かれ、任意のユーザー名とパスワードを設定する。
 
-![Raspberry Pi Imager(6)](images/動確_1.1_RasPiOS(6).png)
+    ![Raspberry Pi Imager(6)](images/動確_1.1_RasPiOS(6).png)
 
-> 注意 : ユーザー名、パスワードには空白は含めない。
+    > 注意 : ユーザー名、パスワードには空白は含めない。
 
-> 注意 : ユーザー名・パスワードは SSH 接続するときに使用するため、控えておく。
+    > 注意 : ユーザー名・パスワードは SSH 接続するときに使用するため、控えておく。
 
 14. 次へをクリックする。
 
-![Raspberry Pi Imager(6)](images/z1_ImagerUsernameNext.png)
+    ![Raspberry Pi Imager(6)](images/z1_ImagerUsernameNext.png)
 
 15. 「Wi-Fi」画面が開かれ、SSID とパスワードを入力する。<br>
 SSID とパスワードは講師から受け取る。
 
-![Raspberry Pi Imager(7)](images/動確_1.1_RasPiOS(7).png)
+    ![Raspberry Pi Imager(7)](images/動確_1.1_RasPiOS(7).png)
 
 16. 次へをクリックする。
 
-![Raspberry Pi Imager(7)](images/z1_ImagerWi-FiNext.png)
+    ![Raspberry Pi Imager(7)](images/z1_ImagerWi-FiNext.png)
 
 17. 「SSH authentication」画面が開かれ、SSH を有効化する。
-
-![Raspberry Pi Imager(8)](images/動確_1.1_RasPiOS(08).png)
+    ![Raspberry Pi Imager(8)](images/動確_1.1_RasPiOS(08).png)
 
 18. 次へをクリックする。
 
-![Raspberry Pi Imager(8)](images/z1_ImagerSshNext.png)
+    ![Raspberry Pi Imager(8)](images/z1_ImagerSshNext.png)
 
 19. 「Raspberry Pi Connect」画面が開かれ、Raspberry Pi Connect を無効化する。
 
-![Raspberry Pi Imager(09)](images/動確_1.1_RasPiOS(09).png)
+    ![Raspberry Pi Imager(09)](images/動確_1.1_RasPiOS(09).png)
 
 20. 次へをクリックする。
 
-![Raspberry Pi Imager(09)](images/z1_ImagerConnectNext.png)
+    ![Raspberry Pi Imager(09)](images/z1_ImagerConnectNext.png)
 
 21. WRITE をクリックする。
-
-![Raspberry Pi Imager(10)](images/z1_ImagerWrite.png)
+    ![Raspberry Pi Imager(10)](images/z1_ImagerWrite.png)
 
 22. I UNDERSTAND, ERASE AND WRITE をクリックする。
 
-![Raspberry Pi Imager(11)](images/z1_ImagerUnderstandAndWrite.png)
+    ![Raspberry Pi Imager(11)](images/z1_ImagerUnderstandAndWrite.png)
 
-> 確認 : Write complete! と表示されれば OS の書き込み成功。
+    > 確認 : Write complete! と表示されれば OS の書き込み成功。
 
-   ![Raspberry Pi Imager(12)](images/z1_ImagerFinn.png)
+    ![Raspberry Pi Imager(12)](images/z1_ImagerFinn.png)
 
 #### 1.3.2 TeraTerm の確認
 
 開発 PC とマイコンを SSH 通信で接続し、データの送受信や確認をするために使用する。
 
-**SSH 接続**
+**SSH 接続**<br>
+SSH の接続手順を行う前の準備として、[1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認)の OS 書き込み時に設定した SSID の Wi-Fi に接続する。
+
 
 1. 開発 PC で Tera Term を起動する。
 
 2. 「新しい接続」画面で「TCP/IP」を選択する。
 
-![z1_teraterm_新しい接続_TCPIPを選択](images/z1_teraterm_新しい接続_TCPIPを選択.png)
+    ![z1_teraterm_新しい接続_TCPIPを選択](images/z1_teraterm_新しい接続_TCPIPを選択.png)
 
-3. ホストに Raspberry Pi Zero W のホスト名または IP アドレスを入力する。
+3. ホストに[1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認)で設定したホスト名を入力する。
 
-![z1_teraterm_新しい接続_ホスト名入力](images/z1_teraterm_新しい接続_ホスト名入力.png)
+    ![z1_teraterm_新しい接続_ホスト名入力](images/z1_teraterm_新しい接続_ホスト名入力.png)
 
 4. サービスに「SSH」を選択する。
 
-![z1_teraterm_新しい接続_sshを選択](images/z1_teraterm_新しい接続_sshを選択.png)
+    ![z1_teraterm_新しい接続_sshを選択](images/z1_teraterm_新しい接続_sshを選択.png)
 
 5. TCP ポートに「22」を入力する。
 
-![z1_teraterm_新しい接続_tcpポートを設定](images/z1_teraterm_新しい接続_tcpポートを設定.png)
+    ![z1_teraterm_新しい接続_tcpポートを設定](images/z1_teraterm_新しい接続_tcpポートを設定.png)
 
 6. 「OK」をクリックする。
 
-![z1_teraterm_新しい接続_okクリック](images/z1_teraterm_新しい接続_okクリック.png)
+    ![z1_teraterm_新しい接続_okクリック](images/z1_teraterm_新しい接続_okクリック.png)
 
-7. SSH 認証画面で、Raspberry Pi Imager で設定したユーザー名とパスワードを入力する。
+7. SSH 認証画面で、[1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認)で設定したユーザー名とパスワードを入力する。
 
-![z1_teraterm_ssh認証](images/z1_teraterm_ssh認証.png)
+    ![z1_teraterm_ssh認証](images/z1_teraterm_ssh認証.png)
 
-> 確認 : SSH 認証後、ターミナル上部が［未接続］になっていなければ接続成功。<br>
-![z1_teratermラズパイ起動時](images/z1_teratermラズパイ起動時.png)
+7. 「OK」をクリックする。
+
+    ![z1_teraterm_ssh認証](images/z1_teraterm_ssh_ok.png)
+
+    > 確認 : SSH 認証後、ターミナル上部にユーザー名とホスト名が表示されていれば接続成功。<br>
+    ![z1_teratermラズパイ起動時](images/z1_teratermラズパイ起動時.png)
 
 #### 1.3.3 Windows OpenSSH の確認
 
