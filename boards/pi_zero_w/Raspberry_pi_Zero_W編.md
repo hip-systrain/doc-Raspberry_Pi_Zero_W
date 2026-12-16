@@ -774,7 +774,7 @@ Raspberry Pi Zero W と開発 PC を CH340E でつなぎ、Tera Term でシリ�
 
 メス－メスのジャンパワイヤを 2 本使用する。IoT 学習 HAT を取り付けた状態で作業する場合は、HAT 側の 40 ピン端子に配線する。
 
-1. Raspberry Pi Zero W が起動している場合は、[第1章「開発環境構築」](#1-開発環境構築)の【電源の切り方】に従ってシャットダウンする。
+1. Raspberry Pi Zero W が起動している場合は、[1. 開発環境構築](#1-開発環境構築)の【電源の切り方】に従ってシャットダウンする。
 
     >確認 : Raspberry Pi Zero W の電源ケーブルと、CH340E を開発 PC につなぐ USB ケーブルが外れていることを確認する。
 
@@ -807,7 +807,7 @@ Raspberry Pi Zero W と開発 PC を CH340E でつなぎ、Tera Term でシリ�
 
 2. ［新しい接続］画面を開く。<br>![alt text](images/z1_image-1.png)
 
-3. [1.3.2 TeraTerm の確認](#132-teratermの確認)の**SSH 接続**に従い、SSH 接続する。
+3. [1.3.2 TeraTerm の確認](#132-teraterm-の確認)の**SSH 接続**に従い、SSH 接続する。
    > 確認: 次のようなウィンドウが開けば成功。以下このウィンドウを **SSH 画面**と呼ぶ。
    ![SSH 接続確認](images/z1_image_1_1.png)
 
