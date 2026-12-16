@@ -267,11 +267,11 @@ Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をイン
 
 [Raspberry Pi 公式ソフトウェアページ](https://www.raspberrypi.com/software/)
 
-2. `Download for Windows` をクリックして Windows 用の Raspberry Pi Imager をダウンロードする。
+2. **Download for Windows** をクリックして Windows 用の Raspberry Pi Imager をダウンロードする。
 
 ![Raspberry Pi Imager ダウンロード画面](images/z1_RaspberryPiImagerDownload.png)
 
-3. ダウンロードした**imager_2.0.12.exe**をダブルクリックする。
+3. ダウンロードした **imager_2.0.12.exe** をダブルクリックする。
 
 ![Raspberry Pi Imager ダブルクリック](images/z1_RaspberryPiImagerClc.png)
 
