@@ -3124,7 +3124,7 @@ pthread では、mutex を使用して排他制御を行う。
 
 本研修で使用する Python のバージョンは `Python 3.13.x` である。
 
-[TeraTerm の確認 - SSH 接続](#132-teraterm-の確認)を参考に、TeraTerm 経由で SSH 接続した Raspberry Pi Zero W 上で次のコマンドを実行する。
+[TeraTerm の確認 - SSH 接続](#132-teraterm-の確認)を参考に、Tera Term 経由で SSH 接続した Raspberry Pi Zero W 上で次のコマンドを実行する。
 
 ```bash
 python --version
