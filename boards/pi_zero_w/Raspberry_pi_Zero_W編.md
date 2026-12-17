@@ -3549,9 +3549,9 @@ if __name__ == '__main__':
 
 **④実行:** [題材1](#1021-題材-1-led-点滅)と同様にプログラムをRaspberry Pi上に転送し、Raspberry Pi 上にて次のコマンドを実行する。
 
-    ```bash
+```bash
     python no3.py
-    ```
+```
 
 **⑤動作確認:**
 
