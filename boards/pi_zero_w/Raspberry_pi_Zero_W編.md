@@ -3731,6 +3731,8 @@ if __name__ == '__main__':
     main()
 ```
 
+</details>
+
 **④実行:** [題材1](#1021-題材-1-led-点滅)と同様にプログラムを Raspberry Pi 上に転送し、Raspberry Pi 上にて次のコマンドを実行する
 
     ```bash
@@ -3828,6 +3830,8 @@ def main():
 if __name__ == '__main__':
     main()
 ```
+
+</details>
 
 **④実行:** [題材1](#1021-題材-1-led-点滅)と同様にプログラムを Raspberry Pi 上に転送し、 Raspberry Pi 上にて次のコマンドを実行する。
 
