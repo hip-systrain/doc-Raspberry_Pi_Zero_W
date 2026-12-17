@@ -3480,8 +3480,8 @@ python no2.py
 
 #### 10.2.3 題材 3: UART 出力
 
-**①作るもの:** IoT 学習 HAT の白スイッチを 1 回押すごとに、Raspberry Pi Zero W が押した回数を UART で送信する。開発 PC のシリアル受信画面には `Count:1`、`Count:2` の順に表示される。
-**②配線:** [4.3 題材 3: UART 出力](#43-題材-3--uart-出力)を参考にすること。
+**①作るもの:** IoT 学習 HAT の白スイッチを 1 回押すごとに、Raspberry Pi Zero W が押した回数を UART で送信する。開発 PC のシリアル受信画面には `Count:1`、`Count:2` の順に表示される。<br>
+**②配線:** [4.3 題材 3: UART 出力](#43-題材-3--uart-出力)を参考にすること。<br>
 **③プログラム:**
 
 1. 開発 PC の VS Code で、作業フォルダ ```python``` を開く。
@@ -3499,7 +3499,7 @@ import traceback
 import time
 
 SW1 = 24
-MESSEAGE = "ボタン押下検知"
+MESSAGE = "ボタン押下検知"
 count = 0
 
 button = Button(SW1, pull_up=False)
@@ -3679,13 +3679,16 @@ import threading
 import time
 import sys
 
-LED1 = 17                                                   # LED1のBCM番号の指定
-SW1 = 24                                                    # 白のタクトSW(SW1)
+# LED1のBCM番号の指定
+LED1 = 17
+# 白のタクトSW(SW1)                                                   
+SW1 = 24                                                    
 
 led = LED(LED1)
 button = Button(SW1, pull_up=False)
 
-def sw_check(stop_event):                                   #ボタン押下を監視する関数
+#ボタン押下を監視する関数
+def sw_check(stop_event):
     last_state = False
     while not stop_event.is_set():
         current_state = button.is_pressed
@@ -3694,7 +3697,8 @@ def sw_check(stop_event):                                   #ボタン押下を�
         last_state = current_state
         time.sleep(0.1)
 
-def led_check(stop_event):                                  #LED状態を監視する関数
+#LED状態を監視する関数
+def led_check(stop_event):
     led_state = False
     while not stop_event.is_set():
         led_state = not led_state
@@ -3706,24 +3710,32 @@ def led_check(stop_event):                                  #LED状態を監視�
         stop_event.wait(timeout=0.5)
         
 def main():
-    stop_event = threading.Event()                         #イベント停止フラグ(初期値はFalse)を新規作成する
-    thread1 = threading.Thread(target=sw_check,            #スレッド生成(スイッチ監視)
+    #イベント停止フラグ(初期値はFalse)を新規作成する
+    stop_event = threading.Event()
+    #スレッド生成(スイッチ監視)
+    thread1 = threading.Thread(target=sw_check,            
                                args=(stop_event,))
-    thread2 = threading.Thread(target=led_check,           #スレッド生成(LED状態を監視)
+    #スレッド生成(LED状態を監視)
+    thread2 = threading.Thread(target=led_check,
                                args=(stop_event,))
     
     try:
         print("Ctrl+C:プログラム終了\n")
-        thread1.start()                                     #スレッド開始(スイッチ監視)
-        thread2.start()                                     #スレッド開始(LED状態を監視)
+        #スレッド開始(スイッチ監視)
+        thread1.start()
+        #スレッド開始(LED状態を監視)
+        thread2.start()                                     
         while True:
             time.sleep(1)
-    except KeyboardInterrupt:                               #Ctrl+C押下時の処理
+    #Ctrl+C押下時の処理
+    except KeyboardInterrupt:
         print("\n動作を終了します。")
         stop_event.set()
-        thread1.join()                                      #スレッド停止(スイッチ監視)
+        #スレッド停止(スイッチ監視)
+        thread1.join()
+        #スレッド停止(LED状態を監視)
         thread2.join()   
-        led.close()                                         #スレッド停止(LED状態を監視)
+        led.close()
         button.close()
         sys.exit()
 
@@ -3735,9 +3747,9 @@ if __name__ == '__main__':
 
 **④実行:** [題材1](#1021-題材-1-led-点滅)と同様にプログラムを Raspberry Pi 上に転送し、Raspberry Pi 上にて次のコマンドを実行する
 
-    ```bash
+```bash
     python no5.py
-    ```
+```
 
 **⑤動作確認:**
 
@@ -3767,33 +3779,38 @@ import queue
 import time
 import sys
 
-LED1 = 17                                                   # LED1のBCM番号の指定
-SW1 = 24                                                    # 白のタクトSW(SW1)
+# LED1のBCM番号の指定
+LED1 = 17
+# 白のタクトSW(SW1)                                                   
+SW1 = 24                                                    
 led = LED(LED1)
 button = Button(SW1, pull_up=False)
 
 interval = [0.5, 0.2, 1.0]
 
-def sw_check(stop_event, cmd_queue):                        # スイッチ押下監視関数
+# スイッチ押下監視関数
+def sw_check(stop_event, cmd_queue):
     raw = 1
     last_state = False
     while not stop_event.is_set():
         current_state = button.is_pressed
         if current_state and not last_state :
             print(f"ボタン押下検知\n点灯間隔:{interval[raw]}秒\n")
-            cmd_queue.put(interval[raw])                   #キューにプッシュ
+            #キューにプッシュ
+            cmd_queue.put(interval[raw])                   
             raw = (raw + 1) % len(interval)
         last_state = current_state
         time.sleep(0.1)
         
-
-def led_check(stop_event, cmd_queue):                       # LED状態監視関数
+# LED状態監視関数
+def led_check(stop_event, cmd_queue):                       
     led_state = False
     current_interval = interval[0]
     last_toggle = time.monotonic()
     while not stop_event.is_set():
         try:
-            new_interval = cmd_queue.get(timeout=0.05)     #キューから取得する(0.05秒おきに現在の点灯間隔を取得する)
+            #キューから取得する(0.05秒おきに現在の点灯間隔を取得する)
+            new_interval = cmd_queue.get(timeout=0.05)     
             current_interval = new_interval            
         except queue.Empty:
             pass
@@ -3804,25 +3821,34 @@ def led_check(stop_event, cmd_queue):                       # LED状態監視関
             last_toggle = time.monotonic()
         
 def main():
-    stop_event = threading.Event()                         #イベント停止フラグ(初期値はFalse)を新規作成する
-    cmd_queue  = queue.Queue()                             #スレッド間通信用のキューを生成
-    thread1 = threading.Thread(target=sw_check,            #スレッド生成(スイッチ監視)
+    #イベント停止フラグ(初期値はFalse)を新規作成する
+    stop_event = threading.Event()
+    #スレッド間通信用のキューを生成
+    cmd_queue  = queue.Queue()
+    #スレッド生成(スイッチ監視)                             
+    thread1 = threading.Thread(target=sw_check,            
                                args=(stop_event, cmd_queue))
-    thread2 = threading.Thread(target=led_check,           #スレッド生成(LED状態監視)
+    #スレッド生成(LED状態監視)
+    thread2 = threading.Thread(target=led_check,           
                                args=(stop_event, cmd_queue))
     
     try:
         print("Ctrl+C:プログラム終了\n")
-        thread1.start()                                     #スレッド開始(スイッチ監視)
-        thread2.start()                                     #スレッド開始(LED状態監視)
+        #スレッド開始(スイッチ監視)
+        thread1.start()                                     
+        #スレッド開始(LED状態監視)
+        thread2.start()                                     
         while True:
             time.sleep(1)
-    except KeyboardInterrupt:                               #Ctrl+C押下時の処理
+    #Ctrl+C押下時の処理
+    except KeyboardInterrupt:                               
         print("\n動作を終了します。")
     finally:
         stop_event.set()
-        thread1.join()                                      #スレッド停止(スイッチ監視)
-        thread2.join()                                      #スレッド停止(LED状態監視)
+        #スレッド停止(スイッチ監視)
+        thread1.join()
+        #スレッド停止(LED状態監視)                                      
+        thread2.join()                                      
         led.close()                                   
         button.close()
         sys.exit()
