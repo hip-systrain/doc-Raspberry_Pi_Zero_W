@@ -1547,6 +1547,7 @@ IoT 学習 HAT の白スイッチを押した回数を開発 PC に表示。
 
    ```c
    #define _POSIX_C_SOURCE 200809L
+   #define _DEFAULT_SOURCE
 
    #include <gpiod.h>
    #include <stdio.h>
