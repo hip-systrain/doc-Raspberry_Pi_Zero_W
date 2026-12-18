@@ -3170,6 +3170,7 @@ sudo apt install -y python3-gpiozero python3-serial
 解凍したフォルダ```lhat5_20240520\lhat5```を
 WinSCP を使い Raspberry Pi へドラッグ・アンド・ドロップする。
 ![winscp転送](images/sample_tensou.png)
+※ここでは、ユーザーフォルダの直下に ```sandbox``` というフォルダを作成し、そこに ```lhat5``` をフォルダごとコピーしている。
 
 >確認:次の Python ファイルが存在することを確認する
 > - buzzer5.py (ブザーのテスト)
@@ -3208,7 +3209,7 @@ python ledtest5.py
 python sw1test5.py
 ```
 
-> 確認: SW1 (白スイッチ)が押されるたびに CLI 上に "Trigger SW Detected!" と表示されることを確認する。<br>
+> 確認: SW1 (白スイッチ)が押すと CLI 上に "Trigger SW Detected!" と表示され、3色の LED が赤、黄、緑の順に点灯することを確認する。<br>
 > ![SW1テスト](images/sw1test.png)
 
 #### 10.1.3 Python プログラムのデバッグ
