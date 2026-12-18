@@ -393,7 +393,7 @@ Windows 11 環境では Windows OpenSSH がインストール済みのため、�
 
 [WinSCP 公式](https://winscp.net/download/WinSCP-6.5.5-Setup.exe/download)
 
-2. DOWNLOAD をクリックして、**WinSCP-6.5.5-Setup.exe** をダウンロードする。
+2. DOWNLOAD をクリックし、**WinSCP-6.5.5-Setup.exe** をダウンロードする。
 
 ![WinSCPダウンロード画面](images/z1_WinScpDownload.png) 
 
@@ -401,18 +401,18 @@ Windows 11 環境では Windows OpenSSH がインストール済みのため、�
 
 ![WinSCPダウンロード選択画面](images/z1_WinScpDownLoadSelect.png) 
 
-1. 「インストールモードの選択」画面が開かれ、**現在のユーザー用にインストール(M)(推奨)** をクリックする。<br>
+1. 「インストールモードの選択」画面が開かれた後、**現在のユーザー用にインストール(M)(推奨)** をクリックする。<br>
 ![winscp インストールモードの選択画面](images/z1_WinSCPInstallMode.png)  
 
-4. 「使用許諾契約書の同意」画面が開かれ、許諾(A)をクリックする。
+4. 「使用許諾契約書の同意」画面が開かれた後、許諾(A)をクリックする。
 
 ![使用許諾契約書画面](images/z1_WinScpLicense.png) 
 
-5. 「セットアップ形式」画面が開かれ、次へ(N) をクリックする。
+5. 「セットアップ形式」画面が開かれた後、標準的なインストール(T) (推奨) を選択し、 次へ(N) をクリックする。
 
 ![セットアップ形式画面](images/z1_WinScpSetupStlye.png) 
 
-6. 「ユーザの初期設定」画面が開かれ、コマンダーを選択する。
+6. 「ユーザの初期設定」画面が開かれた後、コマンダーを選択する。
 
 ![コマンダー](images/z1_コマンダー.png)
 
@@ -420,7 +420,7 @@ Windows 11 環境では Windows OpenSSH がインストール済みのため、�
 
 ![コマンダーnext](images/z1_コマンダーnext.png)
 
-8. 「インストール準備完了」画面が開かれ、インストール(I)をクリックする。
+8. 「インストール準備完了」画面が開かれた後、インストール(I)をクリックする。
 
 ![インストール準備完了画面](images/z1_WinScpSetupOk.png) 
 
@@ -515,7 +515,7 @@ sudo apt install -y libgpiod-dev
 > 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
 
 > 確認 : インストールが完了し、エラーが表示されなければ成功。
-
+> ![インストール結果](images/devtool_install.png)
 
 ### 1.2 ドライバのインストール
 
@@ -748,9 +748,13 @@ WinSCP の確認を行う前の準備として、[1.3.1 Raspberry Pi Imager の�
 
 4. 接続後、右ペインに Raspberry Pi Zero W 側のファイル一覧が表示されることを確認する。
 
+![winscp_起動](images/winscp_launch.png)
+
 5. 開発 PC 側で任意のテキストファイルを作成する。
 
 6. 作成したファイルを Raspberry Pi Zero W 側へ転送する。
+
+![winscp転送](images/sample_tensou.png)
 
 7. 転送先にファイルが表示されることを確認する。
 
@@ -787,7 +791,7 @@ Visual Studio Code を使用して、ソースファイルの作成・編集が�
 
 #### 1.3.6 Raspberry Pi 側の確認
 
-Raspberry Pi Zero W でプログラムのビルドやデバッグを行うために必要な開発ツール、および I2C が使用できる状態になっていることを確認する。
+Raspberry Pi Zero W でプログラムのビルドやデバッグを行うために必要な開発ツールが使用できる状態になっていることを確認する。
 
 Raspberry Pi 側の確認を行う前の準備として、[1. 開発環境構築](#1-開発環境構築)の【電源の入れ方】を参照し、Raspberry Pi Zero W の電源を入れる。
 
