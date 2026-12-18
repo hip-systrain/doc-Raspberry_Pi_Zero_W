@@ -129,11 +129,6 @@
 
 この章では、Raspberry Pi Zero W でプログラム開発を行うために必要な環境を構築する。
 
-環境構築のため、次の手順を記載する。
-- 電源の入れ方
-- 電源の切り方
-- I2C の設定
-
 この手順書で使用するツールのインストール手順と確認を行う章を次に記載する。
 
 | ツール                                 | インストール手順                                                                    | 確認                                                                |
@@ -360,7 +355,7 @@ Raspberry Pi 上で C 言語のプログラムをビルド・デバッグする�
 
 インストール手順を行う上で、前提条件として[1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認)の手順が完了していることとする。
 
-1. [1. 開発環境構築](#1-開発環境構築) の【電源の入れ方】を参照し、Raspberry Pi Zero W の電源を入れる。
+1. [1.3.8 電源の入れ方と切り方の確認](#138-電源の入れ方と切り方の確認) の【電源の入れ方】を参照し、Raspberry Pi Zero W の電源を入れる。
 
 2. [1.3.2 TeraTerm の確認](#132-teraterm-の確認) を参照し、Raspberry Pi Zero W に SSH 接続する。
 
@@ -534,7 +529,7 @@ SSID とパスワードは講師から受け取る。
 
 SSH の接続手順を行う前の準備として、[1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認)の OS 書き込み時に設定した SSID の Wi-Fi に接続する。
 
-[1. 開発環境構築](#1-開発環境構築)の【電源の入れ方】を参照し、Raspberry Pi Zero W の電源を入れる。
+[1.3.8 電源の入れ方と切り方の確認](#138-電源の入れ方と切り方の確認)の【電源の入れ方】を参照し、Raspberry Pi Zero W の電源を入れる。
 
 1. 開発 PC で Tera Term を起動する。
 
@@ -572,60 +567,6 @@ SSH の接続手順を行う前の準備として、[1.3.1 Raspberry Pi Imager �
 
     > 確認 : SSH 認証後、ターミナル上部にユーザー名とホスト名が表示されていれば接続成功。<br>
     ![z1_teratermラズパイ起動時](images/z1_teratermラズパイ起動時.png)
-
-##### 電源操作
-
-**【電源の入れ方】**
-
-Raspberry Pi Zero W を使用するために、電源の入れ方を記載する。
-
-**事前準備**
-
-- [1.3.1 Raspberry Pi Imager の確認](#131-Raspberry-Pi-Imager-の確認)が完了していること。
-- [1.3.2 TeraTerm の確認](#132-TeraTerm-の確認)が完了していること。
-
-**実施手順**
-
-1. OS を書き込んだ microSD カードを Raspberry Pi Zero W に挿入する。
-
-2. USB ケーブルを電源用 USB 端子（PWR IN）に接続する。
-
-3. Raspberry Pi Zero W 本体の緑色 LED が点灯することを確認する。
-
-    > 確認 : Raspberry Pi Zero W 本体の緑色 LED が点灯していれば成功。<br>
-    ![電源On](images/z1_RasPiPwrOn(1).png)
-
-**【電源の切り方】**
-
-Raspberry Pi Zero W を使用するために、電源の切り方を記載する。
-
-**事前準備**
-
-- [1.3.1 Raspberry Pi Imager の確認](#131-Raspberry-Pi-Imager-の確認)が完了していること。
-- [1.3.2 TeraTerm の確認](#132-TeraTerm-の確認)が完了していること。
-
-**実施手順**
-
-1. Raspberry Pi Zero W に SSH 接続する。
-
-2. SSH 画面で次のコマンドを実行する。
-
-```bash
-sudo shutdown -h now
-```
-
-> 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
-
-3. Raspberry Pi Zero W 本体の緑色 LED が消灯することを確認する。
-
-    > 確認 : Raspberry Pi Zero W 本体の緑色 LED が消灯していれば成功。<br>
-    ![電源On](images/z1_RasPiPwrOff(1).png)
-
-4. Raspberry Pi Zero W 本体の緑色 LED が消灯したことを確認してから、USB ケーブルを取り外す。
-
-    > 注意 : LED が点灯中に USB ケーブルを取り外すと、microSD カード内のデータが破損するおそれがある。必ず LED が消灯してから USB ケーブルを取り外す。
-
-
 
 ##### I2C の設定
 
@@ -693,8 +634,6 @@ ls /dev/i2c*
  > 確認 : `/dev/i2c-1` などのデバイスファイルが表示されれば成功。<br>
  ![I2C デバイス確認画面](images/z1_TeraTermCheckI2Cdiv.png) 
 
-
-
 **I2C 接続機器の確認**
 
 I2C 対応機器を接続している場合は、次のコマンドで接続機器のアドレスを確認する。
@@ -730,7 +669,7 @@ WinSCP を使用して、開発 PC と Raspberry Pi Zero W 間でファイル転
 
 WinSCP の確認を行う前の準備として、[1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認)の OS 書き込み時に設定した SSID の Wi-Fi に接続する。
 
-[1. 開発環境構築](#1-開発環境構築)の【電源の入れ方】を参照し、Raspberry Pi Zero W の電源を入れる。
+[1.3.8 電源の入れ方と切り方の確認](#138-電源の入れ方と切り方の確認)を参照し、Raspberry Pi Zero W の電源を入れる。
 
 1. WinSCP を起動する。
 
@@ -799,7 +738,7 @@ Visual Studio Code を使用して、ソースファイルの作成・編集が�
 
 Raspberry Pi Zero W でプログラムのビルドやデバッグを行うために必要な開発ツールが使用できる状態になっていることを確認する。
 
-Raspberry Pi 側の確認を行う前の準備として、[1. 開発環境構築](#1-開発環境構築)の【電源の入れ方】を参照し、Raspberry Pi Zero W の電源を入れる。
+Raspberry Pi 側の確認を行う前の準備として、[1.3.8 電源の入れ方と切り方の確認](#138-電源の入れ方と切り方の確認)を参照し、Raspberry Pi Zero W の電源を入れる。
 
 1. Tera Term を起動する。
 
@@ -855,6 +794,62 @@ CH340E USB シリアル変換モジュールが開発 PC 上で認識される�
     ![デバイスマネージャーの確認](images/z1_check_USBport.png)
 
     > 注意 : ドライバの名称や表示内容は、ドライバのバージョンによって異なる場合がある。
+
+#### 1.3.8 電源の入れ方と切り方の確認
+
+この節では、電源の入れ方と切り方を記載する。
+
+Raspberry Pi Zero W を正しく設定できていて、問題なく SSH 通信できることを確認する。
+
+**【電源の入れ方】**
+
+Raspberry Pi Zero W を使用するために、電源の入れ方を記載する。
+
+**事前準備**
+
+- [1.3.1 Raspberry Pi Imager の確認](#131-Raspberry-Pi-Imager-の確認)が完了していること。
+- [1.3.2 TeraTerm の確認](#132-TeraTerm-の確認)が完了していること。
+
+**実施手順**
+
+1. OS を書き込んだ microSD カードを Raspberry Pi Zero W に挿入する。
+
+2. USB ケーブルを電源用 USB 端子（PWR IN）に接続する。
+
+3. Raspberry Pi Zero W 本体の緑色 LED が点灯することを確認する。
+
+    > 確認 : Raspberry Pi Zero W 本体の緑色 LED が点灯していれば成功。<br>
+    ![電源On](images/z1_RasPiPwrOn(1).png)
+
+**【電源の切り方】**
+
+Raspberry Pi Zero W を使用するために、電源の切り方を記載する。
+
+**事前準備**
+
+- [1.3.1 Raspberry Pi Imager の確認](#131-Raspberry-Pi-Imager-の確認)が完了していること。
+- [1.3.2 TeraTerm の確認](#132-TeraTerm-の確認)が完了していること。
+
+**実施手順**
+
+1. Raspberry Pi Zero W に SSH 接続する。
+
+2. SSH 画面で次のコマンドを実行する。
+
+```bash
+sudo shutdown -h now
+```
+
+> 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
+
+3. Raspberry Pi Zero W 本体の緑色 LED が消灯することを確認する。
+
+    > 確認 : Raspberry Pi Zero W 本体の緑色 LED が消灯していれば成功。<br>
+    ![電源On](images/z1_RasPiPwrOff(1).png)
+
+4. Raspberry Pi Zero W 本体の緑色 LED が消灯したことを確認してから、USB ケーブルを取り外す。
+
+    > 注意 : LED が点灯中に USB ケーブルを取り外すと、microSD カード内のデータが破損するおそれがある。必ず LED が消灯してから USB ケーブルを取り外す。
 
 ## 2. シリアルターミナルの使い方
 
