@@ -3253,7 +3253,7 @@ q
 
 pdb のデバッグでは、デバッグ対象の Python ソースコードに 関数 ```breakpoint()``` を追加し、ブレークポイントを設定する。
 
-1. 次のプログラムと同様に breakpoint() を設定する。
+1. 先ほど実行したプログラム sw1test5.py に次のプログラムと同様の箇所に breakpoint() を設定する。
 
 <details>
     <summary>sw1test5.py</summary>
