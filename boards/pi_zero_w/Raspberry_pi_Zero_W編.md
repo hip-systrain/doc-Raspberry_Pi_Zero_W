@@ -182,7 +182,7 @@ Raspberry Pi Zero W を使用するために、電源の切り方を記載する
 
 1. Raspberry Pi Zero W に SSH 接続する。
 
-2. 次のコマンドを実行する。
+2. SSH 画面で次のコマンドを実行する。
 
 ```bash
 sudo shutdown -h now
@@ -218,7 +218,7 @@ Raspberry Pi Zero W で I2C 通信を行うために、I2C を有効化する。
 
 2. Raspberry Pi Zero W に SSH 接続する。
 
-3. 次のコマンドを実行する。
+3. SSH 画面で次のコマンドを実行する。
 
 ```bash
 sudo raspi-config
@@ -256,7 +256,7 @@ sudo reboot
 
 1. Raspberry Pi Zero W に SSH 接続する。
 
-2. 次のコマンドを実行する。
+2. SSH 画面で次のコマンドを実行する。
 
 ```bash
 ls /dev/i2c*
@@ -709,7 +709,7 @@ Windows OpenSSH がインストールされ、使用できることを確認す�
 
 1. コマンドプロンプトを起動する。
 
-2. 次のコマンドを実行する。
+2. コマンドプロンプトのターミナルで次のコマンドを実行する。
 
 ```cmd
 ssh -V
