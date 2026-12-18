@@ -74,7 +74,7 @@
 - Raspberry Pi Zero W の接続方法とプロジェクトの作成
 - Raspberry Pi Zero W を用いたプログラムの作成・動作確認
 
-手順どおりに進められない場合や、エラーが発生した場合は、トラブルシューティングを参照すること。
+手順どおりに進められない場合や、エラーが発生した場合は、[トラブルシューティング](#7-トラブルシューティング)を参照すること。
 
 ### 0.2 必要な機材
 
@@ -83,12 +83,12 @@
 | Raspberry Pi Zero W <br> <img src="images/z1_RaspberryPiZeroW.jpg" alt="Raspberry Pi Zero W画像" width="150">              | 1台      | 開発対象のボード。                              |
 | IoT 学習 HAT キット <br> <img src="images/z1_IoT_HAT.jpg" alt="Raspberry Pi Zero W画像" width="150">                | 1個      | LED、スイッチ、ブザー、LCD の制御に使用する。                 |
 | microSD カード（16 GB 以上）<br> <img src="images/z1_microSD.webp" alt="Raspberry Pi Zero W画像" width="150">        | 1枚      | OS とプログラムの保存に使用する。                    |
-| USB ケーブル（micro-B） <br> <img src="images/micro-B.jpg" alt="Raspberry Pi Zero W画像" width="150">    | 1式      | Raspberry Pi Zero W への給電に使用する。             |
+| USB ケーブル（micro-B） <br> <img src="images/micro-B.jpg" alt="Raspberry Pi Zero W画像" width="150">    | 1本      | Raspberry Pi Zero W への給電に使用する。             |
 | CH340E USB シリアル変換モジュール <br> <img src="images/z1_CH340E.jpg" alt="Raspberry Pi Zero W画像" width="150">| 1個 | 開発 PC とRaspberry Pi Zero W 間のシリアル通信に使用する。 |
 | ジャンパワイヤ（メス-メス）<br> <img src="images/z1_JumperWire.jpg" alt="Raspberry Pi Zero W画像" width="150">      | 2本      | Raspberry Pi Zero W と CH340E の接続に使用する。       |
 | USB ケーブル（Type-C）<br> <img src="images/z1_TypeC.jpg" alt="Raspberry Pi Zero W画像" width="150">            | 1本      | CH340E と PC の接続に使用する。                        |
 
-> 確認 : IoT 学習 HAT キットは Raspberry Pi Zero W にかぶせて使用する。<br>次のようにつながっていれば成功。<br>
+> 確認 : IoT 学習 HAT キットは Raspberry Pi Zero W に取り付けて使用する。<br>次のようにつながっていれば成功。<br>
    ![z1_IoT-HAT+Pi](images/z1_IoT-HAT+Pi.jpg)
 
 ### 0.3 前提知識・事前準備
@@ -106,7 +106,7 @@
 
 #### 0.3.2 事前準備
 
-- 開発用 PC を用意する。
+- 開発 PC を用意する。
 - [0.2 必要な機材](#02-必要な機材) に記載された機材がすべて揃っていることを確認する。
 - Raspberry Pi Zero W に接続する Wi-Fi が 2.4 GHz に対応していることを確認する。
 
