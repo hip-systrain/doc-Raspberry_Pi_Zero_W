@@ -391,22 +391,22 @@ sudo apt install -y libgpiod-dev
 
 1. 次のリンクより、WCH の公式ドライバダウンロードページにアクセスする。
 
-[WCH の公式ドライバダウンロードページ](https://www.wch.cn/downloads/CH341SER_EXE.html)
+    [WCH の公式ドライバダウンロードページ](https://www.wch.cn/downloads/CH341SER_EXE.html)
 
 2. CH340E に対応する **CH341SER.EXE** をダウンロードする。
 
-![CH340E 用のインストーラをダウンロード](images/z1_CH340EDownload.png)
+    ![CH340E 用のインストーラをダウンロード](images/z1_CH340EDownload.png)
 
 3. ダウンロードした **CH341SER.EXE** をダブルクリックする。
 
-![CH341SERダウンロード選択画面](images/z1_CH341SERDownLoadSelect.png)  
+    ![CH341SERダウンロード選択画面](images/z1_CH341SERDownLoadSelect.png)  
 
 4. 「DriverSetup(X64)」画面が開かれ、INSTALL をクリックする。
 
-![z1_DriverSetupInstall.png](images/z1_CH340DriverSetupInstall.png)
+    ![z1_DriverSetupInstall.png](images/z1_CH340DriverSetupInstall.png)
 
- > 確認 : The driver is successfully Pre-installed in advance! と表示されればインストール成功。<br>
- ![z1_CH340E_InstallOk.png](images/z1_CH340E_InstallOk.png)
+    > 確認 : The driver is successfully Pre-installed in advance! と表示されればインストール成功。<br>
+    ![z1_CH340E_InstallOk.png](images/z1_CH340E_InstallOk.png)
 
 
 
@@ -424,7 +424,7 @@ Raspberry Pi Zero W でプログラムを実行するために、microSD カー�
 
     ![Raspberry Pi Imager(1)](images/z1_RaspberryPiImagerStart(1).png)
 
-3. 「Device」 画面が開かれ、Raspberry Pi Zero を選択する。
+3. 「**Device**」 画面が開かれ、Raspberry Pi Zero を選択する。
 
     ![Raspberry Pi Imager(1)](images/z1_ImagerDeviceSelect.png)
 
@@ -432,7 +432,7 @@ Raspberry Pi Zero W でプログラムを実行するために、microSD カー�
 
     ![Raspberry Pi Imager(1)](images/z1_ImagerDeviceSelectNext.png)
 
-5. 「OS」画面が開かれ、Raspberry Pi OS (32-bit) を選択する。
+5. 「**OS**」画面が開かれ、Raspberry Pi OS (32-bit) を選択する。
 
     ![Raspberry Pi Imager(2)](images/z1_ImagerOsSelect.png)
 
@@ -440,7 +440,7 @@ Raspberry Pi Zero W でプログラムを実行するために、microSD カー�
 
     ![Raspberry Pi Imager(2)](images/z1_ImagerOsSelectNext.png)
 
-7. 「ストレージ」画面が開かれ、表示されているストレージデバイスを選択する。
+7. 「**ストレージ**」画面が開かれ、表示されているストレージデバイスを選択する。
 
     ![Raspberry Pi Imager(3)](images/z1_ImagerSelectSDHC.png)
 
@@ -462,13 +462,13 @@ Raspberry Pi Zero W でプログラムを実行するために、microSD カー�
 
     ![Raspberry Pi Imager(4)](images/z1_ImagerHostnameNext.png)
 
-12. 「Localisation」画面が開かれ、次のロケーションを設定する。
+12.  **「 Customisation: Localisation 」** 画面が開かれ、次のロケーションを設定する。<br>
 
-    | 項目 |設定|
-    | -------------------- | ------------- |
-    | Capital city         | Tokyo (Japan) |
-    | Time Zone            | Asia/Tokyo    |
-    | キーボードレイアウト | jp            |
+| 項目 |設定|
+| -------------------- | ------------- |
+| Capital city         | Tokyo (Japan) |
+| Time Zone            | Asia/Tokyo    |
+| キーボードレイアウト | jp            |
 
     ![Raspberry Pi Imager(5)](images/動確_1.1_RasPiOS(5).png)
 
@@ -476,19 +476,16 @@ Raspberry Pi Zero W でプログラムを実行するために、microSD カー�
 
     ![Raspberry Pi Imager(5)](images/z1_ImagerLocationNext.png)
 
-14. 「User」画面が開かれ、任意のユーザー名とパスワードを設定する。
+14.  **「 Customisation: Choose username 」** 画面が開かれ、任意のユーザー名とパスワードを設定する。<br>    ![Raspberry Pi Imager(6)](images/動確_1.1_RasPiOS(6).png)
+> 注意 : ユーザー名、パスワードには空白は含めない。<br>
 
-    ![Raspberry Pi Imager(6)](images/動確_1.1_RasPiOS(6).png)
-
-    > 注意 : ユーザー名、パスワードには空白は含めない。
-
-    > 注意 : ユーザー名・パスワードは SSH 接続するときに使用するため、控えておく。
+> 注意 : ユーザー名・パスワードは SSH 接続するときに使用するため、控えておく。
 
 15. 次へをクリックする。
 
     ![Raspberry Pi Imager(6)](images/z1_ImagerUsernameNext.png)
 
-16. 「Wi-Fi」画面が開かれ、SSID とパスワードを入力する。<br>
+16. **「 Customisation: Choose Wi-Fi 」** 画面が開かれ、SSID とパスワードを入力する。<br>
 SSID とパスワードは講師から受け取る。
 
     ![Raspberry Pi Imager(7)](images/動確_1.1_RasPiOS(7).png)
@@ -497,22 +494,21 @@ SSID とパスワードは講師から受け取る。
 
     ![Raspberry Pi Imager(7)](images/z1_ImagerWi-FiNext.png)
 
-18. 「SSH authentication」画面が開かれ、SSH を有効化する。
+18.  **「 Customisation: SSH authentication 」** 画面が開かれ、SSH を有効化する。
     ![Raspberry Pi Imager(8)](images/動確_1.1_RasPiOS(08).png)
 
 19. 次へをクリックする。
 
     ![Raspberry Pi Imager(8)](images/z1_ImagerSshNext.png)
 
-20. 「Raspberry Pi Connect」画面が開かれ、Raspberry Pi Connect を無効化する。
-
+20.  **「 Customisation: Raspberry Pi Connect 」** 画面が開かれ、Raspberry Pi Connect を無効化する。<br>
     ![Raspberry Pi Imager(09)](images/動確_1.1_RasPiOS(09).png)
 
 21. 次へをクリックする。
 
     ![Raspberry Pi Imager(09)](images/z1_ImagerConnectNext.png)
 
-22. WRITE をクリックする。
+22.  **「 Write image 」** 画面で WRITE をクリックする。
     ![Raspberry Pi Imager(10)](images/z1_ImagerWrite.png)
 
 23. I UNDERSTAND, ERASE AND WRITE をクリックする。
@@ -520,7 +516,6 @@ SSID とパスワードは講師から受け取る。
     ![Raspberry Pi Imager(11)](images/z1_ImagerUnderstandAndWrite.png)
 
     > 確認 : Write complete! と表示されれば OS の書き込み成功。
-
     ![Raspberry Pi Imager(12)](images/z1_ImagerFinn.png)
 
 #### 1.3.2 TeraTerm の確認
