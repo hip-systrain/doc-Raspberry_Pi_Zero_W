@@ -3212,7 +3212,7 @@ pthread では、mutex を使用して排他制御を行う。
 
 #### 10.1.1 Python と外部ライブラリの確認・インストール
 
-本研修で使用する Python のバージョンは `Python 3.13.x` である。
+本研修で使用する Python のバージョンは `Python 3.13.5` である。
 
 [1.3.2 Tera Term の確認 - SSH 接続](#132-teraterm-の確認)を参考に、Tera Term 経由で SSH 接続した Raspberry Pi Zero W 上で次のコマンドを実行する。
 
@@ -3253,12 +3253,14 @@ WinSCP を使い Raspberry Pi へドラッグ・アンド・ドロップする�
 ※ここでは、ユーザーフォルダの直下に ```sandbox``` というフォルダを作成し、そこに ```lhat5``` をフォルダごとコピーしている。
 
 >確認:次の Python ファイルが存在することを確認する
-> - buzzer5.py (ブザーのテスト)
-> - lcdtest5.py ( LCD のテスト ※ [I2C の設定を有効化にしていない場合(1. 開発環境構築 - I2C の設定参照)](#1-開発環境構築)と、同一ディレクトリに display.py が入ってないと動かないので確認すること)
-> - display.py ( LCD を制御するために必要な Python ライブラリ集)
-> - ledtest5.py ( LED のテスト)
-> - sw1test5.py ( SW1 ※白スイッチのテスト)
+> - buzzer5.py  : ブザーのテスト
+> - lcdtest5.py : LCD のテスト
+> - display.py    : LCD を制御するために必要な Python ライブラリ集
+> - ledtest5.py : LED のテスト
+> - sw1test5.py : 白スイッチ(SW1)のテスト
 > ![winscp転送_確認](images/sample_tensou_confirm.png)
+
+※ [I2C の設定を有効化にしていない場合(1. 開発環境構築 - I2C の設定参照)](#1-開発環境構築)と、同一ディレクトリに display.py が入ってないと動かないので確認すること)
 
 転送が完了したら、Raspberry Pi 上で次のコマンドを実行する
 
