@@ -3259,15 +3259,15 @@ WinSCP を使い Raspberry Pi へドラッグ・アンド・ドロップする�
 
 >確認:次の Python ファイルが存在することを確認する
 > - buzzer5.py  : ブザーのテスト
-> - lcdtest5.py : LCD のテスト
-> - display.py    : LCD を制御するために必要な Python ライブラリ集
+> - lcdtest5.py : LCD(液晶ディスプレイ) のテスト
+> - display.py    : LCD(液晶ディスプレイ) を制御するために必要な Python ライブラリ集
 > - ledtest5.py : LED のテスト
 > - sw1test5.py : 白スイッチ(SW1)のテスト
 > ![winscp転送_確認](images/sample_tensou_confirm.png)
 
 > 注意 : [I2C の設定を有効化にしていない場合(1. 開発環境構築 - I2C の設定参照)](#1-開発環境構築)と、同一ディレクトリに display.py が入ってないと動かないので確認すること)
 
-転送が完了したら、Raspberry Pi 上で次のコマンドを実行する
+転送が完了したら、ファイルを配置した Raspberry Pi 上のディレクトリ内で次のコマンドを実行する
 
 ``` bash
 python buzzer5.py
@@ -3282,7 +3282,7 @@ python buzzer5.py
 python lcdtest5.py
 ```
 
-> 確認: LCD のバックライトが点灯すること、LCD に "Welcome IoTLHAT" と表示されることを確認する。
+> 確認: LCD(液晶ディスプレイ) のバックライトが点灯すること、LCD に "Welcome IoTLHAT" と表示されることを確認する。
 >![LCDテスト](images/lcdtest.png)
 
 ``` bash
@@ -3296,7 +3296,7 @@ python ledtest5.py
 python sw1test5.py
 ```
 
-> 確認: SW1 (白スイッチ)が押すと CLI 上に "Trigger SW Detected!" と表示され、3色の LED が赤、黄、緑の順に点灯することを確認する。<br>
+> 確認: SW1 (白スイッチ)が押されると Tera Term 上に "Trigger SW Detected!" と表示され、3色の LED が赤、黄、緑の順に点灯することを確認する。<br>
 > ![SW1テスト](images/sw1test.png)
 
 #### 10.1.3 Python プログラムのデバッグ
