@@ -162,50 +162,50 @@ Raspberry Pi Zero W に OS を書き込むため、Raspberry Pi Imager をイン
 
 1. 次のリンクより、Raspberry Pi 公式ソフトウェアページにアクセスする。
 
-[Raspberry Pi 公式ソフトウェアページ](https://www.raspberrypi.com/software/)
+    [Raspberry Pi 公式ソフトウェアページ](https://www.raspberrypi.com/software/)
 
 2. **Download for Windows** をクリックして Windows 用の Raspberry Pi Imager をダウンロードする。
 
-![Raspberry Pi Imager ダウンロード画面](images/z1_RaspberryPiImagerDownload.png)
+    ![Raspberry Pi Imager ダウンロード画面](images/z1_RaspberryPiImagerDownload.png)
 
 3. ダウンロードした **imager_2.0.12.exe** をダブルクリックする。
 
-![Raspberry Pi Imager ダブルクリック](images/z1_RaspberryPiImagerClc.png)
+    ![Raspberry Pi Imager ダブルクリック](images/z1_RaspberryPiImagerClc.png)
 
 4. 「Select Setup Language」画面が開かれ、インストール中に使用する言語として、 English を選択する。
 
-![z1_RaspberryPiImagerLanguageEnglish](images/z1_RaspberryPiImagerLanguageEnglish.png)
+    ![z1_RaspberryPiImagerLanguageEnglish](images/z1_RaspberryPiImagerLanguageEnglish.png)
 
 5. OK をクリックする。
 
-![z1_RaspberryPiImagerLanguageEnglish](images/z1_RaspberryPiImagerLanguageEnglishOk.png)
+    ![z1_RaspberryPiImagerLanguageEnglish](images/z1_RaspberryPiImagerLanguageEnglishOk.png)
 
 6. 「Welcome to the Raspberry Pi Imager Setup Wizard」画面が開かれ、 Next をクリックする。
 
-![z1_WelcomeToTheRaspberryPiLmagerSetupWizard](images/z1_WelcomeToTheRaspberryPiLmagerSetupWizard.png)
+    ![z1_WelcomeToTheRaspberryPiLmagerSetupWizard](images/z1_WelcomeToTheRaspberryPiLmagerSetupWizard.png)
 
 7. 「License Agreement」画面が開かれ、 I accept the agreement を選択する。
 
-![z1_WelcomeToTheRaspberryPiLmagerSetupWizard](images/z1_LicenseAgreement.png)
+    ![z1_WelcomeToTheRaspberryPiLmagerSetupWizard](images/z1_LicenseAgreement.png)
 
 8. Next をクリックする。
 
-![z1_WelcomeToTheRaspberryPiLmagerSetupWizard](images/z1_LicenseAgreementNext.png)
+    ![z1_WelcomeToTheRaspberryPiLmagerSetupWizard](images/z1_LicenseAgreementNext.png)
 
 9. 「Select Destination Location」画面が開かれ、 Next をクリックする。
 
-![z1_Select_Destination_Location](images/z1_Select_Destination_Location.png)
+    ![z1_Select_Destination_Location](images/z1_Select_Destination_Location.png)
 
 10. 「Select Additional Tasks」画面が開かれ、 Next をクリックする。
 
-![z1_Select_Destination_Location](images/z1_Select_Additional_Tasks.png)
+    ![z1_Select_Destination_Location](images/z1_Select_Additional_Tasks.png)
 
 11. 「このデバイス ソフトウェアをインストールしますか?」画面が開かれ、インストール(I) をクリックする。
 
-![z1_ImagerSoftInstall](images/z1_ImagerSoftInstall.png)
+    ![z1_ImagerSoftInstall](images/z1_ImagerSoftInstall.png)
 
-> 確認 : 「Completing the Raspberry Pi Imager SetupWizard」画面が表示されればインストール成功。<br>
-![z1_Completing_the_Raspberry_Pi_Imager_Setup_Wizard](images/z1_Completing_the_Rasberry_Pi_Imager_Setup_Wizard.png)
+    > 確認 : 「Completing the Raspberry Pi Imager SetupWizard」画面が表示されればインストール成功。<br>
+    ![z1_Completing_the_Raspberry_Pi_Imager_Setup_Wizard](images/z1_Completing_the_Rasberry_Pi_Imager_Setup_Wizard.png)
 
 #### 1.1.2 TeraTerm のインストール
 この節では、開発 PC と Raspberry Pi Zero W を SSH 接続し、コマンド操作を行うため、データの送受信や確認をするために使用する TeraTerm のインストール手順を記載する。<br>
@@ -257,41 +257,41 @@ Windows 11 環境では Windows OpenSSH がインストール済みのため、�
 
 1. 次のリンクより、 WinSCP の公式ダウンロードページにアクセスする。
 
-[WinSCP 公式](https://winscp.net/download/WinSCP-6.5.5-Setup.exe/download)
+    [WinSCP 公式](https://winscp.net/download/WinSCP-6.5.5-Setup.exe/download)
 
 2. DOWNLOAD をクリックし、**WinSCP-6.5.5-Setup.exe** をダウンロードする。
 
-![WinSCPダウンロード画面](images/z1_WinScpDownload.png) 
+    ![WinSCPダウンロード画面](images/z1_WinScpDownload.png) 
 
 3. ダウンロードした **WinSCP-6.5.5-Setup.exe** をダブルクリックする。
 
-![WinSCPダウンロード選択画面](images/z1_WinScpDownLoadSelect.png) 
+    ![WinSCPダウンロード選択画面](images/z1_WinScpDownLoadSelect.png) 
 
 1. 「インストールモードの選択」画面が開かれた後、**現在のユーザー用にインストール(M)(推奨)** をクリックする。<br>
-![winscp インストールモードの選択画面](images/z1_WinSCPInstallMode.png)  
+    ![winscp インストールモードの選択画面](images/z1_WinSCPInstallMode.png)  
 
 4. 「使用許諾契約書の同意」画面が開かれた後、許諾(A)をクリックする。
 
-![使用許諾契約書画面](images/z1_WinScpLicense.png) 
+    ![使用許諾契約書画面](images/z1_WinScpLicense.png) 
 
 5. 「セットアップ形式」画面が開かれた後、標準的なインストール(T) (推奨) を選択し、 次へ(N) をクリックする。
 
-![セットアップ形式画面](images/z1_WinScpSetupStlye.png) 
+    ![セットアップ形式画面](images/z1_WinScpSetupStlye.png) 
 
 6. 「ユーザの初期設定」画面が開かれた後、コマンダーを選択する。
 
-![コマンダー](images/z1_コマンダー.png)
+    ![コマンダー](images/z1_コマンダー.png)
 
 7. 次へ(N) をクリックする。
 
-![コマンダーnext](images/z1_コマンダーnext.png)
+    ![コマンダーnext](images/z1_コマンダーnext.png)
 
 8. 「インストール準備完了」画面が開かれた後、インストール(I)をクリックする。
 
-![インストール準備完了画面](images/z1_WinScpSetupOk.png) 
+    ![インストール準備完了画面](images/z1_WinScpSetupOk.png) 
 
-> 確認 : WinSCP セットアップウィザードの完了が表示されればインストール成功。<br>
-![インストール完了画面](images/z1_WinScpInstallOk.png) 
+    > 確認 : WinSCP セットアップウィザードの完了が表示されればインストール成功。<br>
+    ![インストール完了画面](images/z1_WinScpInstallOk.png) 
 
 #### 1.1.5 Visual Studio Code のインストール
 
@@ -301,46 +301,46 @@ Visual Studio Code（以下、VS Code）は、プログラムの作成や編集�
 
 1. 次のリンクより、 VS Code の公式ダウンロードページにアクセスする。
 
-[Visual Studio Code ダウンロードページ](https://code.visualstudio.com/download)
+    [Visual Studio Code ダウンロードページ](https://code.visualstudio.com/download)
 
 2. Windows 用の **VSCodeUserSetup-x64-1.148.0.exe** を選択し、ダウンロードする。
 
-![インストーラをダウンロード](images/z1_VsCodeDownload.png) 
+    ![インストーラをダウンロード](images/z1_VsCodeDownload.png) 
 
 3. ダウンロードした **VSCodeUserSetup-x64-1.148.0.exe** をダブルクリックする。
 
-![インストーラを実行](images/z1_VsCodeDownLoadSelect.png) 
+    ![インストーラを実行](images/z1_VsCodeDownLoadSelect.png) 
 
 4. 「使用許諾契約書の同意」画面が開かれ、同意する(A)をクリックする。
 
-![使用許諾契約書を確認](images/z1_VsCodeLicense.png) 
+    ![使用許諾契約書を確認](images/z1_VsCodeLicense.png) 
 
 5. 次へ(N) をクリックする。
 
-![使用許諾契約書を確認next](images/z1_VsCodeLicenseNext.png) 
+    ![使用許諾契約書を確認next](images/z1_VsCodeLicenseNext.png) 
 
 6. 「インストール先の指定」画面が開かれ、次へ(N) をクリックする。
 
-![インストール先を選択](images/z1_VsCodeInstallLocate.png) 
+    ![インストール先を選択](images/z1_VsCodeInstallLocate.png) 
 
 7. 「スタートメニューフォルダーの指定」画面が開かれ、次へ(N) をクリックする。
 
-![スタートメニューフォルダーを選択](images/z1_VsCodeStartMenu.png) 
+    ![スタートメニューフォルダーを選択](images/z1_VsCodeStartMenu.png) 
 
 8. 「追加タスクの選択」画面が開かれ、次へ(N) をクリックする。
 
-![追加タスクを選択](images/z1_VsCodeAddTask.png) 
+    ![追加タスクを選択](images/z1_VsCodeAddTask.png) 
 
 9. 「GitHub Copilot CLI」画面が開かれ、次へ(N) をクリックする。
 
-![GitHubCopilot確認](images/z1_VsCodeGitHubCopilot.png)
+    ![GitHubCopilot確認](images/z1_VsCodeGitHubCopilot.png)
 
 10. 「インストール準備完了」画面が開かれ、インストール(I) をクリックする。
 
-![インストール画面](images/z1_VsCodeSetupOK.png)
+    ![インストール画面](images/z1_VsCodeSetupOK.png)
 
-> 確認 : Visual Studio Code セットアップウィザードの完了が表示されればインストール成功。<br>
-![インストール完了画面](images/z1_VsCodeInstallOK.png) 
+    > 確認 : Visual Studio Code セットアップウィザードの完了が表示されればインストール成功。<br>
+    ![インストール完了画面](images/z1_VsCodeInstallOK.png) 
 
 #### 1.1.6 Raspberry Pi 側のインストール
 
@@ -357,31 +357,31 @@ Raspberry Pi 上で C 言語のプログラムをビルド・デバッグする�
 
 インストール手順を行う上で、前提条件として[1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認)の手順が完了していることとする。
 
-1. [1.3.8 電源の入れ方と切り方の確認](#138-電源の入れ方と切り方の確認) の【電源の入れ方】を参照し、Raspberry Pi Zero W の電源を入れる。
+1. [電源の入れ方](#電源の入れ方)の手順に従い、Raspberry Pi Zero W の電源を入れる。
 
 2. [1.3.2 TeraTerm の確認](#132-teraterm-の確認) を参照し、Raspberry Pi Zero W に SSH 接続する。
 
 3. 次のコマンドを実行して、パッケージ情報を更新する。
 
-```bash
-sudo apt update
-```
+    ```bash
+    sudo apt update
+    ```
 
-> 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
+    > 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
 
 4. 次のコマンドを実行して、開発ツールをインストールする。
 
-```bash
-sudo apt install -y build-essential
-```
+    ```bash
+    sudo apt install -y build-essential
+    ```
 
-```bash
-sudo apt install -y libgpiod-dev
-```
-> 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
+    ```bash
+    sudo apt install -y libgpiod-dev
+    ```
+    > 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
 
-> 確認 : インストールが完了し、エラーが表示されなければ成功。
-> ![インストール結果](images/devtool_install.png)
+    > 確認 : インストールが完了し、エラーが表示されなければ成功。
+    > ![インストール結果](images/devtool_install.png)
 
 ### 1.2 ドライバのインストール
 
@@ -470,11 +470,10 @@ Raspberry Pi Zero W でプログラムを実行するために、microSD カー�
 | Time Zone            | Asia/Tokyo    |
 | キーボードレイアウト | jp            |
 
-    ![Raspberry Pi Imager(5)](images/動確_1.1_RasPiOS(5).png)
+![Raspberry Pi Imager(5)](images/動確_1.1_RasPiOS(5).png)
 
 13. 次へをクリックする。
-
-    ![Raspberry Pi Imager(5)](images/z1_ImagerLocationNext.png)
+![Raspberry Pi Imager(5)](images/z1_ImagerLocationNext.png)
 
 14.  **「 Customisation: Choose username 」** 画面が開かれ、任意のユーザー名とパスワードを設定する。<br>    ![Raspberry Pi Imager(6)](images/動確_1.1_RasPiOS(6).png)
 > 注意 : ユーザー名、パスワードには空白は含めない。<br>
@@ -522,11 +521,11 @@ SSID とパスワードは講師から受け取る。
 
 開発 PC とマイコンを SSH 通信で接続し、データの送受信や確認をするために使用する。
 
-##### SSH 接続
+#### SSH 接続
 
 SSH の接続手順を行う前の準備として、[1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認)の OS 書き込み時に設定した SSID の Wi-Fi に接続する。
 
-[1.3.8 電源の入れ方と切り方の確認](#138-電源の入れ方と切り方の確認)の【電源の入れ方】を参照し、Raspberry Pi Zero W の電源を入れる。
+[電源の入れ方](#電源の入れ方)の手順に従い、Raspberry Pi Zero W の電源を入れる。
 
 1. 開発 PC で Tera Term を起動する。
 
@@ -665,7 +664,7 @@ WinSCP を使用して、開発 PC と Raspberry Pi Zero W 間でファイル転
 
 WinSCP の確認を行う前の準備として、[1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認)の OS 書き込み時に設定した SSID の Wi-Fi に接続する。
 
-[1.3.8 電源の入れ方と切り方の確認](#138-電源の入れ方と切り方の確認)を参照し、Raspberry Pi Zero W の電源を入れる。
+[電源の入れ方](#電源の入れ方)を参照し、Raspberry Pi Zero W の電源を入れる。
 
 1. WinSCP を起動する。
 
@@ -734,7 +733,7 @@ Visual Studio Code を使用して、ソースファイルの作成・編集が�
 
 Raspberry Pi Zero W でプログラムのビルドやデバッグを行うために必要な開発ツールが使用できる状態になっていることを確認する。
 
-Raspberry Pi 側の確認を行う前の準備として、[1.3.8 電源の入れ方と切り方の確認](#138-電源の入れ方と切り方の確認)を参照し、Raspberry Pi Zero W の電源を入れる。
+Raspberry Pi 側の確認を行う前の準備として、[電源の入れ方](#電源の入れ方)を参照し、Raspberry Pi Zero W の電源を入れる。
 
 1. Tera Term を起動する。
 
@@ -797,7 +796,7 @@ CH340E USB シリアル変換モジュールが開発 PC 上で認識される�
 
 Raspberry Pi Zero W を正しく設定できていて、問題なく使用できることを確認する。
 
-**【電源の入れ方】**
+#### **【電源の入れ方】**
 
 Raspberry Pi Zero W を使用するために、電源の入れ方を記載する。
 
@@ -817,7 +816,7 @@ Raspberry Pi Zero W を使用するために、電源の入れ方を記載する
     > 確認 : Raspberry Pi Zero W 本体の緑色 LED が点灯していれば成功。<br>
     ![電源On](images/z1_RasPiPwrOn(1).png)
 
-**【電源の切り方】**
+#### **【電源の切り方】**
 
 Raspberry Pi Zero W を使用するために、電源の切り方を記載する。
 
@@ -832,11 +831,11 @@ Raspberry Pi Zero W を使用するために、電源の切り方を記載する
 
 2. SSH 画面で次のコマンドを実行する。
 
-```bash
-sudo shutdown -h now
-```
+    ```bash
+    sudo shutdown -h now
+    ```
 
-> 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
+    > 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
 
 3. Raspberry Pi Zero W 本体の緑色 LED が消灯することを確認する。
 
@@ -868,7 +867,7 @@ sudo shutdown -h now
 
 メス－メスのジャンパワイヤを 2 本使用する。IoT 学習 HAT を取り付けた状態で作業する場合は、HAT 側の 40 ピン端子に配線する。
 
-1. Raspberry Pi Zero W が起動している場合は、[1. 開発環境構築](#1-開発環境構築)の【電源の切り方】に従ってシャットダウンする。
+1. Raspberry Pi Zero W が起動している場合は、[電源の切り方](#電源の切り方)に従ってシャットダウンする。
 
     >確認 : Raspberry Pi Zero W の電源ケーブルと、CH340E を開発 PC につなぐ USB ケーブルが外れていることを確認する。
 
@@ -889,7 +888,7 @@ sudo shutdown -h now
 
    ![CH340E を開発 PC に USB 接続する](images/z1_2_1_2_04.png)
 
-5. [1. 開発環境構築](#1-開発環境構築)の**電源の入れ方**に従って、Raspberry Pi Zero W を起動する
+5. [電源の入れ方](#電源の入れ方)に従って、Raspberry Pi Zero W を起動する
 
 #### 2.1.3 Tera Term の起動と接続
 
