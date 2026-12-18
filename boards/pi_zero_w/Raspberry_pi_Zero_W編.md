@@ -1282,8 +1282,9 @@ IoT 学習 HAT に搭載されている赤 LED を使用する。赤 LED は GPI
     }
     ```
 
-**④ ビルドと書込み**
+**④ ビルドと書込み**<br>
 
+配線を確認した後、Raspberry Pi Zero W の電源ケーブルをつないで起動する。
 
 1. 題材を実施する前の準備で転送した、 Raspberry Pi Zero W 側の `pi_zero_w` を WinSCP で開く。<br>
 ![alt text](images/z2_winscp_pi_pi_zero_w.png)
@@ -1459,7 +1460,9 @@ IoT 学習 HAT の白スイッチを押している間だけ赤 LED を点灯す
 
 
 
-**④ ビルドと書込み**
+**④ ビルドと書込み**<br>
+
+配線を確認した後、Raspberry Pi Zero W の電源ケーブルをつないで起動する。
 
 1. WinSCP の Raspberry Pi Zero W 側で、ホームフォルダにある `pi_zero_w` を開く。
 
@@ -1683,7 +1686,7 @@ IoT 学習 HAT の白スイッチを押した回数を開発 PC に表示。
    ```
 
 
-**④ ビルドと書込み**
+**④ ビルドと書込み**<br>
 
 配線を確認した後、Raspberry Pi Zero W の電源ケーブルをつないで起動する。WinSCP で Raspberry Pi Zero W に接続し、Tera Term で SSH 接続する。以下、Tera Term のこのウィンドウを **SSH 画面**と呼ぶ。
 
@@ -1891,7 +1894,9 @@ IoT 学習 HAT に搭載されている赤 LED を使用する。赤 LED は GPI
    ```
 
 
-**④ ビルドと書込み**
+**④ ビルドと書込み**<br>
+
+配線を確認した後、Raspberry Pi Zero W の電源ケーブルをつないで起動する。
 
 1. WinSCP の Raspberry Pi Zero W 側で、ホームフォルダにある `pi_zero_w` を開く。
 
