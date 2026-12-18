@@ -62,7 +62,7 @@
 | 0.40 | (2026/12/18) | 長島 翔 | 第10章の記載修正 |
 | 0.41 | (2026/12/18) | 熊谷 琉希 | 第4章の記載修正 |
 | 0.42 | (2026/12/18) | 熊谷 琉希 | 第0章の記載修正 |
-| 0.43 | (2026/12/18) | 谷口 亮太郎 | 第1章の記載修正 |
+| 0.43 | (2026/12/18) | 谷口 亮太郎 | 第0章/第1章の記載修正 |
 | 0.44 | (2026/12/18) | 長島 翔 | 第10章の記載修正 |
 ---
 
@@ -226,19 +226,19 @@ sudo raspi-config
 
 > 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
 
-4. 設定画面から「Interface Options」を選択する。
+4. 設定画面から「Interface Options」を矢印キーで選択する。
 
 ![tera_termログイン画面](images/z1_TeraTermInterfaceOptions.png)
 
-5. 「I2C」を選択する。
+5. 「I2C」を矢印キーで選択する。
 
 ![tera_termログイン画面](images/z1_TeraTermSelectI2C.png)
 
-6. Yes を選択して I2C を有効にする。
+6. Yes を矢印キーで選択して I2C を有効にする。
 
 ![tera_termログイン画面](images/z1_TeraTermI2C_Enable.png)
 
-7. Finish を選択して設定を終了する。
+7. Finish を矢印キーで選択して設定を終了する。
 
 ![tera_term設定画面](images/z1_TeraTermFinSetting.png)
 
@@ -249,6 +249,8 @@ sudo reboot
 ```
 
 > 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
+
+> 注意 : 再起動には数分かかる。
 
 **I2C デバイスの確認**
 
@@ -275,11 +277,9 @@ sudo i2cdetect -y 1
 
 > 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
 
+> 確認 : 接続した I2C 機器のアドレスが表示されれば成功<br>画像では0x3e のアドレスに機器が接続されているとわかる。
 ![I2Cアドレス確認](images/z1_TeraTermCheckI2CdivAddr.png) 
 
-> 確認 : 接続した I2C 機器のアドレスが表示されれば成功。
-
-> 注意 : I2C 機器を接続していない場合は、アドレスが表示されない。表示がないことだけを理由に、設定失敗と判断しない。
 
 ### 1.1 ツールのインストール
 
@@ -745,6 +745,8 @@ WinSCP の確認を行う前の準備として、[1.3.1 Raspberry Pi Imager の�
 
 ![z1_WinSCP_ログイン画面2](images/z1_WinSCP_login2.png)
 
+>注意 : SSH 接続時に「セキュリティ警告」画面が表示されることがある。接続(C) をクリックする。
+
 4. 接続後、右ペインに Raspberry Pi Zero W 側のファイル一覧が表示されることを確認する。
 
 5. 開発 PC 側で任意のテキストファイルを作成する。
@@ -800,11 +802,17 @@ Raspberry Pi 側の確認を行う前の準備として、[1. 開発環境構築
 gcc --version
 ```
 
+> 確認 : ツールのバージョンが表示されれば成功。<br>
+![z1_gcc_--version.png](images/z1_gcc_--version.png)
+
 4. GNU Make のバージョンを確認する。
 
 ```bash
 make --version
 ```
+
+> 確認 : ツールのバージョンが表示されれば成功。<br>
+![z1_make_--version.png](images/z1_make_--version.png)
 
 5. GDB のバージョンを確認する。
 
@@ -812,15 +820,17 @@ make --version
 gdb --version
 ```
 
+> 確認 : ツールのバージョンが表示されれば成功。<br>
+![z1_gdb_--version.png](images/z1_gdb_--version.png)
+
 6. libgpiod のバージョンを確認する。
 
 ```bash
 pkg-config --modversion libgpiod
 ```
 
-> 確認 : 各ツールのバージョンが表示されれば成功。
-
-![各ツールのバージョン確認](images/z1_checkToolVer.png)
+> 確認 : ツールのバージョンが表示されれば成功。<br>
+![z1_pkg-config_--modversion_libgpiod](images/z1_pkg-config_--modversion_libgpiod.png)
 
 #### 1.3.7 ドライバの確認
 
