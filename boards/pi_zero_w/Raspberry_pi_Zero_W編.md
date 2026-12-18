@@ -187,6 +187,8 @@ Raspberry Pi Zero W を使用するために、電源の切り方を記載する
 sudo shutdown -h now
 ```
 
+> 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
+
 3. Raspberry Pi Zero W 本体の緑色 LED が消灯することを確認する。
 
     > 確認 : Raspberry Pi Zero W 本体の緑色 LED が消灯していれば成功。<br>
@@ -221,6 +223,8 @@ Raspberry Pi Zero W で I2C 通信を行うために、I2C を有効化する。
 sudo raspi-config
 ```
 
+> 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
+
 4. 設定画面から「Interface Options」を選択する。
 
 ![tera_termログイン画面](images/z1_TeraTermInterfaceOptions.png)
@@ -242,6 +246,8 @@ sudo raspi-config
 ```bash
 sudo reboot
 ```
+
+> 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
 
 **I2C デバイスの確認**
 
@@ -265,6 +271,8 @@ I2C 対応機器を接続している場合は、次のコマンドで接続機�
 ```bash
 sudo i2cdetect -y 1
 ```
+
+> 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
 
 ![I2Cアドレス確認](images/z1_TeraTermCheckI2CdivAddr.png) 
 
@@ -491,6 +499,8 @@ Raspberry Pi 上で C 言語のプログラムをビルド・デバッグする�
 sudo apt update
 ```
 
+> 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
+
 4. 次のコマンドを実行して、開発ツールをインストールする。
 
 ```bash
@@ -500,6 +510,7 @@ sudo apt install -y build-essential
 ```bash
 sudo apt install -y libgpiod-dev
 ```
+> 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
 
 > 確認 : インストールが完了し、エラーが表示されなければ成功。
 
@@ -675,6 +686,10 @@ SSH の接続手順を行う前の準備として、[1.3.1 Raspberry Pi Imager �
 6. 「OK」をクリックする。
 
     ![z1_teraterm_新しい接続_okクリック](images/z1_teraterm_新しい接続_okクリック.png)
+
+    > 注意 : SSH 接続時に「セキュリティ警告」画面が表示されることがある。接続(C) をクリックする。
+
+    ![z1_TeraTerm_セキュリティ警告.png](images/z1_TeraTerm_セキュリティ警告.png)
 
 7. SSH 認証画面で、[1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認)で設定したユーザー名とパスワードを入力する。
 
@@ -950,6 +965,9 @@ Raspberry Pi Zero W と開発 PC を CH340E でつなぎ、Tera Term でシリ�
    ```bash
    sudo raspi-config
    ```
+
+   > 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
+
     次のようにパスワードを要求された場合は、[1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認)で設定したパスワードを入力しEnterを押下する。<br>
    ![SSH 画面で設定コマンドを実行する](images/z1_sudo_raspi_config.png)
 
@@ -996,13 +1014,16 @@ Raspberry Pi Zero W を再起動し、起動時のメッセージがシリアル
    ![シリアル受信画面を開いたままにする](images/z1_com_image.png)
 
 
-3. SSH 画面で、次のコマンドを実行する。<br>
-   ※このコマンドは SSH 接続を再起動するものである。
+2. SSH 画面で、次のコマンドを実行する。<br>
+   ※このコマンドは Raspberry Pi Zero W を再起動するものである。
 
    ```bash
    sudo reboot
    ```
-    次のようにパスワードを要求された場合は、[1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認)で設定したパスワードを入力しEnterを押下し、再起動するまで待機する。<br>
+
+   > 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
+
+    次のようにパスワードを要求された場合は、[1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認)で設定したパスワードを入力して Enter キーを押下し、再起動が完了するまで待機する。<br>
    ![alt text](images/z1_reboot.png)
 
     > 確認：再起動後、**シリアル受信画面**が次のようになっているか確認できたら成功。
@@ -3197,7 +3218,9 @@ python --version
 sudo apt install -y python3-gpiozero python3-serial
 ```
 
-> 確認: 下記実行結果のようにエラーが表示されず、外部ライブラリのバージョンやサマリーが表示されていれば成功。
+> 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
+
+> 確認 : 下記実行結果のようにエラーが表示されず、外部ライブラリのバージョンやサマリーが表示されていれば成功。
 > ![ライブラリインストール](images/library.png)
 
 ##### プロジェクトの作成
