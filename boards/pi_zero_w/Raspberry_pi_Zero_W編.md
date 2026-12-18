@@ -3610,7 +3610,7 @@ class UART:
         time.sleep(1)
     def send_serial(self, count):
         try:
-            print(MESSEAGE)
+            print(MESSAGE)
             data = f"Count:{count}\n".encode("utf-8")
             self.uartport.write(data)            
         except serial.SerialException:
