@@ -827,7 +827,7 @@ CH340E USB シリアル変換モジュールが開発 PC 上で認識される�
 
 ### 2.1 使用するツールと接続方法
 
-Raspberry Pi Zero W と開発 PC を CH340E でつなぎ、Tera Term でシリアル接続する。
+この節では、Raspberry Pi Zero W と開発 PC を CH340E でつなぎ、Tera Term でシリアル接続ための使用するツールと接続方法について記載する。<br>
 
 #### 2.1.1 使用するツールと機材
 
@@ -863,15 +863,11 @@ Raspberry Pi Zero W と開発 PC を CH340E でつなぎ、Tera Term でシリ�
 
    ![CH340E を開発 PC に USB 接続する](images/z1_2_1_2_04.png)
 
-5. Raspberry Pi Zero W に電源ケーブルを接続する。
-
-   ![Raspberry Pi Zero W に電源ケーブルを接続する](images/z1_2_1_2_05.png)
+5. [1. 開発環境構築](#1-開発環境構築)の**電源の入れ方**に従って、Raspberry Pi Zero W を起動する
 
 #### 2.1.3 Tera Term の起動と接続
 
 1. 開発 PC で Tera Term を起動する。
-
-   ![Tera Term を起動する](images/z1_2_1_3_01.png)
 
 2. ［新しい接続］画面を開く。<br>![alt text](images/z1_image-1.png)
 
@@ -939,7 +935,7 @@ Raspberry Pi Zero W と開発 PC を CH340E でつなぎ、Tera Term でシリ�
 
 #### 2.2.2 Raspberry Pi Zero W 側の UART 設定
 
-1. **SSH 画面**と**シリアル画面**の2つのウィンドウを開く。
+1. **SSH 画面**と**シリアル受信画面**の2つのウィンドウを開く。
 
    | SSH 画面 | シリアル受信画面 |
    |:-:|:-:|
@@ -996,18 +992,20 @@ Raspberry Pi Zero W を再起動し、起動時のメッセージがシリアル
    ![シリアル受信画面を開いたままにする](images/z1_com_image.png)
 
 
-3. SSH 画面で、次のコマンドを実行する。<br>
-   ※このコマンドは SSH 接続を再起動するものである。
+3. SSH 接続を再起動するため、 SSH 画面で次のコマンドを実行する。<br>
 
    ```bash
    sudo reboot
    ```
-    次のようにパスワードを要求された場合は、[1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認)で設定したパスワードを入力しEnterを押下し、再起動するまで待機する。<br>
+    > 注意：   このコマンドを実行すると **SSH 画面**が閉じられる。再起動中は、**シリアル受信画面**を開いた状態にしておくと再起動を確認することができる。
+
+    次のようにパスワードを要求された場合は、[1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認)で設定したパスワードを入力しEnterを押下し、再起動する。<br>
    ![alt text](images/z1_reboot.png)
 
-    > 確認：再起動後、**シリアル受信画面**が次のようになっているか確認できたら成功。
+
+
+    > 確認：再起動の確認は、**シリアル受信画面**で `login:` が確認できたら成功。
     ![シリアル受信画面で出力を確認する](images/z1_2_3_03_b.png)
-        [4.3 題材 3 : UART 出力](#43-題材-3--uart-出力)などに進む場合は、2.2.2 でプログラムから文字を送信する用途を選択し、シリアルコンソールを無効にしてから Raspberry Pi Zero W を再起動する。
 
 
 
