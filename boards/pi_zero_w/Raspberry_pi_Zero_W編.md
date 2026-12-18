@@ -151,138 +151,6 @@
 | --------------------------------- | -------------------------------------------------------- | ------------------------------------------- |
 | CH340E USB シリアル変換モジュール | [1.2 ドライバのインストール](#12-ドライバのインストール) | [1.3.7 ドライバの確認](#137-ドライバの確認) |
 
-**【電源の入れ方】**
-
-Raspberry Pi Zero W を使用するために、電源の入れ方を記載する。
-
-**事前準備**
-
-- [1.3.1 Raspberry Pi Imager の確認](#131-Raspberry-Pi-Imager-の確認)が完了していること。
-- [1.3.2 TeraTerm の確認](#132-TeraTerm-の確認)が完了していること。
-
-**実施手順**
-
-1. OS を書き込んだ microSD カードを Raspberry Pi Zero W に挿入する。
-
-2. USB ケーブルを電源用 USB 端子（PWR IN）に接続する。
-
-3. Raspberry Pi Zero W 本体の緑色 LED が点灯することを確認する。
-
-    > 確認 : Raspberry Pi Zero W 本体の緑色 LED が点灯していれば成功。<br>
-    ![電源On](images/z1_RasPiPwrOn(1).png)
-
-**【電源の切り方】**
-
-Raspberry Pi Zero W を使用するために、電源の切り方を記載する。
-
-**事前準備**
-
-- [1.3.1 Raspberry Pi Imager の確認](#131-Raspberry-Pi-Imager-の確認)が完了していること。
-- [1.3.2 TeraTerm の確認](#132-TeraTerm-の確認)が完了していること。
-
-**実施手順**
-
-1. Raspberry Pi Zero W に SSH 接続する。
-
-2. SSH 画面で次のコマンドを実行する。
-
-```bash
-sudo shutdown -h now
-```
-
-> 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
-
-3. Raspberry Pi Zero W 本体の緑色 LED が消灯することを確認する。
-
-    > 確認 : Raspberry Pi Zero W 本体の緑色 LED が消灯していれば成功。<br>
-    ![電源On](images/z1_RasPiPwrOff(1).png)
-
-4. Raspberry Pi Zero W 本体の緑色 LED が消灯したことを確認してから、USB ケーブルを取り外す。
-
-    > 注意 : LED が点灯中に USB ケーブルを取り外すと、microSD カード内のデータが破損するおそれがある。必ず LED が消灯してから USB ケーブルを取り外す。
-
-**【I2C の設定】**
-
-I2C は、センサーなどの周辺機器と通信するためのインターフェースである。
-
-この手順書では LCD を使用するために設定する。
-
-Raspberry Pi Zero W で I2C 通信を行うために、I2C を有効化する。
-
-**事前準備**
-
-- [1.3.1 Raspberry Pi Imager の確認](#131-Raspberry-Pi-Imager-の確認)が完了していること。
-- [1.3.2 TeraTerm の確認](#132-TeraTerm-の確認)が完了していること。
-
-**I2C の有効化**
-
-1. Tera Term を起動する。
-
-2. Raspberry Pi Zero W に SSH 接続する。
-
-3. SSH 画面で次のコマンドを実行する。
-
-```bash
-sudo raspi-config
-```
-
-> 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
-
-4. 設定画面から「Interface Options」を矢印キーで選択する。
-
-![tera_termログイン画面](images/z1_TeraTermInterfaceOptions.png)
-
-5. 「I2C」を矢印キーで選択する。
-
-![tera_termログイン画面](images/z1_TeraTermSelectI2C.png)
-
-6. Yes を矢印キーで選択して I2C を有効にする。
-
-![tera_termログイン画面](images/z1_TeraTermI2C_Enable.png)
-
-7. Finish を矢印キーで選択して設定を終了する。
-
-![tera_term設定画面](images/z1_TeraTermFinSetting.png)
-
-8. 次のコマンドを実行して、Raspberry Pi Zero W を再起動する。
-
-```bash
-sudo reboot
-```
-
-> 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
-
-> 注意 : 再起動には数分かかる。
-
-**I2C デバイスの確認**
-
-1. Raspberry Pi Zero W に SSH 接続する。
-
-2. SSH 画面で次のコマンドを実行する。
-
-```bash
-ls /dev/i2c*
-```
-
- > 確認 : `/dev/i2c-1` などのデバイスファイルが表示されれば成功。<br>
- ![I2C デバイス確認画面](images/z1_TeraTermCheckI2Cdiv.png) 
-
-
-
-**I2C 接続機器の確認**
-
-I2C 対応機器を接続している場合は、次のコマンドで接続機器のアドレスを確認する。
-
-```bash
-sudo i2cdetect -y 1
-```
-
-> 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
-
-> 確認 : 接続した I2C 機器のアドレスが表示されれば成功<br>画像では0x3e のアドレスに機器が接続されているとわかる。
-![I2Cアドレス確認](images/z1_TeraTermCheckI2CdivAddr.png) 
-
-
 ### 1.1 ツールのインストール
 
 この手順書におけるツールとは、Raspberry Pi Zero W でプログラムの開発を行うために使用するソフトウェアを指す。
@@ -662,7 +530,7 @@ SSID とパスワードは講師から受け取る。
 
 開発 PC とマイコンを SSH 通信で接続し、データの送受信や確認をするために使用する。
 
-**SSH 接続**
+##### SSH 接続
 
 SSH の接続手順を行う前の準備として、[1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認)の OS 書き込み時に設定した SSID の Wi-Fi に接続する。
 
@@ -704,6 +572,141 @@ SSH の接続手順を行う前の準備として、[1.3.1 Raspberry Pi Imager �
 
     > 確認 : SSH 認証後、ターミナル上部にユーザー名とホスト名が表示されていれば接続成功。<br>
     ![z1_teratermラズパイ起動時](images/z1_teratermラズパイ起動時.png)
+
+##### 電源操作
+
+**【電源の入れ方】**
+
+Raspberry Pi Zero W を使用するために、電源の入れ方を記載する。
+
+**事前準備**
+
+- [1.3.1 Raspberry Pi Imager の確認](#131-Raspberry-Pi-Imager-の確認)が完了していること。
+- [1.3.2 TeraTerm の確認](#132-TeraTerm-の確認)が完了していること。
+
+**実施手順**
+
+1. OS を書き込んだ microSD カードを Raspberry Pi Zero W に挿入する。
+
+2. USB ケーブルを電源用 USB 端子（PWR IN）に接続する。
+
+3. Raspberry Pi Zero W 本体の緑色 LED が点灯することを確認する。
+
+    > 確認 : Raspberry Pi Zero W 本体の緑色 LED が点灯していれば成功。<br>
+    ![電源On](images/z1_RasPiPwrOn(1).png)
+
+**【電源の切り方】**
+
+Raspberry Pi Zero W を使用するために、電源の切り方を記載する。
+
+**事前準備**
+
+- [1.3.1 Raspberry Pi Imager の確認](#131-Raspberry-Pi-Imager-の確認)が完了していること。
+- [1.3.2 TeraTerm の確認](#132-TeraTerm-の確認)が完了していること。
+
+**実施手順**
+
+1. Raspberry Pi Zero W に SSH 接続する。
+
+2. SSH 画面で次のコマンドを実行する。
+
+```bash
+sudo shutdown -h now
+```
+
+> 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
+
+3. Raspberry Pi Zero W 本体の緑色 LED が消灯することを確認する。
+
+    > 確認 : Raspberry Pi Zero W 本体の緑色 LED が消灯していれば成功。<br>
+    ![電源On](images/z1_RasPiPwrOff(1).png)
+
+4. Raspberry Pi Zero W 本体の緑色 LED が消灯したことを確認してから、USB ケーブルを取り外す。
+
+    > 注意 : LED が点灯中に USB ケーブルを取り外すと、microSD カード内のデータが破損するおそれがある。必ず LED が消灯してから USB ケーブルを取り外す。
+
+
+
+##### I2C の設定
+
+I2C は、センサーなどの周辺機器と通信するためのインターフェースである。
+
+この手順書では LCD を使用するために設定する。
+
+Raspberry Pi Zero W で I2C 通信を行うために、I2C を有効化する。
+
+**事前準備**
+
+- [1.3.1 Raspberry Pi Imager の確認](#131-Raspberry-Pi-Imager-の確認)が完了していること。
+- [1.3.2 TeraTerm の確認](#132-TeraTerm-の確認)が完了していること。
+
+**I2C の有効化**
+
+1. Tera Term を起動する。
+
+2. Raspberry Pi Zero W に SSH 接続する。
+
+3. SSH 画面で次のコマンドを実行する。
+
+```bash
+sudo raspi-config
+```
+
+> 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
+
+4. 設定画面から「Interface Options」を矢印キーで選択する。
+
+![tera_termログイン画面](images/z1_TeraTermInterfaceOptions.png)
+
+5. 「I2C」を矢印キーで選択する。
+
+![tera_termログイン画面](images/z1_TeraTermSelectI2C.png)
+
+6. Yes を矢印キーで選択して I2C を有効にする。
+
+![tera_termログイン画面](images/z1_TeraTermI2C_Enable.png)
+
+7. Finish を矢印キーで選択して設定を終了する。
+
+![tera_term設定画面](images/z1_TeraTermFinSetting.png)
+
+8. 次のコマンドを実行して、Raspberry Pi Zero W を再起動する。
+
+```bash
+sudo reboot
+```
+
+> 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
+
+> 注意 : 再起動には数分かかる。
+
+**I2C デバイスの確認**
+
+1. Raspberry Pi Zero W に SSH 接続する。
+
+2. SSH 画面で次のコマンドを実行する。
+
+```bash
+ls /dev/i2c*
+```
+
+ > 確認 : `/dev/i2c-1` などのデバイスファイルが表示されれば成功。<br>
+ ![I2C デバイス確認画面](images/z1_TeraTermCheckI2Cdiv.png) 
+
+
+
+**I2C 接続機器の確認**
+
+I2C 対応機器を接続している場合は、次のコマンドで接続機器のアドレスを確認する。
+
+```bash
+sudo i2cdetect -y 1
+```
+
+> 注意 : コマンド実行後にパスワードの入力を求められる場合がある。パスワード入力時、入力は表示されない。
+
+> 確認 : 接続した I2C 機器のアドレスが表示されれば成功<br>画像では0x3e のアドレスに機器が接続されているとわかる。<br>
+![I2Cアドレス確認](images/z1_TeraTermCheckI2CdivAddr.png) 
 
 #### 1.3.3 Windows OpenSSH の確認
 
@@ -755,11 +758,11 @@ WinSCP の確認を行う前の準備として、[1.3.1 Raspberry Pi Imager の�
 
 5. 開発 PC 側で任意のテキストファイルを作成する。
 
-6. 作成したファイルを Raspberry Pi Zero W 側へ転送する。
+6. 作成したファイルを Raspberry Pi Zero W 側へドラッグ・アンド・ドロップする。
 
 ![winscp転送](images/sample_tensou.png)
 
-7. 転送先にファイルが表示されることを確認する。
+7. 右ペインにファイルが表示されることを確認する。
 
 > 確認：Raspberry Pi Zero W に接続でき、ファイルを転送できれば成功。
 
