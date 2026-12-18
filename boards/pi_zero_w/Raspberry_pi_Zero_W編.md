@@ -2174,6 +2174,10 @@ GDB でブレークポイントを設定する手順を記載する。
 
    ![関数情報](images/z3_DebugInfoFunc.png)
 
+    --Type <RET> for more, q to quit, c to continue without paging -- と表示された場合はコマンド ```c``` を実行することで次に進めれる。
+
+    ![関数情報_続行](images/infofunc.png)
+
 2. 次のコマンドを実行し、指定した関数にブレークポイントを設定する。
 
    ```gdb
@@ -3260,7 +3264,7 @@ WinSCP を使い Raspberry Pi へドラッグ・アンド・ドロップする�
 > - sw1test5.py : 白スイッチ(SW1)のテスト
 > ![winscp転送_確認](images/sample_tensou_confirm.png)
 
-※ [I2C の設定を有効化にしていない場合(1. 開発環境構築 - I2C の設定参照)](#1-開発環境構築)と、同一ディレクトリに display.py が入ってないと動かないので確認すること)
+> 注意 : [I2C の設定を有効化にしていない場合(1. 開発環境構築 - I2C の設定参照)](#1-開発環境構築)と、同一ディレクトリに display.py が入ってないと動かないので確認すること)
 
 転送が完了したら、Raspberry Pi 上で次のコマンドを実行する
 
@@ -3268,7 +3272,7 @@ WinSCP を使い Raspberry Pi へドラッグ・アンド・ドロップする�
 python buzzer5.py
 ```
 
-> 確認: LED とブザーが点灯することを確認する。<br>
+> 確認 : LED とブザーが点灯することを確認する。<br>
 > ![ブザーテスト](images/buzzertest.png)
 
 他のスクリプトもそれぞれ実行する
