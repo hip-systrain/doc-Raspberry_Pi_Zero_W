@@ -3135,13 +3135,13 @@ pthread では、mutex を使用して排他制御を行う。
 
 本研修で使用する Python のバージョンは `Python 3.13.x` である。
 
-[TeraTerm の確認 - SSH 接続](#132-teraterm-の確認)を参考に、TeraTerm 経由で SSH 接続した Raspberry Pi Zero W 上で次のコマンドを実行する。
+[1.3.2 Tera Term の確認 - SSH 接続](#132-teraterm-の確認)を参考に、Tera Term 経由で SSH 接続した Raspberry Pi Zero W 上で次のコマンドを実行する。
 
 ```bash
 python --version
 ```
 
-> 確認: 上記実行結果のように Python <バージョン> と表示されていれば成功。<br>
+> 確認: 次の実行結果のように Python <バージョン> と表示されていれば成功。<br>
 > ![pythonバージョン確認](images/python_version.png)
 
 ##### 外部ライブラリのインストール
@@ -3155,12 +3155,12 @@ python --version
 sudo apt install -y python3-gpiozero python3-serial
 ```
 
-> 確認: 実行結果のようにエラーが表示されず、実行結果が表示されていれば成功。
+> 確認: 下記実行結果のようにエラーが表示されず、外部ライブラリのバージョンやサマリーが表示されていれば成功。
 > ![ライブラリインストール](images/library.png)
 
 ##### プロジェクトの作成
 
-1. [3.1 新規プロジェクトの作成 - 開発 PCに作業フォルダを作成する](#31-新規プロジェクトの作成)に従って開発 PC に作業フォルダを作成する。
+[3.1 新規プロジェクトの作成 - 開発 PC に作業フォルダを作成](#31-新規プロジェクトの作成)に従って開発 PC に作業フォルダを作成する。
 本章では作成するフォルダ名を python とし、[10.2](#102-python-での実装と実行) の題材にてプロジェクト作成に用いる。
 
 #### 10.1.2 サンプルプログラムの実行
@@ -3172,7 +3172,7 @@ WinSCP を使い Raspberry Pi へドラッグ・アンド・ドロップする�
 
 >確認:次の Python ファイルが存在することを確認する
 > - buzzer5.py (ブザーのテスト)
-> - lcdtest5.py ( LCD のテスト ※同一ディレクトリに display.py が入ってないと動かないので確認すること)
+> - lcdtest5.py ( LCD のテスト ※ [I2C の設定を有効化にしていない場合(1. 開発環境構築 - I2C の設定参照)](#1-開発環境構築)と、同一ディレクトリに display.py が入ってないと動かないので確認すること)
 > - display.py ( LCD を制御するために必要な Python ライブラリ集)
 > - ledtest5.py ( LED のテスト)
 > - sw1test5.py ( SW1 ※白スイッチのテスト)
@@ -3207,13 +3207,13 @@ python ledtest5.py
 python sw1test5.py
 ```
 
-> 確認: SW1 (白スイッチ)が押されるたびに CLI 上に "Trigger SW Detected!" と表示されることを確認する。
->![SW1テスト](images/sw1test.png)
+> 確認: SW1 (白スイッチ)が押されるたびに CLI 上に "Trigger SW Detected!" と表示されることを確認する。<br>
+> ![SW1テスト](images/sw1test.png)
 
 #### 10.1.3 Python プログラムのデバッグ
 
 この節では、Pythonのデバッグについて説明する。
-Python のプログラムをデバッグするためには手段が大きく二つに分かれている。
+Python のプログラムをデバッグする手段は大きく二つに分かれている。
 
 - Python のデバッグ機能である pbd を使う。
 - print() のログ出力を使ったデバッグ。
@@ -3243,7 +3243,7 @@ r
 >確認 : sys.exit() が表示され、プログラムが正常に停止したことを確認できれば成功。
 > ![pdb実行](images/pdb_run.png)
 
-次のコマンドを実施して pdb を終了する。
+3. 次のコマンドを実施して pdb を終了する。
 
 ```bash
 q
@@ -3343,7 +3343,7 @@ C 言語で作成したプログラム同様、開発 PC 上でプログラム�
 #### 10.2.1 題材 1: LED 点滅
 
 **①作るもの :** Raspberry Pi Zero W でプログラムを実行すると、IoT 学習 HAT の赤 LED が 0.5 秒ずつ点灯と消灯を繰り返す。<br>
-**②配線 :** [4.1 題材 1: LED 点滅](#41-題材-1-led-点滅)を参考にすること。<br>
+**②配線 :** [4.1 題材 1: LED 点滅](#41-題材-1--led-点滅)を参考にすること。<br>
 **③プログラム :**
 
 1. 開発 PC の VS Code で、作業フォルダ ```python``` を開く。
@@ -3394,7 +3394,7 @@ finally:
 
     ![No1_転送](images/no1_tensou.png)
 
-2. Raspberry Pi 上のディレクトリで実行。
+2. Raspberry Pi 上のディレクトリで次のコマンドを実行する。
     
 ```bash
     python no1.py
@@ -3411,13 +3411,13 @@ finally:
 
 #### 10.2.2 題材 2: ボタン入力
 
-**①作るもの:** IoT 学習 HAT の白スイッチを押している間だけ赤 LED が点灯し、スイッチを離すと消灯する。
-**②配線 :** [4.2 題材 2 : ボタン入力](#42-題材-2-ボタン入力)を参考にすること。
-**③プログラム :**
+**①作るもの:** IoT 学習 HAT の白スイッチを押している間だけ赤 LED が点灯し、スイッチを離すと消灯する。<br>
+**②配線 :** [4.2 題材 2 : ボタン入力](#42-題材-2--ボタン入力)を参考にすること。<br>
+**③プログラム :**<br>
 
-- 1 開発 PC の VS Code で、作業フォルダ ```python``` を開く。
-- 2 作業フォルダ ```python``` 内に、ソースファイル ```no2.py``` を作成する。
-- 3 先ほど作成した```no2.py``` 次のコードを実装する。
+1. 開発 PC の VS Code で、作業フォルダ ```python``` を開く。
+2. 作業フォルダ ```python``` 内に、ソースファイル ```no2.py``` を作成する。
+3. 先ほど作成した```no2.py``` 次のコードを実装する。
 
 <details>
     <summary>no2.py</summary>
@@ -3465,7 +3465,7 @@ finally:
 
 </details>
 
-**④実行:** [題材1](#1021-題材-1-led-点滅)と同様にプログラムを Raspberry Pi 上に転送し、Raspberry Pi 上にて次のコマンドを実行する
+**④実行:** [題材1](#1021-題材-1-led-点滅)と同様にプログラムを Raspberry Pi 上に転送し、Raspberry Pi 上にて次のコマンドを実行する。
 
 ```bash
 python no2.py
@@ -3491,8 +3491,8 @@ python no2.py
 
 #### 10.2.3 題材 3: UART 出力
 
-**①作るもの:** IoT 学習 HAT の白スイッチを 1 回押すごとに、Raspberry Pi Zero W が押した回数を UART で送信する。開発 PC のシリアル受信画面には `Count:1`、`Count:2` の順に表示される。
-**②配線:** [4.3 題材 3: UART 出力](#43-題材-3-uart-出力)を参考にすること。
+**①作るもの:** IoT 学習 HAT の白スイッチを 1 回押すごとに、Raspberry Pi Zero W が押した回数を UART で送信する。開発 PC のシリアル受信画面には `Count:1`、`Count:2` の順に表示される。<br>
+**②配線:** [4.3 題材 3: UART 出力](#43-題材-3--uart-出力)を参考にすること。<br>
 **③プログラム:**
 
 1. 開発 PC の VS Code で、作業フォルダ ```python``` を開く。
@@ -3510,7 +3510,7 @@ import traceback
 import time
 
 SW1 = 24
-MESSEAGE = "ボタン押下検知"
+MESSAGE = "ボタン押下検知"
 count = 0
 
 button = Button(SW1, pull_up=False)
@@ -3558,24 +3558,24 @@ if __name__ == '__main__':
 
 </details>
 
-**④実行:** [題材1](#1021-題材-1-led-点滅)と同様にプログラムをRaspberry Pi上に転送し、Raspberry Pi 上にて次のコマンドを実行する
+**④実行:** [題材1](#1021-題材-1-led-点滅)と同様にプログラムを Raspberry Pi 上に転送し、Raspberry Pi 上にて次のコマンドを実行する。
 
-    ```bash
-    python no3.py
-    ```
+```bash
+python no3.py
+```
 
 **⑤動作確認:**
 
-- 1 CH340E を USB ケーブルで開発 PC に接続する。Tera Term の別ウィンドウを開き、第 2 章に従って CH340E の COM ポートを選び、シリアル通信を設定する。このウィンドウを **シリアル受信画面**と呼ぶ。
+1. CH340E を USB ケーブルで開発 PC に接続する。Tera Term の別ウィンドウを開き、[2.1.3 Tera Term の起動と接続](#213-tera-term-の起動と接続)に従って CH340E の COM ポートを選び、シリアル通信を設定する。このウィンドウを **シリアル受信画面**と呼ぶ。
 
-- 2 HAT の白スイッチ（SW1）を押したままにする。
+2. HAT の白スイッチ（SW1）を押したままにする。
 
     > 確認: SSH 画面に `ボタン押下検知`、シリアル受信画面に `Count:1` と表示されれば成功。
 
     ![題材3_動作結果](images/no3_result1.png)
 
-- 3 白スイッチを離す。
-- 4 もう一度、白スイッチを押す。
+3. 白スイッチを離す。
+4. もう一度、白スイッチを押す。
 
     > 確認: シリアル受信画面に次の行が順に表示されれば成功。
     >```
@@ -3583,7 +3583,7 @@ if __name__ == '__main__':
     >Count:2
     >```
 
-- 5 **SSH 画面**で `Ctrl+C` を押してプログラムを終了する。
+5. **SSH 画面**で `Ctrl+C` を押してプログラムを終了する。
 
     > 確認: SSH 画面に `終了` と表示され、コマンド入力待ちに戻れば成功。
 
@@ -3593,13 +3593,13 @@ if __name__ == '__main__':
 
 **①作るもの:** Raspberry Pi Zero W が Linux の周期タイマ（`timerfd`）から 0.5 秒ごとに通知を受け取り、IoT 学習 HAT の赤 LED の点灯と消灯を切り替える。
 <br>
-**②配線:** [4.4 題材 4 : タイマ割込み](#44-題材-4-タイマ割込み)を参考にすること。
+**②配線:** [4.4 題材 4 : タイマ割込み](#44-題材-4--タイマ割込み)を参考にすること。
 <br>
 **③プログラム:**
 
-1. 1 開発 PC の VS Code で、作業フォルダ ```python``` を開く。
-2. 2 作業フォルダ ```python``` 内に、ソースファイル ```no4.py``` を作成する。
-3. 3 先ほど作成した```no4.py``` に次のコードを実装する。
+1. 開発 PC の VS Code で、作業フォルダ ```python``` を開く。
+2. 作業フォルダ ```python``` 内に、ソースファイル ```no4.py``` を作成する。
+3. 先ほど作成した```no4.py``` に次のコードを実装する。
 
 <details>
     <summary>no4.py</summary>
@@ -3650,7 +3650,7 @@ if __name__ == '__main__':
 
 </details>
 
-**④実行:** [題材1](#1021-題材-1-led-点滅)と同様にプログラムを Raspberry Pi 上に転送し、Raspberry Pi 上にて次のコマンドを実行する
+**④実行:** [題材1](#1021-題材-1-led-点滅)と同様にプログラムを Raspberry Pi 上に転送し、Raspberry Pi 上にて次のコマンドを実行する。
 
 ```bash
 python no4.py
@@ -3658,11 +3658,11 @@ python no4.py
 
 **⑤動作確認:**
 
-- 1 HAT の赤 LED を数秒間観察する。
+1. HAT の赤 LED を数秒間観察する。
 
     > 確認: 約 0.5 秒の点灯と約 0.5 秒の消灯を繰り返し、点灯してから次に点灯するまでが約 1 秒であれば成功。
 
-- 2 SSH 画面で `Ctrl+C` を押してプログラムを終了する。
+2. SSH 画面で `Ctrl+C` を押してプログラムを終了する。
 
     > 確認: 赤 LED が消灯し、SSH 画面がコマンド入力待ちに戻れば成功。
         
@@ -3672,7 +3672,7 @@ python no4.py
 
 **①作るもの:** Raspberry Pi Zero W でプログラムを実行すると、IoT 学習 HAT の赤 LED が 1 秒ずつ点灯と消灯を繰り返す。<br>IoT 学習 HAT の白スイッチの入力状態を監視し、スイッチ押下を検知するとターミナルにテキストを出力する。
 <br>
-**②配線:** [9.3 題材5 : 複数タスク](#93-題材5複数タスク)を参考にすること。
+**②配線:** [9.3 題材5 : 複数タスク](#94-題材-5--複数タスク)を参考にすること。
 <br>
 **③プログラム:**
 
@@ -3690,12 +3690,15 @@ import threading
 import time
 import sys
 
-LED1 = 17                                                   # LED1のBCM番号の指定
-SW1 = 24                                                    # 白のタクトSW(SW1)
+# LED1のBCM番号の指定
+LED1 = 17
+# 白のタクトSW(SW1)                                                   
+SW1 = 24                                                    
 
 led = LED(LED1)
 button = Button(SW1, pull_up=False)
 
+#ボタン押下を監視する関数
 def sw_check(stop_event):
     last_state = False
     while not stop_event.is_set():
@@ -3705,6 +3708,7 @@ def sw_check(stop_event):
         last_state = current_state
         time.sleep(0.1)
 
+#LED状態を監視する関数
 def led_check(stop_event):
     led_state = False
     while not stop_event.is_set():
@@ -3717,24 +3721,32 @@ def led_check(stop_event):
         stop_event.wait(timeout=0.5)
         
 def main():
-    stop_event = threading.Event()                         #イベント停止フラグ(初期値はFalse)を新規作成する
-    thread1 = threading.Thread(target=sw_check,            #スレッド生成(スイッチ監視)
+    #イベント停止フラグ(初期値はFalse)を新規作成する
+    stop_event = threading.Event()
+    #スレッド生成(スイッチ監視)
+    thread1 = threading.Thread(target=sw_check,            
                                args=(stop_event,))
-    thread2 = threading.Thread(target=led_check,           #スレッド生成(LED監視)
+    #スレッド生成(LED状態を監視)
+    thread2 = threading.Thread(target=led_check,
                                args=(stop_event,))
     
     try:
         print("Ctrl+C:プログラム終了\n")
-        thread1.start()                                     #スレッド開始(スイッチ監視)
-        thread2.start()                                     #スレッド開始(LED監視)
+        #スレッド開始(スイッチ監視)
+        thread1.start()
+        #スレッド開始(LED状態を監視)
+        thread2.start()                                     
         while True:
             time.sleep(1)
+    #Ctrl+C押下時の処理
     except KeyboardInterrupt:
         print("\n動作を終了します。")
         stop_event.set()
-        thread1.join()                                      #スレッド停止(スイッチ監視)
+        #スレッド停止(スイッチ監視)
+        thread1.join()
+        #スレッド停止(LED状態を監視)
         thread2.join()   
-        led.close()                                   #スレッド停止(LED監視)
+        led.close()
         button.close()
         sys.exit()
 
@@ -3744,71 +3756,11 @@ if __name__ == '__main__':
 
 </details>
 
-<details>
-<summary>題材 5のシーケンス図(Python版)</summary>
+**④実行:** [題材1](#1021-題材-1-led-点滅)と同様にプログラムを Raspberry Pi 上に転送し、Raspberry Pi 上にて次のコマンドを実行する。
 
-```mermaid
-
-sequenceDiagram
-    autonumber
-    participant Main as メインスレッド
-    participant LED as LED制御スレッド(led_check)
-    participant SW as スイッチ監視スレッド(sw_check)
-    participant GPIO as GPIO(gpiozero)
-
-    Main->>GPIO: LED(17) / Button(24, pull_up=False) 生成
-    Main->>Main: stop_event = threading.Event() 生成
-    Main->>Main: Thread(target=sw_check) / Thread(target=led_check) 生成
-
-    Main->>SW: thread1.start()
-    activate SW
-    Main->>LED: thread2.start()
-    activate LED
-
-    Main->>Main: while True ループで待機(time.sleep(1))
-
-    par LED制御
-        loop not stop_event.is_set()
-            LED->>LED: led_state を反転
-            LED->>GPIO: led.value = led_state
-            LED->>Main: 「LED点灯」または「LED消灯」を表示
-            LED->>Main: stop_event.wait(timeout=0.5)
-        end
-    and スイッチ監視
-        loop not stop_event.is_set()
-            SW->>GPIO: button.is_pressed を取得
-            GPIO-->>SW: 現在状態(current_state)
-            alt current_state and not last_state
-                SW->>Main: 「ボタン押下検知」を表示
-            end
-            SW->>SW: last_state = current_state
-            SW->>SW: time.sleep(0.1)
-        end
-    end
-
-    Note over Main: Ctrl+C (KeyboardInterrupt) を検知
-    Main->>Main: 「動作を終了します。」を表示
-    Main->>Main: stop_event.set()
-
-    Main->>SW: thread1.join()
-    SW-->>Main: スレッド終了
-    deactivate SW
-
-    Main->>LED: thread2.join()
-    LED-->>Main: スレッド終了
-    deactivate LED
-
-    Main->>GPIO: led.close() / button.close()
-    Main->>Main: sys.exit()
-```
-
-</details>
-
-**④実行:** [題材1](#1021-題材-1-led-点滅)と同様にプログラムを Raspberry Pi 上に転送し、Raspberry Pi 上にて次のコマンドを実行する
-
-    ```bash
+```bash
     python no5.py
-    ```
+```
 
 **⑤動作確認:**
 
@@ -3820,7 +3772,7 @@ sequenceDiagram
 
 **①作るもの:** Raspberry Pi Zero W でプログラムを実行すると、IoT 学習 HAT の赤 LED が 1 秒ずつ点灯と消灯を繰り返す。<br>IoT 学習 HAT の白スイッチの入力状態を監視し、スイッチ押下を検知すると LED の点滅間隔を変更する。
 <br>
-**②配線:** [9.4 題材6 : 複数タスク](#94-題材5--複数タスク)を参考にすること。
+**②配線:** [9.5 題材6 : タスク間通信](#95-題材-6--タスク間通信)を参考にすること。
 <br>
 **③プログラム:**
 
@@ -3838,13 +3790,16 @@ import queue
 import time
 import sys
 
-LED1 = 17                                                   # LED1のBCM番号の指定
-SW1 = 24                                                    # 白のタクトSW(SW1)
+# LED1のBCM番号の指定
+LED1 = 17
+# 白のタクトSW(SW1)                                                   
+SW1 = 24                                                    
 led = LED(LED1)
 button = Button(SW1, pull_up=False)
 
 interval = [0.5, 0.2, 1.0]
 
+# スイッチ押下監視関数
 def sw_check(stop_event, cmd_queue):
     raw = 1
     last_state = False
@@ -3852,19 +3807,21 @@ def sw_check(stop_event, cmd_queue):
         current_state = button.is_pressed
         if current_state and not last_state :
             print(f"ボタン押下検知\n点灯間隔:{interval[raw]}秒\n")
-            cmd_queue.put(interval[raw])                   #キューにプッシュ
+            #キューにプッシュ
+            cmd_queue.put(interval[raw])                   
             raw = (raw + 1) % len(interval)
         last_state = current_state
         time.sleep(0.1)
         
-
-def led_check(stop_event, cmd_queue):
+# LED状態監視関数
+def led_check(stop_event, cmd_queue):                       
     led_state = False
     current_interval = interval[0]
     last_toggle = time.monotonic()
     while not stop_event.is_set():
         try:
-            new_interval = cmd_queue.get(timeout=0.05)     #キューから取得する(0.05秒おきに現在の点灯間隔を取得する)
+            #キューから取得する(0.05秒おきに現在の点灯間隔を取得する)
+            new_interval = cmd_queue.get(timeout=0.05)     
             current_interval = new_interval            
         except queue.Empty:
             pass
@@ -3875,25 +3832,34 @@ def led_check(stop_event, cmd_queue):
             last_toggle = time.monotonic()
         
 def main():
-    stop_event = threading.Event()                         #イベント停止フラグ(初期値はFalse)を新規作成する
-    cmd_queue  = queue.Queue()                             #スレッド間通信用のキューを生成
-    thread1 = threading.Thread(target=sw_check,            #スレッド生成(スイッチ監視)
+    #イベント停止フラグ(初期値はFalse)を新規作成する
+    stop_event = threading.Event()
+    #スレッド間通信用のキューを生成
+    cmd_queue  = queue.Queue()
+    #スレッド生成(スイッチ監視)                             
+    thread1 = threading.Thread(target=sw_check,            
                                args=(stop_event, cmd_queue))
-    thread2 = threading.Thread(target=led_check,           #スレッド生成(LED監視)
+    #スレッド生成(LED状態監視)
+    thread2 = threading.Thread(target=led_check,           
                                args=(stop_event, cmd_queue))
     
     try:
         print("Ctrl+C:プログラム終了\n")
-        thread1.start()                                     #スレッド開始(スイッチ監視)
-        thread2.start()                                     #スレッド開始(LED監視)
+        #スレッド開始(スイッチ監視)
+        thread1.start()                                     
+        #スレッド開始(LED状態監視)
+        thread2.start()                                     
         while True:
             time.sleep(1)
-    except KeyboardInterrupt:
+    #Ctrl+C押下時の処理
+    except KeyboardInterrupt:                               
         print("\n動作を終了します。")
     finally:
         stop_event.set()
-        thread1.join()                                      #スレッド停止(スイッチ監視)
-        thread2.join()                                      #スレッド停止(LED監視)
+        #スレッド停止(スイッチ監視)
+        thread1.join()
+        #スレッド停止(LED状態監視)                                      
+        thread2.join()                                      
         led.close()                                   
         button.close()
         sys.exit()
@@ -3904,82 +3870,7 @@ if __name__ == '__main__':
 
 </details>
 
-次に、スレッド制御についてのシーケンスを記載する。
-<details>
-    <summary>題材6のシーケンス図 (Python 版)</summary>
-
-```mermaid
-sequenceDiagram
-    autonumber
-    participant Main as メインスレッド
-    participant LED as LED制御スレッド(led_check)
-    participant SW as スイッチ監視スレッド(sw_check)
-    participant Queue as キュー(cmd_queue)
-    participant GPIO as GPIO(gpiozero)
-
-    Main->>GPIO: LED(17) / Button(24, pull_up=False) 生成
-    Main->>Main: stop_event = threading.Event() 生成
-    Main->>Queue: cmd_queue = queue.Queue() 生成
-    Main->>Main: Thread(target=sw_check) / Thread(target=led_check) 生成
-
-    Main->>SW: thread1.start()
-    activate SW
-    Main->>LED: thread2.start()
-    activate LED
-
-    Main->>Main: while True ループで待機(time.sleep(1))
-
-    par LED制御
-        loop not stop_event.is_set()
-            LED->>Queue: cmd_queue.get(timeout=0.05)
-            alt 新しい間隔を取得
-                Queue-->>LED: new_interval
-                LED->>LED: current_interval = new_interval
-            else キューが空(queue.Empty)
-                Queue-->>LED: タイムアウト(継続)
-            end
-
-            alt 経過時間 >= current_interval
-                LED->>LED: led_state を反転
-                LED->>GPIO: led.value = led_state
-                LED->>LED: last_toggle = time.monotonic()
-            end
-        end
-    and スイッチ監視
-        loop not stop_event.is_set()
-            SW->>GPIO: button.is_pressed を取得
-            GPIO-->>SW: 現在状態(current_state)
-
-            alt current_state and not last_state
-                SW->>Main: 点灯間隔メッセージを表示
-                SW->>Queue: cmd_queue.put(interval[raw])
-                SW->>SW: raw = (raw + 1) % len(interval)
-            end
-
-            SW->>SW: last_state = current_state
-            SW->>SW: time.sleep(0.1)
-        end
-    end
-
-    Note over Main: Ctrl+C (KeyboardInterrupt) を検知
-    Main->>Main: 「動作を終了します。」を表示
-    Main->>Main: stop_event.set()
-
-    Main->>SW: thread1.join()
-    SW-->>Main: スレッド終了
-    deactivate SW
-
-    Main->>LED: thread2.join()
-    LED-->>Main: スレッド終了
-    deactivate LED
-
-    Main->>GPIO: led.close() / button.close()
-    Main->>Main: sys.exit()
-```
-
-</details>
-
-**④実行:** [題材1](#1021-題材-1-led-点滅)と同様にプログラムをRaspberry Pi上に転送し、Raspberry Pi上にて次のコマンドを実行する
+**④実行:** [題材1](#1021-題材-1-led-点滅)と同様にプログラムを Raspberry Pi 上に転送し、 Raspberry Pi 上にて次のコマンドを実行する。
 
 ```bash
 python no6.py
@@ -4006,4 +3897,4 @@ python no6.py
 
 ---
 
-Python の特徴として、**ビルド不要で実行・デバッグを開始できる** **デバッガで確認できる範囲が異なる** **少ないコード量で実装できる**ことが挙げられる。
+Python の特徴として、**ビルド不要で実行・デバッグを開始できる**、**デバッガで確認できる範囲が異なる**、**少ないコード量で実装できる**ことが挙げられる。
