@@ -553,8 +553,7 @@ SSH の接続手順を行う前の準備として、[1.3.1 Raspberry Pi Imager �
 
     ![z1_teraterm_新しい接続_okクリック](images/z1_teraterm_新しい接続_okクリック.png)
 
-    > 注意 : SSH 接続時に「セキュリティ警告」画面が表示されることがある。接続(C) をクリックする。
-
+    > 注意 : SSH 接続時に「セキュリティ警告」画面が表示されることがある。接続(C) をクリックする。<br>
     ![z1_TeraTerm_セキュリティ警告.png](images/z1_TeraTerm_セキュリティ警告.png)
 
 7. SSH 認証画面で、[1.3.1 Raspberry Pi Imager の確認](#131-raspberry-pi-imager-の確認)で設定したユーザー名とパスワードを入力する。
